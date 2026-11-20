@@ -20,7 +20,10 @@
     aspect     CSS aspect-ratio of the stage (default 1 / 1)
     background "dark" (default) paints a deep-navy stage with rounded corners —
                additive light needs a dark ground; "none" for a host that is
-               already dark, like the homepage hero band
+               already dark, like the homepage hero band. The ground is the
+               site's dark band (--bash-band-dark, built from the tokens in
+               design/bash.tokens.json); the literal gradient is the fallback
+               where that variable is not defined
     label      aria-label for the pointer/keyboard control
     hint       short hint text under the stage ("" hides it)
     particles  override the pool size for this instance
@@ -42,7 +45,7 @@
 <style>
   .constellation { position: relative; width: var(--constellation-size, 320px); aspect-ratio: var(--constellation-aspect, 1 / 1); margin-inline: auto; user-select: none; -webkit-user-select: none; }
   @supports not (aspect-ratio: 1 / 1) { .constellation { height: var(--constellation-size, 320px); } }
-  .constellation--dark { background: radial-gradient(120% 90% at 50% 0%, #10294a 0%, #071628 45%, #030811 100%); border-radius: 1rem; color: #dee2e6; overflow: hidden; }
+  .constellation--dark { background: var(--bash-band-dark, radial-gradient(120% 90% at 50% 0%, #10294a 0%, #071628 45%, #030811 100%)); border-radius: 1rem; color: #dee2e6; overflow: hidden; }
   .constellation--dark + .constellation__hint, .constellation--dark .constellation__hint { color: #dee2e6; }
   .constellation__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
   .constellation.is-live .constellation__canvas { opacity: 1; }
