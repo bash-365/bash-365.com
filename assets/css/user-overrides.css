@@ -13,14 +13,22 @@
    - Colors come from Bootstrap / theme custom properties, so light and dark
      mode both work. The two fixed bands (hero, page header) are always dark and
      scope `data-bs-theme="dark"` in the markup.
+   - A color the theme has no token for is one of BASH's own tokens
+     (`--zer0-bash-*`): stated in design/bash.tokens.json and generated into
+     bash-tokens.css, imported below. No hex literal belongs in this file;
+     `node scripts/generate_design_tokens.mjs --check` fails on one
+     (docs/design-tokens.md).
    - Motion is small and switched off under `prefers-reduced-motion`.
 
    Used by: _layouts/landing.html, _layouts/marketing.html, _includes/contact.html,
    _includes/contact-methods.html.
    ============================================================================= */
 
+/* BASH's own design tokens. Generated; an @import has to stay the first rule. */
+@import url("bash-tokens.css");
+
 :root {
-  --bash-band-dark: radial-gradient(120% 90% at 50% 0%, #10294a 0%, #071628 45%, #030811 100%);
+  --bash-band-dark: radial-gradient(120% 90% at 50% 0%, var(--zer0-bash-band-start) 0%, var(--zer0-bash-band-mid) 45%, var(--zer0-bash-band-end) 100%);
   --bash-section-y: clamp(3rem, 7vw, 5.5rem);
   --bash-radius: var(--zer0-radius-xl, 0.75rem);
   --bash-measure: 44rem;
@@ -166,17 +174,21 @@
 }
 
 /* The fixed dark bands scope data-bs-theme="dark", which resets the link color
-   to Bootstrap's default blue. Put the aqua skin's dark-mode link colors back
-   (values from the theme's _sass/theme/_skins.scss; change them with the skin). */
+   to Bootstrap's default blue. Put the skin's dark-mode link colors back.
+   `--zer0-bash-link` is the skin's link color for the mode in scope: the
+   generated tokens declare its dark value on every data-bs-theme="dark" block,
+   so a band reads the dark value whatever mode the page is in, and the values
+   follow the skin named in zer0.design.json. A band without that attribute in
+   its markup would get the light value. */
 .bash-hero,
 .bash-mission,
 .bash-page-header {
-  --bs-link-color: #67d7ec;
-  --bs-link-color-rgb: 103, 215, 236;
-  --bs-link-hover-color: #9ae8f5;
-  --bs-link-hover-color-rgb: 154, 232, 245;
-  --bash-accent: #67d7ec;
-  --bash-accent-rgb: 103, 215, 236;
+  --bs-link-color: var(--zer0-bash-link);
+  --bs-link-color-rgb: var(--zer0-bash-link-rgb);
+  --bs-link-hover-color: var(--zer0-bash-link-hover);
+  --bs-link-hover-color-rgb: var(--zer0-bash-link-hover-rgb);
+  --bash-accent: var(--zer0-bash-link);
+  --bash-accent-rgb: var(--zer0-bash-link-rgb);
 }
 
 /* ---------- Home: hero ------------------------------------------------------- */
@@ -581,7 +593,7 @@
 .bash-prose img {
   max-width: 100%;
   height: auto;
-  background: #eef2f6;
+  background: var(--zer0-bash-figure-backdrop);
 }
 
 .bash-prose table {
