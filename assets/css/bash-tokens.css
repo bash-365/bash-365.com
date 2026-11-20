@@ -1,0 +1,28 @@
+/*! zer0-tokens v0.1.0 | assets/css/bash-tokens.css | sha256:be3c507834c9bf5b448ec6eaa2446563b1531c0ca4c38540b8459c75bc7d738d | generated: change the token source, not this file */
+:root, [data-theme="light"], [data-bs-theme="light"] {
+  --zer0-bash-band-start: #10294a;
+  --zer0-bash-band-mid: #071628;
+  --zer0-bash-band-end: #030811;
+  --zer0-bash-link: #006d99;
+  --zer0-bash-link-rgb: 0, 109, 153;
+  --zer0-bash-link-hover: #005577;
+  --zer0-bash-link-hover-rgb: 0, 85, 119;
+  --zer0-bash-figure-backdrop: #eef2f6;
+  --zer0-bash-logo-red: #a11111;
+  --zer0-bash-logo-yellow: #ffe900;
+  --zer0-bash-logo-teal: #376986;
+}
+[data-theme="dark"], [data-bs-theme="dark"] {
+  --zer0-bash-link: #67d7ec;
+  --zer0-bash-link-rgb: 103, 215, 236;
+  --zer0-bash-link-hover: #9ae8f5;
+  --zer0-bash-link-hover-rgb: 154, 232, 245;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-bs-theme="light"]) {
+    --zer0-bash-link: #67d7ec;
+    --zer0-bash-link-rgb: 103, 215, 236;
+    --zer0-bash-link-hover: #9ae8f5;
+    --zer0-bash-link-hover-rgb: 154, 232, 245;
+  }
+}

@@ -54,6 +54,8 @@ exclude:
   - package.json
   - frontmatter.json
   - zer0.json
+  - zer0.design.json
+  - design/
   - .sass-cache/
   - .jekyll-cache/
   - .obsidian

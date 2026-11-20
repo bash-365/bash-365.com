@@ -1,0 +1,54 @@
+{
+  "$description": "BASH Consulting's own design tokens, in the W3C Design Tokens format. They are additions on top of the zer0-mistakes `aqua` skin named in zer0.design.json: nothing here overrides a theme token. Built into assets/css/bash-tokens.css by `zer0-design build`, which scripts/generate_design_tokens.mjs runs; see docs/design-tokens.md.",
+  "bash": {
+    "band": {
+      "$type": "color",
+      "$description": "The fixed dark band behind the home hero, the mission quote and every marketing page header: a radial gradient lit from the top centre. The three stops, top to bottom; the gradient's shape stays in assets/css/user-overrides.css (--bash-band-dark).",
+      "start": {
+        "$value": { "colorSpace": "srgb", "components": [0.063, 0.161, 0.29], "hex": "#10294a" },
+        "$description": "0%: the lit navy at the top centre"
+      },
+      "mid": {
+        "$value": { "colorSpace": "srgb", "components": [0.027, 0.086, 0.157], "hex": "#071628" },
+        "$description": "45%"
+      },
+      "end": {
+        "$value": { "colorSpace": "srgb", "components": [0.012, 0.031, 0.067], "hex": "#030811" },
+        "$description": "100%: near black at the edges"
+      }
+    },
+    "link": {
+      "$value": "{color.link}",
+      "$description": "The skin's link colour for the mode in scope. The theme sets its own link token on <html> only, so a block scoped data-bs-theme=\"dark\" on a light page inherits the light value; this copy is declared on the scoped block too, which is how the dark bands get the dark-mode link colour.",
+      "$extensions": { "com.zer0-mistakes": { "rgb": true } }
+    },
+    "link-hover": {
+      "$value": "{color.link-hover}",
+      "$description": "The skin's link hover colour for the mode in scope; see bash.link.",
+      "$extensions": { "com.zer0-mistakes": { "rgb": true } }
+    },
+    "figure": {
+      "$type": "color",
+      "backdrop": {
+        "$value": { "colorSpace": "srgb", "components": [0.933, 0.949, 0.965], "hex": "#eef2f6" },
+        "$description": "Light backdrop behind images in long-form copy, so a diagram drawn in dark ink on a transparent background stays legible in dark mode. The same value in both modes."
+      }
+    },
+    "logo": {
+      "$type": "color",
+      "$description": "The BASH logo palette: identity colours, not UI roles. The file of record is .github/instructions/brand.instructions.md (Visual identity, Color); these mirror it, as _config.yml `theme_color` and assets/brand/color_scheme do.",
+      "red": {
+        "$value": { "colorSpace": "srgb", "components": [0.631, 0.067, 0.067], "hex": "#a11111" },
+        "$description": "Logo, primary"
+      },
+      "yellow": {
+        "$value": { "colorSpace": "srgb", "components": [1, 0.914, 0], "hex": "#ffe900" },
+        "$description": "Logo, accent"
+      },
+      "teal": {
+        "$value": { "colorSpace": "srgb", "components": [0.216, 0.412, 0.525], "hex": "#376986" },
+        "$description": "Logo, deep"
+      }
+    }
+  }
+}

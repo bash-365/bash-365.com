@@ -1,0 +1,13 @@
+{
+  "skin": "aqua",
+  "against": "aqua",
+  "emit": "changes",
+  "modes": ["light", "dark"],
+  "defaultMode": "auto",
+  "prefix": "zer0",
+  "layer": false,
+  "colorScheme": false,
+  "literal": true,
+  "tokens": "design/bash.tokens.json",
+  "outputs": { "css": "assets/css/bash-tokens.css" }
+}
