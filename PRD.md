@@ -51,12 +51,13 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [B365-007](features/features.yml) | In-character drafting for news-desk personas (stretch goal) | planned | [`.github/prompts/in-character-draft.prompt.md`](.github/prompts/in-character-draft.prompt.md) · [`docs/news-desk.md`](docs/news-desk.md) | FR4 |
 | [B365-008](features/features.yml) | Editorial directives are a topic source for the content lanes | shipped | [`scripts/loop/directives.py`](scripts/loop/directives.py) · [`docs/content-loop.md`](docs/content-loop.md) | TBD |
 | [B365-010](features/features.yml) | Marketing layout and design layer for the buyer-facing pages | shipped | [`_layouts/marketing.html`](_layouts/marketing.html) · [`.github/instructions/jekyll-theme.instructions.md`](.github/instructions/jekyll-theme.instructions.md) | TBD |
+| [B365-011](features/features.yml) | Design tokens in the zer0-mistakes design kit's format | shipped | [`zer0.design.json`](zer0.design.json) · [`docs/design-tokens.md`](docs/design-tokens.md) | TBD |
 
 **Requirement → feature trace**
 
 | Requirement | Features |
 | --- | --- |
-| TBD | B365-001, B365-004, B365-005, B365-008, B365-010 |
+| TBD | B365-001, B365-004, B365-005, B365-008, B365-010, B365-011 |
 | NFR2 | B365-002 |
 | FR1 | B365-003 |
 | FR3 | B365-006 |

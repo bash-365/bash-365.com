@@ -114,3 +114,19 @@ features:
     verified:
       date: 2026-11-20
       by: agent
+  - id: B365-011
+    title: "Design tokens in the zer0-mistakes design kit's format"
+    description: "`zer0.design.json` states the theme the site renders (skin `aqua`, light and dark) and names BASH's own tokens in `design/bash.tokens.json` (W3C Design Tokens format): the dark band's gradient stops, the skin's link color for dark-scoped bands, the figure backdrop and the logo palette. The kit's CLI, run through `scripts/generate_design_tokens.mjs`, builds only those into the stamped `assets/css/bash-tokens.css`, which the design layer imports and reads in place of hex literals; `--check` fails on a stale or edited file, a hex color in a stylesheet, or a token a stylesheet reads but the file does not declare. Nothing a visitor sees changes"
+    implemented: true
+    status: shipped
+    prd: [TBD]
+    surface: infra
+    link: "zer0.design.json"
+    docs: "docs/design-tokens.md"
+    tests:
+      - scripts/generate_design_tokens.mjs
+    evidence:
+      - test/evidence/design-tokens/
+    verified:
+      date: 2026-11-20
+      by: agent

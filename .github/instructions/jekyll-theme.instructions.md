@@ -2,7 +2,7 @@
 applyTo: "_includes/**,_layouts/**,_sass/**,_data/**,_plugins/**,_config*.yml,Gemfile,Gemfile.azure"
 description: "Local override conventions for the jekyll-theme-zer0 remote theme — what to override, what to leave alone"
 date: 2026-05-18T12:00:00.000Z
-lastmod: 2026-11-19T12:00:00.000Z
+lastmod: 2026-11-20T12:00:00.000Z
 ---
 
 # Jekyll Theme Override Instructions
@@ -52,6 +52,7 @@ docker-compose exec jekyll bundle exec jekyll build --config '_config.yml,_confi
 - The theme ships its own Bootstrap 5 build — do not load a second Bootstrap.
 - Project-specific styles live in **`assets/css/user-overrides.css`**, the site's design layer. The theme loads it last when `user_overrides: true` is set in `_config.yml` (its supported hook), together with `assets/js/user-overrides.js`; both files must exist while the flag is on. Our classes are prefixed `bash-`.
 - Take colors from Bootstrap and theme custom properties (`--bs-*`, `--zer0-*`) so light and dark mode both work. For accent text use `--bash-accent` (the skin's link color), which reaches 4.5:1 in both modes; the raw primary does not on white.
+- A color the theme has no token for is one of BASH's own design tokens, never a hex literal in a stylesheet. Add it to `design/bash.tokens.json`, run `node scripts/generate_design_tokens.mjs`, and read it as `var(--zer0-bash-…)`. `assets/css/bash-tokens.css` is generated and stamped: never edit it, and keep its `@import` the first rule of `user-overrides.css`. The contract is in [`docs/design-tokens.md`](../../docs/design-tokens.md).
 - Do not shadow a theme partial under `_sass/` to restyle the site: that is a fork, and it has to be declared in `.theme-overrides.yml`. Never edit compiled CSS output.
 
 ## Before commit
@@ -60,3 +61,4 @@ docker-compose exec jekyll bundle exec jekyll build --config '_config.yml,_confi
 - [ ] No stray override files identical to the theme version
 - [ ] Dev-only config kept in `_config_dev.yml`
 - [ ] No second Bootstrap pulled in
+- [ ] `node scripts/generate_design_tokens.mjs --check` passes when `assets/css/` or `design/` changed (it needs `ZER0_DESIGN_CLI`; see `docs/design-tokens.md`)

@@ -73,6 +73,29 @@ python3 scripts/sample_mesh_points.py model.obj -o assets/data/constellations/mo
 python3 scripts/sample_mesh_points.py model.obj --count 2400 --seed 7 > model.json
 ```
 
+## Design tokens
+
+The site's design values in the zer0-mistakes design kit's format. The contract, the token list and the open decisions: [`docs/design-tokens.md`](../docs/design-tokens.md).
+
+### `generate_design_tokens.mjs`
+
+The repo's entry point to `zer0-design`, the design kit's CLI. Without a flag it runs `zer0-design build`, which writes `assets/css/bash-tokens.css` from `zer0.design.json` and `design/bash.tokens.json`: BASH's own tokens (the dark band's gradient stops, the skin's link color for dark-scoped bands, the figure backdrop, the logo palette), stamped with the kit's checksum line. The theme already declares the skin's tokens, so the config asks for the site's changes only. `--check` runs `zer0-design build --check` (the file is current) and `zer0-design check assets/css --literals assets/css` (no edited stamped file, the skin's contrast, no hex color in a stylesheet), then four checks only this site can make: the file holds none of the theme's tokens, `user-overrides.css` imports it first, every `--zer0-bash-*` name a stylesheet or template reads is declared, and `bash.logo.*` agrees with `_config.yml` `theme_color` and `assets/brand/color_scheme`. Node 20 and the kit only. The kit is not on npm: `ZER0_DESIGN_CLI` names its `zer0-design.mjs`, and the script exits 2 with the command to run when it is unset or too old.
+
+```bash
+export ZER0_DESIGN_CLI=/path/to/zer0-mistakes/packages/cli/zer0-design.mjs
+node scripts/generate_design_tokens.mjs          # zer0-design build: write assets/css/bash-tokens.css
+node scripts/generate_design_tokens.mjs --check  # exit 1 if stale, edited, unwired, or a stray color literal
+```
+
+### `compare_design_tokens.mjs`
+
+Proves a design-layer change repainted nothing. Loads the same pages of two served builds in Chromium, in light and dark mode with JavaScript off, and compares every element's computed colors, gradients, radii and shadows, plus every custom property on `<html>` and on each `data-bs-theme` block. Exits 1 on any difference; `--out` writes the report. Needs `@playwright/test`, the dependency `verify/runner.mjs` already uses.
+
+```bash
+node scripts/compare_design_tokens.mjs --before http://127.0.0.1:4601 --after http://127.0.0.1:4602
+node scripts/compare_design_tokens.mjs --before <url> --after <url> --paths /,/contact/ --out report.json
+```
+
 ## The content loop (`loop/`)
 
 The deterministic half of the [content loop](../docs/content-loop.md) — the daily routine that turns the practice's own recent work into a new article every other day and an improvement to an existing page on the days between. Standard library only; every script has a `--self-test`. The model does only the writing.
