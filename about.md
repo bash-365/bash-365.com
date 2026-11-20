@@ -2,10 +2,8 @@
 title: BASH Consulting
 description: BASH Consulting is a Denver-based IT consultancy bringing enterprise cloud, ERP, and accounting systems within reach of small and medium-sized businesses.
 excerpt: Who we are, what we do, and the experience behind BASH Consulting — a Denver IT practice for small and medium-sized businesses.
-layout: default
+layout: marketing
 preview: /assets/images/office.jpg
-sidebar:
-  nav: dynamic
 keywords:
   - Denver IT consulting
   - small business IT

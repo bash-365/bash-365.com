@@ -5,7 +5,7 @@ description: Cloud architecture and migration for Denver SMBs across AWS, Azure,
 preview: /images/previews/cloud-architecture.jpg
 snippet: Plan, migrate, and run your business on AWS, Azure, or GCP — with cloud infrastructure sized and priced for a small business.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - Cloud Architecture
   - AWS

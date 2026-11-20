@@ -3,10 +3,8 @@ title: Privacy policy
 description: How BASH Consulting collects, uses, and protects information from visitors and clients across bash-365.com and our consulting engagements
 excerpt: What information BASH Consulting collects, how we use and protect it, and the choices you have — for visitors and clients alike.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 preview: /assets/images/office.jpg
-sidebar:
-  nav: dynamic
 keywords:
   - BASH Consulting privacy policy
   - data protection

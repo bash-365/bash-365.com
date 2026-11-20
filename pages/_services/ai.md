@@ -5,7 +5,7 @@ description: AI consulting for Denver SMBs — document processing, workflow aut
 preview: /images/previews/ai-solutions-and-intelligent-automation.jpg
 snippet: Automate document handling, reporting, and repetitive back-office work with AI that runs on your own systems — and keeps a person approving what matters.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - Denver AI consultant
   - AI consulting for small business

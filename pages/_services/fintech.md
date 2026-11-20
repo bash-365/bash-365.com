@@ -5,7 +5,7 @@ description: Accounting systems, AP automation, and financial modeling for Denve
 preview: /images/previews/finance-tech.jpg
 snippet: Build accounting systems, automate AP, and model finance on the tools you already use.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - Financial Technology
   - Accounting Information Systems

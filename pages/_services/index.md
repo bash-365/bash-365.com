@@ -5,7 +5,7 @@ description: Denver IT consulting for small and medium businesses — AI automat
 preview: /images/previews/services.jpg
 snippet: From cloud and ERP to data, custom software, and IT strategy — practical, enterprise-grade technology for Denver small and medium businesses.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - Denver IT consulting
   - small business IT services
