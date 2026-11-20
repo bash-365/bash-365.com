@@ -1,0 +1,48 @@
+# =============================================================================
+# verify/scenarios/marketing-pages.yml — a USER SCENARIO (scenario/v1)
+# =============================================================================
+# kit: verify v0.1.0. Step reference: verify/scenarios/smoke-home.yml.
+#
+# What a buyer does before a first call: land on the home page, open a question
+# in the FAQ, read a service page, check a case study, and find the contact
+# details. Proves the marketing layout (_layouts/marketing.html) and the BASH
+# design layer (assets/css/user-overrides.css) render on the pages they cover,
+# without the documentation chrome the theme's default layout adds.
+# =============================================================================
+id: marketing-pages
+feature: B365-010
+title: "Buyer-facing pages render in the marketing layout"
+description: "A prospect reads the home page, opens an FAQ answer, reads a service page and a case study, and finds the contact details."
+viewports: [desktop, mobile]
+steps:
+  - goto: /
+  - expect: { status: 200 }
+  - expect: { visible: ".bash-hero h1" }
+  - expect: { visible: ".bash-stats" }
+  - expect: { count: { selector: "h1", min: 1, max: 1 } }
+  - expect: { no_horizontal_scroll: true }
+  - screenshot: home
+  - click: "button[aria-controls=faq-3]"
+  - expect: { visible: "#faq-3 .accordion-body" }
+  - wait: { ms: 600 }   # let the panel finish opening before the screenshot
+  - screenshot: home-faq-open
+  - goto: /services/erp/
+  - expect: { status: 200 }
+  - expect: { visible: ".bash-page-header h1" }
+  - expect: { visible: ".bash-breadcrumb" }
+  - expect: { count: { selector: "h1", min: 1, max: 1 } }
+  - expect: { count: { selector: "#bdSidebar", min: 0, max: 0 } }
+  - expect: { count: { selector: "text=Edit on GitHub", min: 0, max: 0 } }
+  - expect: { no_horizontal_scroll: true }
+  - screenshot: service
+  - goto: /case-studies/qad-mfgpro-upgrade/
+  - expect: { status: 200 }
+  - expect: { visible: ".bash-outcome" }
+  - screenshot: case-study
+  - goto: /contact/
+  - expect: { status: 200 }
+  - expect: { visible: ".bash-contact-panel a[href^='mailto:']" }
+  - expect: { visible: ".bash-contact-panel a[href^='tel:']" }
+  - expect: { no_horizontal_scroll: true }
+  - expect: { no_console_errors: true }
+  - screenshot: contact

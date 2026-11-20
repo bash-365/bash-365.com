@@ -97,3 +97,20 @@ features:
     docs: "docs/content-loop.md"
     tests:
       - scripts/loop/directives.py
+  # B365-009 is reserved by docs/amendments/0002-mission-statement.md (proposed).
+  - id: B365-010
+    title: "Marketing layout and design layer for the buyer-facing pages"
+    description: "The home page, services, case studies, about, contact, AI operations and privacy pages render in a marketing layout (`_layouts/marketing.html`, `_layouts/landing.html`) styled by the site's design layer (`assets/css/user-overrides.css`, loaded through the theme's `user_overrides` hook): a page header with breadcrumb, a readable column with an \"On this page\" rail, an FAQ accordion, a contact-details panel, and a footer that carries contact details and site links. Toolkit docs and posts keep the theme's layouts"
+    implemented: true
+    status: shipped
+    prd: [TBD]
+    surface: ui
+    link: "_layouts/marketing.html"
+    docs: ".github/instructions/jekyll-theme.instructions.md"
+    scenarios:
+      - verify/scenarios/marketing-pages.yml
+    evidence:
+      - test/evidence/marketing-pages/
+    verified:
+      date: 2026-11-20
+      by: agent

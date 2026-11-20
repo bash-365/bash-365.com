@@ -1,0 +1,580 @@
+{
+  "id": "marketing-pages",
+  "title": "Buyer-facing pages render in the marketing layout",
+  "features": [
+    "B365-010"
+  ],
+  "path": "verify/scenarios/marketing-pages.yml",
+  "started": "2026-11-20T01:08:31.791Z",
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/",
+          "ok": true,
+          "ms": 828
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-hero h1"
+          },
+          "ok": true,
+          "ms": 32
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-stats"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h1",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1280,
+            "cw": 1280
+          },
+          "ms": 2
+        },
+        {
+          "step": "screenshot",
+          "arg": "home",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/desktop-home.png",
+          "ms": 125
+        },
+        {
+          "step": "click",
+          "arg": "button[aria-controls=faq-3]",
+          "ok": true,
+          "ms": 90
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#faq-3 .accordion-body"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 600
+          },
+          "ok": true,
+          "ms": 602
+        },
+        {
+          "step": "screenshot",
+          "arg": "home-faq-open",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/desktop-home-faq-open.png",
+          "ms": 49
+        },
+        {
+          "step": "goto",
+          "arg": "/services/erp/",
+          "ok": true,
+          "ms": 547
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-page-header h1"
+          },
+          "ok": true,
+          "ms": 12
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-breadcrumb"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h1",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#bdSidebar",
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "text=Edit on GitHub",
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1280,
+            "cw": 1280
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "service",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/desktop-service.png",
+          "ms": 92
+        },
+        {
+          "step": "goto",
+          "arg": "/case-studies/qad-mfgpro-upgrade/",
+          "ok": true,
+          "ms": 532
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-outcome"
+          },
+          "ok": true,
+          "ms": 9
+        },
+        {
+          "step": "screenshot",
+          "arg": "case-study",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/desktop-case-study.png",
+          "ms": 85
+        },
+        {
+          "step": "goto",
+          "arg": "/contact/",
+          "ok": true,
+          "ms": 528
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-contact-panel a[href^='mailto:']"
+          },
+          "ok": true,
+          "ms": 19
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-contact-panel a[href^='tel:']"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1280,
+            "cw": 1280
+          },
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "contact",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/desktop-contact.png",
+          "ms": 69
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/marketing-pages/desktop-home.png",
+        "test/evidence/marketing-pages/desktop-home-faq-open.png",
+        "test/evidence/marketing-pages/desktop-service.png",
+        "test/evidence/marketing-pages/desktop-case-study.png",
+        "test/evidence/marketing-pages/desktop-contact.png"
+      ],
+      "evals": {},
+      "final_url": "http://127.0.0.1:4143/contact/"
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "ok": true,
+      "steps": [
+        {
+          "step": "goto",
+          "arg": "/",
+          "ok": true,
+          "ms": 653
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-hero h1"
+          },
+          "ok": true,
+          "ms": 12
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-stats"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h1",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "home",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/mobile-home.png",
+          "ms": 64
+        },
+        {
+          "step": "click",
+          "arg": "button[aria-controls=faq-3]",
+          "ok": true,
+          "ms": 30
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": "#faq-3 .accordion-body"
+          },
+          "ok": true,
+          "ms": 1
+        },
+        {
+          "step": "wait",
+          "arg": {
+            "ms": 600
+          },
+          "ok": true,
+          "ms": 602
+        },
+        {
+          "step": "screenshot",
+          "arg": "home-faq-open",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/mobile-home-faq-open.png",
+          "ms": 27
+        },
+        {
+          "step": "goto",
+          "arg": "/services/erp/",
+          "ok": true,
+          "ms": 539
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-page-header h1"
+          },
+          "ok": true,
+          "ms": 19
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-breadcrumb"
+          },
+          "ok": true,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h1",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#bdSidebar",
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "text=Edit on GitHub",
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 3
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "service",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/mobile-service.png",
+          "ms": 45
+        },
+        {
+          "step": "goto",
+          "arg": "/case-studies/qad-mfgpro-upgrade/",
+          "ok": true,
+          "ms": 523
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-outcome"
+          },
+          "ok": true,
+          "ms": 19
+        },
+        {
+          "step": "screenshot",
+          "arg": "case-study",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/mobile-case-study.png",
+          "ms": 39
+        },
+        {
+          "step": "goto",
+          "arg": "/contact/",
+          "ok": true,
+          "ms": 524
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-contact-panel a[href^='mailto:']"
+          },
+          "ok": true,
+          "ms": 16
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-contact-panel a[href^='tel:']"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_console_errors": true
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "screenshot",
+          "arg": "contact",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/mobile-contact.png",
+          "ms": 35
+        }
+      ],
+      "console_errors": [],
+      "screenshots": [
+        "test/evidence/marketing-pages/mobile-home.png",
+        "test/evidence/marketing-pages/mobile-home-faq-open.png",
+        "test/evidence/marketing-pages/mobile-service.png",
+        "test/evidence/marketing-pages/mobile-case-study.png",
+        "test/evidence/marketing-pages/mobile-contact.png"
+      ],
+      "evals": {},
+      "final_url": "http://127.0.0.1:4143/contact/"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-11-20T01:08:38.788Z",
+  "base": "http://127.0.0.1:4143"
+}
