@@ -2,7 +2,7 @@
   "id": "reputation-service",
   "title": "Step through the recorded review-reply demo on the service page",
   "features": [
-    "B365-010"
+    "B365-012"
   ],
   "path": "verify/scenarios/reputation-service.yml",
   "started": "2026-11-26T21:22:50.471Z",

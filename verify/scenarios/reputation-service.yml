@@ -7,7 +7,7 @@
 # the business is fictional; the page has no horizontal scroll on a phone.
 # =============================================================================
 id: reputation-service
-feature: B365-010
+feature: B365-012
 title: "Step through the recorded review-reply demo on the service page"
 description: "A visitor opens /services/reputation/, picks the missed-appointment review in the demo, steps through what the agent read, its draft, the line a person added and the posted reply, then opens the injected-instruction review and shows every step."
 viewports: [desktop, mobile]
