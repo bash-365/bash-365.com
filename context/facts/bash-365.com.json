@@ -1,0 +1,70 @@
+{
+  "branch": "main",
+  "commit": "working tree",
+  "facts": {
+    "ci_calls_standard_ci": true,
+    "features": 9,
+    "sdlc": {
+      "backlog": "issues",
+      "tier": "active",
+      "type": "site"
+    }
+  },
+  "hub_name": "bash-365.com",
+  "kind": "site",
+  "live_url": "https://www.bash-365.com/",
+  "missing": [],
+  "name": "bash-365.com",
+  "profile": {
+    "commands": {
+      "commit": "working tree",
+      "path": "AGENTS.md",
+      "text": "# Jekyll site (http://localhost:4042)\ndocker-compose up\ndocker-compose exec -T jekyll bundle exec jekyll build --config '_config.yml,_config_dev.yml'   # validate a build\ndocker-compose down\n\n# Content and doctrine gates\npython3 scripts/content_lint.py          # editorial contract; lints the whole repo, exit 1 on errors\npython3 scripts/doctrine_check.py        # structural doctrine checks\npython3 tools/unwrap-prose.py --check    # Markdown: one paragraph per line (--write fixes)\n\n# The org brain\npython3 scripts/brain/brain.py --self-test\npython3 scripts/brain/brain.py check     # registry + standard valid, no secrets; warns when stale\npython3 scripts/brain/brain.py build     # regenerate brain/ and context/ after changing a source\n\n# Extension\ncd extension && npm install && npm run lint && npm run compile && npm test\n\n# Governance (from a bamr87/bamr87 checkout)\npython3 <bamr87/bamr87>/tools/governance_lint.py check .\npython3 <bamr87/bamr87>/tools/governance_lint.py prd-sync . --write\n\n# Publish: /commit-publish — branch, PR, CI green, merge commit; deploy runs on the merge to main\ngit switch -c docs/<slug> && git push -u origin HEAD && gh pr create --fill"
+    },
+    "conventions": {
+      "commit": "working tree",
+      "path": "AGENTS.md",
+      "text": "- **Backlog of record:** GitHub Issues (`.github/sdlc.yml`, `backlog.mode: issues`); `editorial:directive` issues from the hub feed the content lanes. **Definition of Done:** `.github/pull_request_template.md`. **Decisions:** ADRs in `docs/adr/`.\n- **Commits:** Conventional Commits, `<type>(<scope>): <subject>`, type ∈ `feat fix docs refactor chore ci`, scope ∈ `posts pages services config extension prompts docs toolkit brain`. Author is `Amr Abdel-Motaleb`.\n- **Branches and merging: pull requests only, never push to `main`.** Branch off `main` (`feature/` `fix/` `docs/` `refactor/` `test/` `chore/`), push only when asked, open a pull request, wait for CI (`ci.yml`, `build-validate.yml`, the Azure SWA staging build), and merge with a **merge commit**: never squash or rebase, never `--admin`, never force-push. `main` has no branch protection, so this is a convention you keep, not a setting that enforces it.\n- **Changelog:** add user-visible changes to `CHANGELOG.md` under `[Unreleased]`.\n- **Minimal, surgical changes.** Match the surrounding style; do not refactor adjacent code or restructure the remote theme.\n- **Governed content.** Customer-facing copy obeys `content-style.instructions.md` and `brand.instructions.md`: no banned phrases, acronyms expanded on first use, sentence-case headings, one H1, `description` 120–155 characters with no trailing period, one CTA. **Enact, don't announce:** never name a piece's own creative device in reader-facing text. The final polish pass on any content is done with Opus 4.8.\n- **Deterministic-first.** If a step can be a script, it is a script (`scripts/`); spend the model where judgment is needed.\n- **Never:** invent metrics, client names, logos or certifications (describe what frameworks require; never claim BASH is certified); commit secrets (refuse literal `ghp_*`, `sk-*`, `AKIA*`; keys live server-side in `api/` or Azure app settings); hand-edit generated files (`_data/playbook.yml`, tool tables, `brain/` and `context/`, the PRD feature-catalog block); commit `_site/`, `node_modules/`, `vendor/` or `.playwright-mcp/`; mix site and extension changes in one commit.\n\n**Obsidian wikilinks (a repeated foot-gun).** Internal cross-links use `[[Page Title]]`, resolved client-side in production. Use the pipeless form only: kramdown turns `[[a|b]]` into a table; reword instead of aliasing. The wiki index covers collection docs and pages with an `.html` `output_ext`, not root-level pages (`tools.md`, `ai-operations.md`): link those with a normal Markdown link. Full detail: the `wikilinks` skill.\n\n**Theme overrides.** The site is a thin consumer of `bamr87/zer0-mistakes`; anything under `_includes/` or `_layouts/` that shares a path with the theme shadows it. [`.theme-overrides.yml`](.theme-overrides.yml) is the source of truth for those forks: fork a file, add its row with an honest reason. Today: `_layouts/landing.html` (the bespoke homepage), `_includes/analytics/posthog.html` (consent gate; retirable now that theme v1.28.0 ships `posthog.privacy.*`, in its own PR after diffing the rendered init on both stacks), `_includes/analytics/google-tag-manager-head.html` (a deliberate no-op stub) and `assets/images/wizard-on-journey.png` (our image at a theme path). `_data/**` and `_plugins/**` are not overrides: Jekyll never loads either from a theme. `_data/authors.yml` exists because `remote_theme` does not ship it; its `name:` values must match post `author:` strings byte for byte.\n\n**Build stacks.** Know which config you are in:\n\n| Stack | Config | Theme source | Built by CI? |\n|---|---|---|---|\n| Local dev | `_config.yml,_config_dev.yml` | path gem (`/zer0-mistakes` mount), port 4042 | No |\n| GitHub Pages | `_config.yml` alone | `remote_theme`, untagged | Yes (`build-pages`) |\n| Azure Static Web Apps | `_config.yml,_config.azure.yml` | `Gemfile.azure` gem pin | Yes (`build-azure`) |\n\nLocal dev is the only stack where `_plugins/` run; GitHub Pages is safe mode, so anything that depends on a local plugin must also work without it. CI never builds the local-dev stack: validate against the stack the change ships on, and treat a green PR as evidence about Pages and Azure only."
+    },
+    "deviations": {
+      "commit": "working tree",
+      "path": "AGENTS.md",
+      "text": "none (`.github/sdlc.yml` declares `deviations: []`)"
+    },
+    "done_when": {
+      "commit": "working tree",
+      "path": "AGENTS.md",
+      "text": "**Done** means the gates under Stack & commands pass for what you touched, the nearest README and this file say what changed, and a human merges the pull request."
+    },
+    "hard_rules": {
+      "commit": "working tree",
+      "path": "AGENTS.md",
+      "text": "- **Never:** invent metrics, client names, logos or certifications (describe what frameworks require; never claim BASH is certified); commit secrets (refuse literal `ghp_*`, `sk-*`, `AKIA*`; keys live server-side in `api/` or Azure app settings); hand-edit generated files (`_data/playbook.yml`, tool tables, `brain/` and `context/`, the PRD feature-catalog block); commit `_site/`, `node_modules/`, `vendor/` or `.playwright-mcp/`; mix site and extension changes in one commit."
+    },
+    "layout": {
+      "commit": "working tree",
+      "path": "AGENTS.md",
+      "text": "| Path | What lives there |\n|---|---|\n| `pages/` | Site content: `_posts/` (corp, erp, muses, tech), `_services/`, `_toolkit/`, `_case-studies/`, `_about/` |\n| `_data/` | Site data (entity, navigation, taxonomy, characters, the content loop) and `org/`, the org registry, standard and brain config |\n| `_layouts/`, `_includes/`, `_plugins/`, `assets/` | Site-local overrides of the remote theme, local plugins (dev only), static assets |\n| `brain/`, `notes/`, `context/` | The org brain, in README's layout: generated notes, hand-written notes, and the machine layer (graph, facts, reports, other org repos' source manifests) |\n| `scripts/` | Content linter, doctrine check, the content loop (`loop/`), the brain (`brain/`), preview images, publishing helpers |\n| `extension/` | Prompt Orchestrator (independent sub-project) |\n| `api/`, `infra/azure/` | Azure Functions chat proxy; Bicep and bootstrap for Static Web Apps |\n| `docs/` | Operations docs, the constitution, amendments and ADRs (excluded from the build) |\n| `.github/`, `.claude/`, `.agents/`, `.codex/` | Instructions, prompts and workflows; the Claude layer and its Codex mirror |\n| `features/`, `verify/`, `drafts/` | Feature catalog, browser verification scenarios, unpublished drafts |"
+    },
+    "purpose": {
+      "commit": "working tree",
+      "path": "AGENTS.md",
+      "text": "The source of [bash-365.com](https://www.bash-365.com), the site of BASH Consulting (Bourne Again Solutions Hero), a Denver IT consulting practice for small and medium businesses, and the organization's context hub. It is three things; treat them independently and **never mix the site and the extension in one commit**:\n\n1. **Jekyll site** (repo root): the marketing and content site on the `bamr87/zer0-mistakes` remote theme, deployed on every merge to `main`. The primary project.\n2. **VS Code extension** (`extension/`): *Prompt Orchestrator*, a self-contained TypeScript sub-project that runs the shared `.github/prompts/` library from the editor.\n3. **The org brain** (`brain/`, `notes/`, `context/`, `scripts/brain/`, `_data/org/`): BASH's knowledge, rules and repositories as one queryable vault, so any agent can contribute to any org repository consistently. It is the organization's overlay on the fleet brain, [bamr87/README](https://github.com/bamr87/README), built to the same contracts. See [docs/brain.md](docs/brain.md).\n\nThe repo is a working demonstration of what BASH sells, a practice that runs on **governed AI**: rules in files, reusable playbooks, agents that draft, humans who approve. When you work here you maintain the showcase too, so practice what we preach. **Done** means the gates under Stack & commands pass for what you touched, the nearest README and this file say what changed, and a human merges the pull request."
+    }
+  },
+  "readiness": {
+    "must": 0,
+    "should": 0
+  },
+  "repo": "bash-365/bash-365.com",
+  "role": "member",
+  "schema": "org-facts/v1",
+  "status": "active",
+  "summary": "BASH Consulting's website, its governed AI content pipeline, the Prompt Orchestrator VS Code extension, and the org brain every agent reads first.",
+  "trust": "first-party",
+  "uses": [
+    "bamr87",
+    "zer0-mistakes",
+    "zer0-CMS"
+  ]
+}

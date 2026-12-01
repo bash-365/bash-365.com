@@ -1,11 +1,25 @@
 #!/usr/bin/env python3
-"""The organization: its registry, its agent-readiness standard, the audit, the
-snapshots of other org repos, and the brief an agent reads before contributing.
+"""The organization: its registry, its agent-readiness standard, the source manifests of
+the other org repos, their profiles, the audit, and the work order an agent reads first.
 
-Read-only toward every repository except this one: `sync` clones (or reads a
-local checkout of) each member repo and copies its agent-facing docs into
-`brain/sources/<name>/`, redacted and stripped of hidden characters. Nothing
-here pushes, opens a pull request, or writes outside `brain/`.
+README (bamr87/README) is the fleet's knowledge plane: it crawls every org repository's
+documentation. This module keeps only what the organization needs on top of it, in
+README's shapes:
+
+* `sync` reads each member repo (a local checkout or an anonymous shallow clone) and
+  writes `context/sources/<name>.json`, a source manifest with README's survey keys,
+  plus the agent files the checks read (`context/sources/<name>/`), redacted and
+  stripped of hidden characters;
+* `profile` reads a repo's own canonical files into the fields README's ADR 0003 (K3)
+  plans for its facts (purpose, done-when, commands, layout, conventions, hard rules,
+  deviations), each citing the file and commit it came from;
+* `audit` checks members against `_data/org/standard.yml` and reports in README's
+  finding shape (check, cls, severity, repo, subject, message, remedy, evidence);
+* `pack` is the work order, named for ADR 0003's `knowledge_pack`: org rules, the
+  repo's profile, its gaps and the notes relevant to the task, within a token budget.
+
+Read-only toward every repository except this one; nothing here pushes or writes outside
+`context/`.
 """
 from __future__ import annotations
 
@@ -20,7 +34,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from common import (HOME_REPO, NOTES_DIR, REPOS_PATH, ROOT, SOURCES_DIR, STANDARD_PATH, YamlError,
-                    fence_untrusted, read_text, read_yaml, rel, scrub, strip_hidden, summary)
+                    fence_untrusted, frontmatter, read_text, read_yaml, rel, scrub, sha256, strip_hidden,
+                    summary)
 
 ROLES = {"member", "upstream"}
 STATUSES = {"active", "maintenance", "archived", "experiment"}
@@ -28,13 +43,14 @@ LEVELS = {"must", "should"}
 REQUIRED_REPO_KEYS = ("name", "repo", "role", "branch", "status", "kind", "summary", "agent_file")
 SIX_HEADINGS = ("what this repo is", "stack & commands", "layout", "conventions", "fleet context",
                 "standard deviations")
-# Files a check reads or tests for; `sync` records their presence for every member.
+# Files a check tests for; `sync` records their presence for every member (README's survey reads the tree).
 CHECK_FILES = ("AGENTS.md", "CLAUDE.md", "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md",
-               "docs/constitution.md", "features/features.yml", ".github/workflows/ci.yml")
+               "docs/constitution.md", "features/features.yml", ".github/workflows/ci.yml",
+               ".github/sdlc.yml")
 COPY_TEXT = ("AGENTS.md", "CLAUDE.md")
 STANDARD_CI = "bamr87/bamr87/.github/workflows/standard-ci.yml@"
-MANIFEST = "_manifest.json"
-BRAIN_URL = "github.com/bash-365/bash-365.com/tree/main/brain"
+SOURCE_SCHEMA = "1.0"                      # README context/sources/<name>.json schema_version
+PROFILE_FIELDS = ("purpose", "done_when", "commands", "layout", "conventions", "hard_rules", "deviations")
 
 
 # --------------------------------------------------------------------------- #
@@ -119,7 +135,7 @@ def repo_entry(reg: dict, name: str) -> dict | None:
 
 
 # --------------------------------------------------------------------------- #
-# A repository as the checks see it: a live checkout or a committed snapshot
+# A repository as the checks see it: a live checkout or a committed source manifest
 # --------------------------------------------------------------------------- #
 
 
@@ -127,8 +143,8 @@ def repo_entry(reg: dict, name: str) -> dict | None:
 class RepoView:
     name: str
     repo: str
-    root: Path | None           # a checkout (this repo, or --workspace)
-    snapshot: Path | None       # brain/sources/<name>/
+    root: Path | None           # a checkout (this repo, or a sync working copy)
+    snapshot: Path | None       # context/sources/<name>/
     manifest: dict
 
     def exists(self, path: str) -> bool:
@@ -142,24 +158,45 @@ class RepoView:
 
     @property
     def commit(self) -> str:
-        return str(self.manifest.get("commit") or "")
+        return str((self.manifest.get("head") or {}).get("sha") or "")[:12] or "working tree"
 
     @property
     def available(self) -> bool:
         return self.root is not None or bool(self.manifest)
 
+    def fact(self, key: str):
+        if self.root is not None:
+            return repo_facts(self.root).get(key)
+        return (self.manifest.get("facts") or {}).get(key)
+
 
 def view_for(entry: dict, home_root: Path = ROOT, sources: Path = SOURCES_DIR) -> RepoView:
     if entry["repo"] == HOME_REPO:
-        return RepoView(entry["name"], entry["repo"], home_root, None, {"commit": "working tree"})
-    snap = sources / entry["name"]
-    manifest = {}
-    if (snap / MANIFEST).exists():
-        try:
-            manifest = json.loads(read_text(snap / MANIFEST))
-        except json.JSONDecodeError:
-            manifest = {}
-    return RepoView(entry["name"], entry["repo"], None, snap, manifest)
+        return RepoView(entry["name"], entry["repo"], home_root, None, {})
+    manifest_path = sources / f"{entry['name']}.json"
+    try:
+        manifest = json.loads(read_text(manifest_path)) if manifest_path.exists() else {}
+    except json.JSONDecodeError:
+        manifest = {}
+    return RepoView(entry["name"], entry["repo"], None, sources / entry["name"], manifest)
+
+
+def repo_facts(root: Path) -> dict:
+    """The facts a check or a profile needs that a copied file would not carry."""
+    sdlc_text = read_text(root / ".github/sdlc.yml")
+    sdlc = {}
+    for key in ("type", "tier"):
+        m = re.search(rf"^{key}:\s*([\w-]+)", sdlc_text, re.M)
+        if m:
+            sdlc[key] = m.group(1)
+    m = re.search(r"^backlog:\s*\n\s+mode:\s*([\w-]+)", sdlc_text, re.M)
+    if m:
+        sdlc["backlog"] = m.group(1)
+    return {
+        "ci_calls_standard_ci": STANDARD_CI in read_text(root / ".github/workflows/ci.yml"),
+        "sdlc": sdlc,
+        "features": len(re.findall(r"^\s*-\s+id:\s*\S", read_text(root / "features/features.yml"), re.M)),
+    }
 
 
 # --------------------------------------------------------------------------- #
@@ -204,7 +241,7 @@ def t_claude_pointer(v: RepoView, c: dict) -> tuple[bool, str]:
 
 def t_no_scaffold(v: RepoView, c: dict) -> tuple[bool, str]:
     hits = []
-    for f in ("AGENTS.md", "CLAUDE.md"):
+    for f in COPY_TEXT:
         if v.exists(f):
             n = len(re.findall(r"<!--\s*TODO:", v.read(f)))
             if n:
@@ -240,17 +277,15 @@ def t_exists(v: RepoView, c: dict) -> tuple[bool, str]:
 def t_ci_caller(v: RepoView, c: dict) -> tuple[bool, str]:
     if not v.exists(".github/workflows/ci.yml"):
         return False, "no .github/workflows/ci.yml"
-    if v.root is None:   # a snapshot records the fact, not the workflow file (no nested .github/workflows/ here)
-        ok = bool((v.manifest.get("facts") or {}).get("ci_calls_standard_ci"))
-    else:
-        ok = STANDARD_CI in v.read(".github/workflows/ci.yml")
+    ok = bool(v.fact("ci_calls_standard_ci"))
     return (ok, "" if ok else "ci.yml does not call the hub's standard-ci.yml")
 
 
 def t_links_brain(v: RepoView, c: dict) -> tuple[bool, str]:
     text = _agent_text(v)
     if v.repo == HOME_REPO:
-        return ("brain/" in text, "" if "brain/" in text else "AGENTS.md does not name brain/")
+        ok = "brain/" in text and "notes/" in text
+        return (ok, "" if ok else "AGENTS.md does not name brain/ and notes/")
     ok = "bash-365/bash-365.com" in text and "brain" in text.lower()
     return (ok, "" if ok else "the agent file does not point at the org brain")
 
@@ -272,11 +307,11 @@ def audit_repo(entry: dict, std: dict, view: RepoView | None = None) -> dict:
             else "archived"
         return result
     if not view.available:
-        result["skipped"] = "no snapshot yet: run `python3 scripts/brain/brain.py sync`"
+        result["skipped"] = "no source manifest yet: run `python3 scripts/brain/brain.py sync`"
         return result
+    hub = entry.get("hub_name") or entry["name"]
     for c in std.get("checks") or []:
         ok, detail = TESTS[c["test"]](view, c)
-        hub = entry.get("hub_name") or entry["name"]
         result["results"].append({
             "id": c["id"], "ups": c.get("ups"), "level": c["level"], "title": c["title"], "pass": ok,
             "detail": detail, "fix": c["fix"],
@@ -292,8 +327,22 @@ def audit(reg: dict, std: dict) -> list[dict]:
     return [audit_repo(e, std) for e in reg.get("repos") or [] if e.get("role") == "member"]
 
 
+def findings(audits: list[dict]) -> list[dict]:
+    """Every gap as a README survey finding (scripts/context_engine/analyze/finding.py's fields)."""
+    out = []
+    for a in audits:
+        for r in a.get("results") or []:
+            if r["pass"]:
+                continue
+            out.append({"check": r["id"], "cls": "gap", "severity": "error" if r["level"] == "must" else "warn",
+                        "repo": a["name"], "subject": r["title"], "message": r["detail"] or r["title"],
+                        "remedy": r["fix"], "evidence": {"ups": r["ups"], "commit": a["commit"],
+                                                         "remediate": r["remediate"]}})
+    return out
+
+
 # --------------------------------------------------------------------------- #
-# Snapshots of other org repos
+# Source manifests of the other org repos (sync)
 # --------------------------------------------------------------------------- #
 
 
@@ -317,41 +366,42 @@ def find_checkout(entry: dict, workspace: Path) -> Path | None:
 
 
 def snapshot(entry: dict, checkout: Path, dest_root: Path = SOURCES_DIR) -> dict:
-    """Copy a member repo's agent-facing docs into brain/sources/<name>/; return the manifest."""
+    """Write context/sources/<name>.json and the agent files the checks read; return the manifest."""
     dest = dest_root / entry["name"]
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
-    redactions = 0
-    copied = []
-    for path in sorted(set(list(entry.get("sources") or []) + list(COPY_TEXT))):
+    redactions, copied, digest = 0, [], []
+    for path in COPY_TEXT:
         src = checkout / path
         if not src.is_file():
             continue
         text = strip_hidden(read_text(src))
         clean = scrub(text)
         redactions += sum(1 for a, b in zip(text.splitlines(), clean.splitlines()) if a != b)
-        out = dest / path
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(clean.rstrip() + "\n", encoding="utf-8")
+        (dest / path).write_text(clean.rstrip() + "\n", encoding="utf-8")
         copied.append(path)
-    md = [str(dest / p) for p in copied if p.endswith(".md")]
+        digest.append(f"{path}:{sha256(clean)[:16]}")
+    md = [str(dest / p) for p in copied]
     if md:   # this repo's prose gate (one paragraph per line) applies to every tracked Markdown file
         subprocess.run([sys.executable, str(ROOT / "tools" / "unwrap-prose.py"), "--write", *md],
                        capture_output=True, text=True, check=False)
+    sha = _git("rev-parse", "HEAD", cwd=checkout)
     manifest = {
-        "repo": entry["repo"], "branch": entry["branch"],
-        "commit": _git("rev-parse", "HEAD", cwd=checkout)[:12],
+        "schema_version": SOURCE_SCHEMA, "name": entry["name"], "repo": entry["repo"],
+        "url": f"https://github.com/{entry['repo']}", "default_branch": entry["branch"],
+        "head": {"sha": sha, "date": _git("log", "-1", "--format=%cI", cwd=checkout)},
+        "fingerprint": sha256("\n".join(digest))[:16],
         "files": {p: (checkout / p).exists() for p in CHECK_FILES},
-        "facts": {"ci_calls_standard_ci": STANDARD_CI in read_text(checkout / ".github/workflows/ci.yml")},
-        "copied": copied, "redacted_lines": redactions,
+        "facts": repo_facts(checkout), "copied": copied, "redacted_lines": redactions,
     }
-    (dest / MANIFEST).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (dest_root / f"{entry['name']}.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
+                                                    encoding="utf-8")
     return manifest
 
 
 def sync(reg: dict, workspace: Path | None = None, only: str | None = None, log=print) -> list[dict]:
-    """Refresh every member snapshot (not this repo, which the brain reads live)."""
+    """Refresh every member's source manifest (not this repo's, which the brain reads live)."""
     done = []
     for entry in reg.get("repos") or []:
         if entry.get("role") != "member" or entry["repo"] == HOME_REPO:
@@ -371,7 +421,7 @@ def sync(reg: dict, workspace: Path | None = None, only: str | None = None, log=
                 shutil.rmtree(tmp, ignore_errors=True)
             continue
         manifest = snapshot(entry, checkout)
-        log(f"synced {entry['repo']}@{manifest['commit']}: {len(manifest['copied'])} files"
+        log(f"synced {entry['repo']}@{manifest['head']['sha'][:12]}: {len(manifest['copied'])} agent file(s)"
             + (f", {manifest['redacted_lines']} line(s) redacted" if manifest["redacted_lines"] else ""))
         done.append(manifest)
         if tmp:
@@ -380,18 +430,16 @@ def sync(reg: dict, workspace: Path | None = None, only: str | None = None, log=
 
 
 # --------------------------------------------------------------------------- #
-# Reading another repo's agent file: the parts a brief needs
+# Profiles: README ADR 0003 K3's fields, read from the repo's own canonical files
 # --------------------------------------------------------------------------- #
 
 
 def section(text: str, *names: str) -> str:
     """The body of the first `##` section whose heading matches one of `names`."""
     wanted = {n.lower() for n in names}
-    lines = text.splitlines()
     out: list[str] = []
-    grab = False
-    fence = False
-    for line in lines:
+    grab = fence = False
+    for line in text.splitlines():
         if line.lstrip().startswith(("```", "~~~")):
             fence = not fence
         if not fence and re.match(r"^##\s", line):
@@ -405,7 +453,7 @@ def section(text: str, *names: str) -> str:
 
 
 def commands(text: str) -> str:
-    """The first fenced block under the commands heading, else the first bash block anywhere."""
+    """The first fenced block under the commands heading, else the first shell block anywhere."""
     for body in (section(text, "stack & commands", "essential commands", "commands", "development"), text):
         m = re.search(r"```(?:bash|sh|shell|console)?\n(.*?)```", body, re.S)
         if m:
@@ -413,106 +461,143 @@ def commands(text: str) -> str:
     return ""
 
 
-def operating_rules() -> str:
-    """The org's hand-written operating rules note, body only."""
-    from common import frontmatter
+def profile(view: RepoView, agent_file: str) -> dict:
+    """{field: {text, path, commit}} for each field the agent file states; README K3's field list."""
+    # AGENTS.md is the canonical agent file (fleet decision D4) whenever a repo has one.
+    path = next((p for p in ("AGENTS.md", agent_file, "CLAUDE.md") if p and view.exists(p)), "")
+    text = view.read(path) if path else ""
+    if not text:
+        return {}
+    purpose = section(text, "what this repo is", "what this repository is", "project snapshot")
+    done = " ".join(s.strip() for s in re.split(r"(?<=[.!?])\s+", purpose) if re.search(r"\bdone\b", s, re.I))
+    conventions = section(text, "conventions", "operating rules")
+    never = "\n".join(l for l in conventions.splitlines() if re.match(r"^\s*-\s+\*\*Never", l))
+    fields = {
+        "purpose": purpose, "done_when": done, "commands": commands(text),
+        "layout": section(text, "layout", "repository layout", "project structure"),
+        "conventions": conventions,
+        "hard_rules": section(text, "hard rules", "rules of this repo") or never,
+        "deviations": section(text, "standard deviations"),
+    }
+    return {k: {"text": v, "path": path, "commit": view.commit} for k, v in fields.items() if v}
 
-    path = NOTES_DIR / "org-operating-rules.md"
-    text = read_text(path)
+
+def facts(entry: dict, std: dict) -> dict:
+    """context/facts/<name>.json: the registry row, the profile, the repo's facts and readiness."""
+    view = view_for(entry)
+    out = {
+        "schema": "org-facts/v1", "name": entry["name"], "repo": entry["repo"], "role": entry["role"],
+        "status": entry["status"], "kind": entry["kind"], "branch": entry["branch"],
+        "live_url": entry.get("live_url"), "hub_name": entry.get("hub_name"), "uses": entry.get("uses") or [],
+        "summary": entry["summary"], "trust": "first-party" if entry["repo"] == HOME_REPO else "untrusted-third-party",
+    }
+    if entry.get("role") == "upstream":
+        out["change_here"] = entry.get("change_here")
+        return out                                    # metadata only, like README's roster-only cards
+    out["commit"] = view.commit
+    prof = profile(view, entry.get("agent_file") or "AGENTS.md")
+    out["profile"] = prof
+    out["missing"] = [f for f in PROFILE_FIELDS if f not in prof]
+    out["facts"] = (repo_facts(view.root) if view.root is not None else view.manifest.get("facts")) or {}
+    a = audit_repo(entry, std, view)
+    out["readiness"] = {"must": a.get("errors", 0), "should": a.get("warnings", 0)} if a.get("checked") else None
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# The work order (README ADR 0003's knowledge_pack)
+# --------------------------------------------------------------------------- #
+
+
+def operating_rules() -> str:
+    """The org's hand-written operating-rules note, body only, its Sources list dropped."""
+    text = read_text(NOTES_DIR / "org-operating-rules.md")
     if not text:
         return ""
     body = re.sub(r"\A\s*# [^\n]*\n", "", frontmatter(text)[1]).strip()
-    base = rel(path.parent)
-
-    def to_root(m: re.Match) -> str:   # relative links in the note → repo-root paths, so the brief reads anywhere
-        target = m.group(2)
-        if re.match(r"^[a-z][a-z0-9+.-]*:|^/|^#", target, re.I):
-            return m.group(0)
-        return f"[{m.group(1)}]({posixpath.normpath(posixpath.join(base, target))})"
-
-    return re.sub(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)\)", to_root, body)
+    return re.split(r"\n## Sources\b", body)[0].strip()
 
 
-def brief(reg: dict, std: dict, entry: dict, task: str = "", vault=None, limit: int = 8) -> dict:
+def pack(reg: dict, std: dict, entry: dict, task: str = "", vault=None, limit: int = 8) -> dict:
     """Everything an agent needs before its first commit in `entry`."""
-    view = view_for(entry)
-    agent_file = entry.get("agent_file") or "AGENTS.md"
-    text = view.read(agent_file)
-    if not text and agent_file != "CLAUDE.md" and view.read("CLAUDE.md"):
-        agent_file, text = "CLAUDE.md", view.read("CLAUDE.md")
-    first_party = entry["repo"] == HOME_REPO
-    result = audit_repo(entry, std, view) if entry.get("role") == "member" else None
-    related = vault.search(task, limit=limit) if (vault is not None and task) else []
-    return {
-        "repo": entry["repo"], "name": entry["name"], "role": entry["role"], "status": entry["status"],
-        "branch": entry["branch"], "kind": entry["kind"], "live_url": entry.get("live_url"),
-        "summary": entry["summary"], "change_here": entry.get("change_here"), "hub_name": entry.get("hub_name"),
-        "hub_drift": entry.get("hub_drift"), "task": task,
-        "agent_file": agent_file, "agent_file_source": "working tree" if first_party else (
-            f"brain/sources/{entry['name']}/{agent_file} @ {view.commit}" if view.available else None),
-        "trust": "first-party" if first_party else "untrusted-third-party",
-        "commands": commands(text) if text else "",
-        "conventions": section(text, "conventions", "operating rules") if text else "",
-        "rules": operating_rules(),
-        "gaps": [r for r in (result or {}).get("results", []) if not r["pass"]],
-        "audit_skipped": (result or {}).get("skipped"),
-        "related": related,
-    }
+    f = facts(entry, std)
+    result = audit_repo(entry, std) if entry.get("role") == "member" else None
+    return {**f, "task": task, "rules": operating_rules(),
+            "gaps": [r for r in (result or {}).get("results", []) if not r["pass"]],
+            "audit_skipped": (result or {}).get("skipped"),
+            "related": vault.search(task, limit=limit) if (vault is not None and task) else []}
 
 
-def render_brief(b: dict) -> str:
-    out = [f"# Brief: {b['repo']}", ""]
-    if b["task"]:
-        out += [f"**Task:** {b['task']}", ""]
-    out += [f"{b['summary']}", "",
-            f"- Role: {b['role']} · status: {b['status']} · kind: {b['kind']} · default branch: `{b['branch']}`"]
-    if b.get("live_url"):
-        out.append(f"- Live: {b['live_url']}")
-    if b.get("hub_name"):
-        out.append(f"- Hub registry name: `{b['hub_name']}` (bamr87/bamr87 `_data/projects.yml`)")
-    if b.get("hub_drift"):
-        out.append(f"- Registry drift: {b['hub_drift']}")
+def render_pack(p: dict, budget_tokens: int | None = None) -> str:
+    """The work order as Markdown; trimmed (related notes, then long sections) to fit a token budget."""
+    related = list(p["related"])
+    cap = None
+    while True:
+        text = _render_pack(p, related, cap)
+        if budget_tokens is None or len(text) // 4 <= budget_tokens:
+            return text
+        if related:
+            related.pop()
+        elif cap is None or cap > 400:
+            cap = 1200 if cap is None else cap // 2
+        else:
+            return text
+
+
+def _render_pack(p: dict, related: list[dict], cap: int | None) -> str:
+    def clip(s: str) -> str:
+        return s if cap is None or len(s) <= cap else s[:cap].rstrip() + "\n[trimmed to fit the budget]"
+
+    out = [f"# Work order: {p['repo']}", ""]
+    if p["task"]:
+        out += [f"**Task:** {p['task']}", ""]
+    out += [p["summary"], "", f"- Role: {p['role']} · status: {p['status']} · kind: {p['kind']} · "
+                              f"default branch: `{p['branch']}`"]
+    if p.get("live_url"):
+        out.append(f"- Live: {p['live_url']}")
+    if p.get("hub_name"):
+        out.append(f"- Fleet registry name: `{p['hub_name']}` (bamr87/bamr87 `_data/projects.yml`; "
+                   f"its corpus and card in bamr87/README)")
     out.append("")
-    if b["role"] == "upstream":
+    if p["role"] == "upstream":
         out += ["## Where this changes", "",
-                f"The organization builds on {b['repo']} and never forks it. {b['change_here']} "
-                f"Open the pull request in {b['repo']}, following its own `{b['agent_file']}`.", ""]
-    out += ["## Org operating rules", "", b["rules"] or "_brain/notes/org-operating-rules.md is missing._", ""]
-    out += ["## The repo's own agent file", ""]
-    if b["agent_file_source"]:
-        out.append(f"Read `{b['agent_file']}` in full before editing (here: {b['agent_file_source']}). "
-                   "Its rules win over this brief wherever they are more specific.")
-    else:
-        out.append("No snapshot yet: run `python3 scripts/brain/brain.py sync`, or read the agent file in the checkout.")
-    out.append("")
-    if b["commands"]:
-        cmd = f"```bash\n{b['commands']}\n```"
-        if b["trust"] != "first-party":
-            cmd = fence_untrusted(cmd, b["repo"], b["agent_file"])
-        out += ["### Commands (the gates to run)", "", cmd, ""]
-    if b["conventions"]:
-        conv = b["conventions"]
-        if b["trust"] != "first-party":
-            conv = fence_untrusted(conv, b["repo"], b["agent_file"])
-        out += ["### Conventions", "", conv, ""]
-    if b["role"] == "member":
+                f"The organization builds on {p['repo']} and never forks it. {p['change_here']} "
+                f"Open the pull request in {p['repo']}, following its own agent file.", ""]
+    out += ["## Org operating rules", "", p["rules"] or "_notes/org-operating-rules.md is missing._", ""]
+    prof = p.get("profile") or {}
+    if p["role"] == "member":
+        src = next(iter(prof.values()), {})
+        out += ["## The repo's profile", "",
+                f"Read from `{src.get('path', '?')}` at `{src.get('commit', '?')}`. Read the whole file before "
+                "editing: where it is more specific than this work order, it wins.", ""]
+        labels = {"purpose": "What it is", "done_when": "Done when", "commands": "Commands (the gates to run)",
+                  "conventions": "Conventions", "hard_rules": "Hard rules", "deviations": "Standard deviations"}
+        for key, label in labels.items():
+            if key not in prof:
+                continue
+            body = clip(prof[key]["text"])
+            if key == "commands":
+                body = f"```bash\n{body}\n```"
+            if p["trust"] != "first-party":
+                body = fence_untrusted(body, p["repo"])
+            out += [f"### {label}", "", body, ""]
+        if p.get("missing"):
+            out += [f"Not stated in the agent file: {', '.join(p['missing'])}.", ""]
         out += ["## Agent-readiness gaps", ""]
-        if b["audit_skipped"]:
-            out.append(f"Not audited: {b['audit_skipped']}.")
-        elif not b["gaps"]:
+        if p["audit_skipped"]:
+            out.append(f"Not audited: {p['audit_skipped']}.")
+        elif not p["gaps"]:
             out.append("None: the repo meets every check in `_data/org/standard.yml`.")
-        for g in b["gaps"]:
+        for g in p["gaps"]:
             line = f"- **{g['id']}** ({g['level']}{', ' + g['ups'] if g['ups'] else ''}) {g['title']}"
             line += f": {g['detail']}. Fix: {g['fix']}" if g["detail"] else f". Fix: {g['fix']}"
             if g.get("remediate"):
                 line += f" From a hub checkout: `{g['remediate']}`."
             out.append(line)
         out.append("")
-    if b["related"]:
+    if related:
         out += ["## What the brain knows about the task", ""]
-        for r in b["related"]:
-            tag = " (snapshot, untrusted)" if r["trust"] != "first-party" else ""
-            out.append(f"- [{r['title']}]({r['path']}){tag}: {summary(r['description'], 140)}")
+        out += [f"- `{r['path']}` {r['title']}: {summary(r['summary'], 140)}" for r in related]
         out.append("")
     out += ["## Definition of done", "",
             "- [ ] Work on a branch (`<type>/<slug>`), never the default branch; one repository per pull request.",
@@ -520,11 +605,12 @@ def render_brief(b: dict) -> str:
             "- [ ] Update the nearest README and the agent file if commands, layout or rules changed.",
             "- [ ] A user-facing change gets its `features/features.yml` entry; a hard-to-reverse one an ADR.",
             "- [ ] Conventional Commit title; draft pull request; never merge a gated one (label `needs-amr`).",
-            "- [ ] If you learned something the next agent needs, save it: `python3 scripts/brain/brain.py save`.",
+            "- [ ] If you learned something the next agent needs, file it: `python3 scripts/brain/brain.py save`.",
             ""]
     return "\n".join(out).rstrip() + "\n"
 
 
-__all__ = ["CHECK_FILES", "RepoView", "TESTS", "audit", "audit_repo", "brief", "commands", "find_checkout",
-           "load_registry", "load_standard", "render_brief", "repo_entry", "section", "snapshot", "sync",
-           "validate_registry", "validate_standard", "view_for", "YamlError", "BRAIN_URL"]
+__all__ = ["CHECK_FILES", "PROFILE_FIELDS", "RepoView", "TESTS", "audit", "audit_repo", "commands", "facts",
+           "find_checkout", "findings", "load_registry", "load_standard", "pack", "profile", "render_pack",
+           "repo_entry", "repo_facts", "section", "snapshot", "sync", "validate_registry", "validate_standard",
+           "view_for", "YamlError"]

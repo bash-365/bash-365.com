@@ -12,7 +12,7 @@ Dual-purpose repository:
 
 Treat each sub-project independently; do not mix Jekyll and extension concerns in a single commit.
 
-The repository is also the org brain (`brain/`, `scripts/brain/`, [`docs/brain.md`](../docs/brain.md)): before changing this or any other BASH repository, run `python3 scripts/brain/brain.py brief <repo> --task "…"` and cite the notes you used.
+The repository is also the org brain (`brain/`, `scripts/brain/`, [`docs/brain.md`](../docs/brain.md)): before changing this or any other BASH repository, run `python3 scripts/brain/brain.py pack <repo> --task "…"` and cite the notes you used.
 
 ## Tech Stack
 

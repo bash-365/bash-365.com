@@ -39,7 +39,7 @@ Navigation files follow the **zer0-mistakes theme v0.22+** schema. See [`navigat
 
 ## Org brain data
 
-`org/` holds what the [org brain](../docs/brain.md) needs to know about the organization rather than the site: `repos.yml` (the member repositories and the upstreams the org builds on), `standard.yml` (the agent-readiness checks, each citing the hub's UPS id) and `brain.yml` (which files are notes, of what kind). All three use the YAML subset `loop/_lib.py` reads. Validate with `python3 scripts/brain/brain.py repos --check`.
+`org/` holds what the [org brain](../docs/brain.md) needs to know about the organization rather than the site: `repos.yml` (the member repositories and the upstreams the org builds on), `standard.yml` (the agent-readiness checks, each citing the hub's UPS id) and `brain.yml` (README's collect and brain rules, the kinds and the explorer's groups). All three use the YAML subset `loop/_lib.py` reads. Validate with `python3 scripts/brain/brain.py repos --check`.
 
 ## Entity Data
 

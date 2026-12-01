@@ -8,7 +8,7 @@
 # Each check cites the UPS id it implements (`ups:`); the hub's text governs and
 # its conformance gate (tools/conformance.py) remains the authority for the
 # whole standard. This file does not fork the standard: it picks the rows an
-# agent needs before its first commit, so `brain.py audit` and `brain.py brief`
+# agent needs before its first commit, so `brain.py audit` and `brain.py pack`
 # can say what is missing in plain words and how to fix it.
 #
 #   level: must    a gap blocks consistent agent work; the audit counts it as an error

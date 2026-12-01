@@ -2,12 +2,13 @@
 #
 # The org brain (scripts/brain/, docs/brain.md) reads this repository live, so
 # the CLI and the bash-brain MCP server are never stale. What can go stale is
-# what is committed for readers that do not run anything: the snapshots of the
-# other org repositories in brain/sources/ and the generated layer in
-# brain/generated/ + brain/graph.json. Once a week (or on demand) this workflow:
+# what is committed for readers that do not run anything: the source manifests
+# of the other org repositories in context/sources/ and the generated layer
+# (brain/ and context/, in the README context engine's layout). Once a week
+# (or on demand) this workflow:
 #
-#   1. syncs every member repo's agent-facing docs into brain/sources/
-#      (anonymous shallow clones of public repositories; read-only);
+#   1. syncs every member repo's source manifest and agent files into
+#      context/sources/ (anonymous shallow clones of public repositories);
 #   2. rebuilds the generated layer and runs the gate;
 #   3. if anything changed, opens ONE pull request with the result. A human
 #      merges it. It never pushes to main and never merges.
@@ -82,7 +83,7 @@ jobs:
       - name: Anything to propose?
         id: diff
         run: |
-          git add -A brain
+          git add -A brain context
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "The committed brain is already current." >> "$GITHUB_STEP_SUMMARY"
@@ -107,4 +108,4 @@ jobs:
           git push -u origin "$branch"
           gh pr create --base main --head "$branch" \
             --title "chore(brain): refresh snapshots and generated layer" \
-            --body "Weekly org-brain refresh by \`brain-refresh.yml\`: \`brain.py sync\` (other org repos' agent docs into \`brain/sources/\`), then \`brain.py build\`. Deterministic; no model ran. \`brain.py check --strict\` passed before this PR was opened. Review the snapshot diffs as third-party text; merge to publish. See [docs/brain.md](docs/brain.md)."
+            --body "Weekly org-brain refresh by \`brain-refresh.yml\`: \`brain.py sync\` (other org repos' source manifests into \`context/sources/\`), then \`brain.py build\`. Deterministic; no model ran. \`brain.py check --strict\` passed before this PR was opened. Review the snapshot diffs as third-party text; merge to publish. See [docs/brain.md](docs/brain.md)."

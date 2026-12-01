@@ -1,0 +1,68 @@
+{
+  "branch": "main",
+  "commit": "3dc5fb6fcf06",
+  "facts": {
+    "ci_calls_standard_ci": true,
+    "features": 4,
+    "sdlc": {
+      "backlog": "issues",
+      "tier": "active",
+      "type": "site"
+    }
+  },
+  "hub_name": "bash-365-apex",
+  "kind": "site",
+  "live_url": "https://bash-365.com",
+  "missing": [],
+  "name": "bash-365-apex",
+  "profile": {
+    "commands": {
+      "commit": "3dc5fb6fcf06",
+      "path": "AGENTS.md",
+      "text": "# install: nothing\n# run:     open index.html   (or any static server, e.g. python3 -m http.server)\n# test:    the CI gate (.github/workflows/ci.yml) — the fleet's shared standard-ci"
+    },
+    "conventions": {
+      "commit": "3dc5fb6fcf06",
+      "path": "AGENTS.md",
+      "text": "- **Backlog of record:** GitHub Issues with the fleet labels. Pick up issues labelled `agent:ready`; never touch `agent:hold` or `human-review`.\n- **Definition of Done:** the checklist in `.github/pull_request_template.md` (the fleet default is inherited when the repo has none). Every box is ticked before merge.\n- **Commits:** Conventional Commits (`feat fix docs style refactor test chore perf ci build`). The PR title is the squash subject.\n- **Branches:** `feature/`, `fix/`, `docs/`, `refactor/`, `test/` or `chore/` off `main`.\n- **Changelog:** `CHANGELOG.md` records notable changes.\n- **Never:** push to `main` directly, commit secrets, or add a build step. This repo must stay a plain static redirect."
+    },
+    "deviations": {
+      "commit": "3dc5fb6fcf06",
+      "path": "AGENTS.md",
+      "text": "- UPS-REPO-02/03: no source, test or docs directories. The product is two HTML files; the README is the whole documentation."
+    },
+    "done_when": {
+      "commit": "3dc5fb6fcf06",
+      "path": "AGENTS.md",
+      "text": "A change is done when both redirects still land on the same path at `www`."
+    },
+    "hard_rules": {
+      "commit": "3dc5fb6fcf06",
+      "path": "AGENTS.md",
+      "text": "- **Never:** push to `main` directly, commit secrets, or add a build step. This repo must stay a plain static redirect."
+    },
+    "layout": {
+      "commit": "3dc5fb6fcf06",
+      "path": "AGENTS.md",
+      "text": "| Path | What |\n| --- | --- |\n| `index.html` | Redirect for the root path |\n| `404.html` | Redirect for every other path, keeping the path |\n| `CNAME` | Custom domain for GitHub Pages |\n| `.nojekyll` | Serves the files as-is, without a Jekyll build |"
+    },
+    "purpose": {
+      "commit": "3dc5fb6fcf06",
+      "path": "AGENTS.md",
+      "text": "A client-side redirect from the `bash-365.com` apex domain to `https://www.bash-365.com`, served by GitHub Pages for BASH Consulting. DNS for the apex is hosted where ALIAS records are unavailable, so the apex points at GitHub Pages and this repo answers with a redirect that keeps the path. A change is done when both redirects still land on the same path at `www`. Retire the repo if the apex ever moves to a DNS host with ALIAS support."
+    }
+  },
+  "readiness": {
+    "must": 0,
+    "should": 0
+  },
+  "repo": "bash-365/bash-365-apex",
+  "role": "member",
+  "schema": "org-facts/v1",
+  "status": "maintenance",
+  "summary": "Client-side redirect from the bash-365.com apex domain to www, served by GitHub Pages because the Microsoft 365 DNS host has no ALIAS records.",
+  "trust": "untrusted-third-party",
+  "uses": [
+    "bamr87"
+  ]
+}
