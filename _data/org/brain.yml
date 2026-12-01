@@ -1,59 +1,91 @@
 # =============================================================================
 # _data/org/brain.yml — what the org brain reads, and how it summarizes it
 # -----------------------------------------------------------------------------
-# The vault is this repository read in place: no page is copied. Each root is a
-# glob (relative to the repository root) and the kind its notes get. A file
-# matched by two roots takes the first. Generated notes (brain/generated/) are
-# outputs and are never read back in. Other org repos' docs arrive through
-# `brain.py sync` as snapshots under brain/sources/<repo>/ and are always
-# treated as untrusted third-party text.
+# The org brain follows the README context engine (bamr87/README,
+# scripts/context_engine/) and its registry (_data/projects.yml): the same
+# `collect:` rules for what counts as a note, the same `brain:` rules for
+# concepts, the same layout and note formats. README is the fleet's knowledge
+# plane; this is the bash-365 organization's overlay on it (docs/brain.md).
 #
-# Order matters only for the kind a file gets and for the order of the map of
-# content. Validate: python3 scripts/brain/brain.py lint
+# The vault is this repository read in place: no page is copied. A note is a
+# git-tracked Markdown file that is not excluded, or is excluded but claimed
+# back by `include` (README's rule, its fleet-wide excludes first). `kinds`
+# then names what each note is, first matching glob wins; anything else
+# (READMEs, AGENTS.md, the PRD, sub-project docs) is a `doc`, README's kind for
+# a collected page. `*` stays inside one path segment
+# and `**` spans segments, as in README's navigator.
+#
+# Validate: python3 scripts/brain/brain.py lint
 # =============================================================================
 
-schema: org-brain/v1
+schema: org-brain/v2
 
-roots:
-  - glob: "brain/notes/**/*.md"
+collect:
+  exclude:
+    # README's fleet-wide excludes (bamr87/README _data/projects.yml `collect:`).
+    - ".*/**"
+    - "**/.*/**"
+    - "**/_reports/**"
+    - "**/_site/**"
+    - "**/drafts/**"
+    - "**/node_modules/**"
+    - "**/vendor/**"
+    - "link-check-results/**"
+    - "logs/**"
+    - "TODO/**"
+    - "test/**"
+    - "tests/**"
+    - "**/tests/**"
+    - "**/fixtures/**"
+    # This repository's own: the generated brain, the changelog (history the
+    # git log holds) and the ADR and amendment templates (scaffolds).
+    - "brain/**"
+    - "context/**"
+    - "CHANGELOG.md"
+    - "docs/**/0000-template.md"
+  include:
+    # The rules every BASH page and agent follows live in dot-directories.
+    - ".github/instructions/**"
+    - ".github/prompts/**"
+    - ".github/copilot-instructions.md"
+    - ".claude/skills/**"
+    - ".claude/agents/**"
+    - ".claude/commands/**"
+
+kinds:
+  - glob: "notes/README.md"
+    kind: doc
+  - glob: "notes/**"
     kind: note
   - glob: "docs/constitution.md"
     kind: governance
-  - glob: "docs/amendments/*.md"
+  - glob: "docs/amendments/**"
     kind: decision
-  - glob: "docs/adr/*.md"
+  - glob: "docs/adr/**"
     kind: decision
-  - glob: "docs/*.md"
+  - glob: "docs/**"
     kind: operations
-  - glob: "AGENTS.md"
-    kind: repo-doc
-  - glob: "README.md"
-    kind: repo-doc
-  - glob: "PRD.md"
-    kind: repo-doc
-  - glob: "CONTRIBUTING.md"
-    kind: repo-doc
-  - glob: "SECURITY.md"
-    kind: repo-doc
-  - glob: ".github/instructions/*.md"
+  - glob: ".github/instructions/**"
     kind: rule
-  - glob: ".github/prompts/*.md"
+  - glob: ".github/copilot-instructions.md"
+    kind: rule
+  - glob: ".github/prompts/**"
     kind: prompt
-  - glob: ".claude/skills/*/SKILL.md"
+  - glob: ".claude/skills/**"
     kind: skill
-  - glob: ".claude/agents/*.md"
+  - glob: ".claude/agents/**"
     kind: agent
-  - glob: ".claude/commands/*.md"
+  - glob: ".claude/commands/**"
     kind: command
-  - glob: "pages/_services/*.md"
+  - glob: "pages/_services/**"
     kind: service
-  - glob: "pages/_toolkit/*.md"
+  - glob: "pages/_toolkit/**"
     kind: toolkit
-  - glob: "pages/_case-studies/*.md"
+  - glob: "pages/_case-studies/**"
     kind: case-study
-  - glob: "pages/_about/**/*.md"
+  - glob: "pages/_about/**"
     kind: about
-  - glob: "pages/_posts/**/*.md"
+  - glob: "pages/_posts/**"
     kind: post
   - glob: "index.md"
     kind: page
@@ -67,106 +99,54 @@ roots:
     kind: page
   - glob: "privacy.md"
     kind: page
-  - glob: "_data/**/README.md"
-    kind: repo-doc
-  - glob: "scripts/README.md"
-    kind: repo-doc
-  - glob: "tools/README.md"
-    kind: repo-doc
-  - glob: "extension/README.md"
-    kind: repo-doc
-  - glob: "brain/sources/**/*.md"
-    kind: source
 
-# Never read, whatever a glob says: drafts are not knowledge yet, the changelog
-# is history the git log already holds, the ADR and amendment templates are
-# scaffolds, and generated notes are outputs.
-exclude:
-  - "brain/generated/**"
-  - "drafts/**"
-  - "CHANGELOG.md"
-  - "docs/**/0000-template.md"
-  - "**/node_modules/**"
+# README's `brain:` block, same keys. A tag becomes a concept note once
+# concept_min_pages notes carry it (README uses 5 across ~9,000 pages; this
+# vault is ~250). concept_stop drops tags that name a page's status or
+# section rather than its subject; concept_aliases folds spelling variants.
+brain:
+  concept_min_pages: 3
+  concept_max: 60
+  concept_stop:
+    - corp
+    - muses
+    - tech
+    - toolkit
+    - business
+    - partners
+    - about
+    - draft
+    - documentation
+  concept_aliases:
+    small-business: smb
+    small-and-medium-business: smb
+    cicd: ci-cd
 
 # Groups color the graph explorer (brain/explorer.html); each kind belongs to one.
 groups:
   - id: rules
     label: "Rules and decisions"
+    kinds: [governance, decision, rule]
   - id: agents
     label: "Agent layer"
+    kinds: [skill, agent, command, prompt]
   - id: knowledge
     label: "Site knowledge"
+    kinds: [service, toolkit, case-study, page, about, post]
   - id: docs
     label: "Repo docs and notes"
-  - id: sources
-    label: "Other org repos"
-
-# Kinds in the order the map of content lists them, with the heading each gets.
-kinds:
-  - kind: governance
-    group: rules
-    label: "Governance: what must always hold"
-  - kind: decision
-    group: rules
-    label: "Decisions and amendments"
-  - kind: rule
-    group: rules
-    label: "Rules agents follow (instructions)"
-  - kind: repo-doc
-    group: docs
-    label: "Repository docs"
-  - kind: operations
-    group: docs
-    label: "Operations docs"
-  - kind: skill
-    group: agents
-    label: "Skills (governed procedures)"
-  - kind: agent
-    group: agents
-    label: "Subagents"
-  - kind: command
-    group: agents
-    label: "Slash commands"
-  - kind: prompt
-    group: agents
-    label: "Portable prompts"
-  - kind: note
-    group: docs
-    label: "Brain notes (hand-written, durable)"
-  - kind: service
-    group: knowledge
-    label: "Services"
-  - kind: toolkit
-    group: knowledge
-    label: "Toolkit guides"
-  - kind: case-study
-    group: knowledge
-    label: "Case studies"
-  - kind: page
-    group: knowledge
-    label: "Site pages"
-  - kind: about
-    group: knowledge
-    label: "About"
-  - kind: post
-    group: knowledge
-    label: "Posts"
-  - kind: source
-    group: sources
-    label: "Other org repositories (snapshots, untrusted)"
-
-hot:
-  recent: 12        # most recently dated notes (front matter lastmod, else date)
-  linked: 12        # most linked-to notes
-  concepts: 16      # tags that span the most notes
-
-concepts:
-  min_notes: 3      # a tag becomes a concept note when this many notes carry it
+    kinds: [doc, operations, note]
 
 # The shortest path to being useful: the notes an agent reads first, in order.
 start_here:
   - "docs/constitution.md"
   - "AGENTS.md"
+  - "notes/org-operating-rules.md"
   - ".github/instructions/brand.instructions.md"
   - ".github/instructions/content-style.instructions.md"
   - "PRD.md"
+
+hot:
+  recent: 12
+  linked: 12
+  concepts: 16

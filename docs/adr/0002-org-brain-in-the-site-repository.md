@@ -1,6 +1,6 @@
 # ADR 0002 — The org brain lives in the site repository, read in place
 
-- **Status**: proposed
+- **Status**: accepted (merged in bash-365/bash-365.com#99); superseded in part by [ADR 0003](0003-org-brain-follows-the-readme-context-engine.md)
 - **Date**: 2026-11-27
 - **Deciders**: proposed by Claude Code at the maintainer's request; accepted when the maintainer merges the pull request
 - **Related**: [docs/brain.md](../brain.md), feature B365-010, PRD FR5
@@ -44,4 +44,4 @@ Build the org brain in this repository, under `brain/` (vault outputs, notes, sn
 ## Supersedes / Superseded by
 
 - Supersedes: none
-- Superseded by: none
+- Superseded by: [ADR 0003](0003-org-brain-follows-the-readme-context-engine.md) in part: the layout, the contracts and the "vendor README's engine" alternative. The decision to build the org brain in this repository stands.

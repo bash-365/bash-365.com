@@ -4,7 +4,7 @@ The source for **[bash-365.com](https://bash-365.com)** — the site of BASH Con
 
 1. **Jekyll site** (repo root) — the marketing and content site, built on the [`bamr87/zer0-mistakes`](https://github.com/bamr87/zer0-mistakes) remote theme and deployed on every push to `main`.
 2. **VS Code extension** (`extension/`) — *Prompt Orchestrator*, a self-contained TypeScript extension that runs the shared prompt library in `.github/prompts/` from inside the editor.
-3. **The org brain** (`brain/`, `scripts/brain/`) — the organization's context source: BASH's knowledge, rules and repositories in one vault that people and AI agents query before they contribute to any org repository.
+3. **The org brain** (`brain/`, `notes/`, `context/`, `scripts/brain/`) — the organization's context source: BASH's knowledge, rules and repositories in one vault that people and AI agents query before they contribute to any org repository. It is the bash-365 overlay on the fleet brain, [bamr87/README](https://github.com/bamr87/README), and follows its contracts.
 
 The site is also a working demonstration of how the firm operates: it is written, reviewed, illustrated, validated, and shipped through a governed AI pipeline. See [`/tools/`](https://bash-365.com/tools/) and [`/ai-operations/`](https://bash-365.com/ai-operations/).
 
@@ -52,11 +52,11 @@ The vault is this repository read in place (services, toolkit, case studies, pos
 ```bash
 python3 scripts/brain/brain.py hot                                    # where to start
 python3 scripts/brain/brain.py query erp migration                    # ranked notes
-python3 scripts/brain/brain.py brief bash-365-apex --task "add a security.txt"   # the work order for an org repo
+python3 scripts/brain/brain.py pack bash-365-apex --task "add a security.txt"    # the work order for an org repo
 python3 scripts/brain/brain.py audit                                  # every org repo against the agent-readiness standard
 ```
 
-The generated layer in `brain/generated/` (hot cache, map of content, concepts, a card per repository with a Mermaid org map, the audit) is browsable on GitHub or in Obsidian, and `brain/explorer.html` draws the whole vault as an interactive graph you open straight from a checkout. The operator's guide is [`docs/brain.md`](docs/brain.md).
+The layout is README's: hand-written notes in `notes/`, generated notes in `brain/` (index with a Mermaid org map, hot cache, health, concepts, a note per repository), and the machine layer in `context/` (the graph, each repository's profile, the agent-readiness report). Open the repository as an Obsidian vault, or open `brain/explorer.html` in a browser for the whole vault as an interactive graph. The operator's guide is [`docs/brain.md`](docs/brain.md).
 
 ## Build and deploy
 
@@ -88,7 +88,7 @@ pages/_case-studies/   Anonymized engagement snapshots
 api/                   Azure Functions app (AI chat proxy)
 infra/azure/           Bicep + az bootstrap/cutover for Static Web Apps
 scripts/               Preview-image generator, content linter, playbook data, the brain engine
-brain/                 The org brain: notes, snapshots of the other org repos, generated layer
+brain/, notes/, context/   The org brain (README's layout): generated notes, hand-written notes, machine layer
 _data/org/             The org registry, the agent-readiness standard, the brain config
 extension/             VS Code extension (independent sub-project)
 .github/               AI-agent instructions, prompt library, workflows

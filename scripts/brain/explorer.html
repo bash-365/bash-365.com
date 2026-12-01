@@ -395,7 +395,7 @@ td.gap { color: var(--warn-fg); }
         el("tbody", {}, rows)]),
       el("h3", { text: "Most linked" }), noteList(top.map(function (n) { return n.i; }), function (n) { return n.inn.length + " in"; }),
       el("h3", { text: "Ask it from a terminal" }),
-      el("p", { class: "path", text: "python3 scripts/brain/brain.py brief <repo> --task \"…\"" })
+      el("p", { class: "path", text: "python3 scripts/brain/brain.py pack <repo> --task \"…\"" })
     );
   }
   function detail(n) {

@@ -1,0 +1,15 @@
+{
+  "branch": "main",
+  "change_here": "The zer0.json contract, the distribution lanes and the doctor check.",
+  "hub_name": "zer0-CMS",
+  "kind": "platform",
+  "live_url": null,
+  "name": "zer0-CMS",
+  "repo": "bamr87/zer0-CMS",
+  "role": "upstream",
+  "schema": "org-facts/v1",
+  "status": "active",
+  "summary": "The content platform that reads this repo's zer0.json contract and runs the LinkedIn and X distribution lanes the site's publish workflows call.",
+  "trust": "untrusted-third-party",
+  "uses": []
+}

@@ -1,0 +1,38 @@
+{
+  "copied": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "default_branch": "main",
+  "facts": {
+    "ci_calls_standard_ci": true,
+    "features": 0,
+    "sdlc": {
+      "backlog": "issues",
+      "tier": "active",
+      "type": "app"
+    }
+  },
+  "files": {
+    ".github/sdlc.yml": true,
+    ".github/workflows/ci.yml": true,
+    "AGENTS.md": true,
+    "CLAUDE.md": true,
+    "CONTRIBUTING.md": true,
+    "LICENSE": true,
+    "README.md": true,
+    "SECURITY.md": false,
+    "docs/constitution.md": false,
+    "features/features.yml": false
+  },
+  "fingerprint": "82f2dd7fbffcd00e",
+  "head": {
+    "date": "2026-11-27T10:45:53-06:00",
+    "sha": "6978098dffd7b3d23db962c9a706636fb69a1d17"
+  },
+  "name": "csv-vscoode",
+  "redacted_lines": 0,
+  "repo": "bash-365/csv-vscoode",
+  "schema_version": "1.0",
+  "url": "https://github.com/bash-365/csv-vscoode"
+}

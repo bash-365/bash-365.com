@@ -1,0 +1,80 @@
+{
+  "findings": [
+    {
+      "check": "ORG-REPO-02",
+      "cls": "gap",
+      "evidence": {
+        "commit": "6978098dffd7",
+        "remediate": null,
+        "ups": "UPS-REPO-14"
+      },
+      "message": "missing: SECURITY.md",
+      "remedy": "Add them from the hub's community kit (bash-365 repos do not inherit bamr87/.github's defaults: those reach only bamr87-owned repositories).",
+      "repo": "csv-vscoode",
+      "severity": "warn",
+      "subject": "SECURITY.md and CONTRIBUTING.md exist"
+    },
+    {
+      "check": "ORG-GOV-01",
+      "cls": "gap",
+      "evidence": {
+        "commit": "6978098dffd7",
+        "remediate": null,
+        "ups": "UPS-WORK-16"
+      },
+      "message": "missing: docs/constitution.md",
+      "remedy": "Seed docs/constitution.md and docs/amendments/ from the hub's governance kit.",
+      "repo": "csv-vscoode",
+      "severity": "warn",
+      "subject": "A constitution says what must always hold"
+    },
+    {
+      "check": "ORG-GOV-02",
+      "cls": "gap",
+      "evidence": {
+        "commit": "6978098dffd7",
+        "remediate": null,
+        "ups": "UPS-QA-50"
+      },
+      "message": "missing: features/features.yml",
+      "remedy": "Add features/features.yml (schema features/v1) with one entry per user-facing capability.",
+      "repo": "csv-vscoode",
+      "severity": "warn",
+      "subject": "A feature catalog lists what the repo does"
+    }
+  ],
+  "repos": [
+    {
+      "checked": true,
+      "checks": 12,
+      "commit": "working tree",
+      "must": 0,
+      "name": "bash-365.com",
+      "repo": "bash-365/bash-365.com",
+      "should": 0,
+      "skipped": null
+    },
+    {
+      "checked": true,
+      "checks": 12,
+      "commit": "3dc5fb6fcf06",
+      "must": 0,
+      "name": "bash-365-apex",
+      "repo": "bash-365/bash-365-apex",
+      "should": 0,
+      "skipped": null
+    },
+    {
+      "checked": true,
+      "checks": 12,
+      "commit": "6978098dffd7",
+      "must": 0,
+      "name": "csv-vscoode",
+      "repo": "bash-365/csv-vscoode",
+      "should": 3,
+      "skipped": null
+    }
+  ],
+  "schema": "org-agent-readiness/v1",
+  "standard": "_data/org/standard.yml"
+}

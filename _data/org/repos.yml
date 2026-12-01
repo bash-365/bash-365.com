@@ -4,13 +4,18 @@
 # The org brain (scripts/brain/, docs/brain.md) reads this file to know which
 # repositories make up the organization, how an agent should approach each one,
 # and which upstream projects the organization builds on but does not own.
+# The fleet-wide records stay where they are: the hub's _data/projects.yml is
+# the roster, and bamr87/README's _data/projects.yml says what its crawl
+# collects from each repository (bamr87/README#100 registers bash-365.com,
+# bash-365-apex and csv-vscoode there).
 #
-#   role: member    a repository in the bash-365 GitHub organization. The brain
-#                   snapshots its agent-facing docs into brain/sources/, audits
-#                   it against _data/org/standard.yml, and writes a repo card.
+#   role: member    a repository in the bash-365 GitHub organization. `sync`
+#                   writes its source manifest (context/sources/), the build
+#                   reads its profile into context/facts/, audits it against
+#                   _data/org/standard.yml and writes brain/projects/<name>.md.
 #   role: upstream  a project the org depends on and never forks. The brain
-#                   writes a card that says where to change it; it is not
-#                   audited here (the hub's conformance gate owns that).
+#                   writes a project note that says where to change it; it is
+#                   not audited here (the hub's conformance gate owns that).
 #
 # uses: the upstreams a member actually calls (reusable workflows and actions in
 # its .github/workflows/, the theme in _config.yml) or vendors (bashos carries
@@ -28,7 +33,7 @@
 # two disagree.
 #
 # Format: the YAML subset scripts/loop/_lib.py reads (no block scalars, no
-# anchors, no flow maps). Validate: python3 scripts/brain/brain.py repos --check
+# anchors, no flow maps). Validate: python3 scripts/brain/brain.py projects --check
 # =============================================================================
 
 schema: org-repos/v1
@@ -48,7 +53,6 @@ repos:
     stack: [jekyll, ruby, python, typescript]
     summary: "BASH Consulting's website, its governed AI content pipeline, the Prompt Orchestrator VS Code extension, and the org brain every agent reads first."
     agent_file: AGENTS.md
-    sources: [AGENTS.md, README.md, PRD.md, docs/constitution.md]
     uses: [bamr87, zer0-mistakes, zer0-CMS]
 
   - name: bash-365-apex
@@ -62,7 +66,6 @@ repos:
     stack: [html, github-pages]
     summary: "Client-side redirect from the bash-365.com apex domain to www, served by GitHub Pages because the Microsoft 365 DNS host has no ALIAS records."
     agent_file: AGENTS.md
-    sources: [AGENTS.md, README.md, PRD.md, docs/constitution.md]
     uses: [bamr87]
 
   - name: csv-vscoode
@@ -76,7 +79,6 @@ repos:
     stack: [typescript, vscode]
     summary: "CSV Grid Editor, a VS Code extension published as bash-365.csv-grid-viewer: a spreadsheet grid over delimited files with filters, SQL queries and re-runnable pipelines."
     agent_file: AGENTS.md
-    sources: [AGENTS.md, README.md, docs/README.md]
     uses: [bamr87]
 
   - name: label-studio
@@ -90,7 +92,6 @@ repos:
     stack: [typescript, vscode]
     summary: "Label Studio, a VS Code extension (id bash-365.label-studio; the repository was bamr87/zpl-viewer until 2026-12-03): read, preview, create, merge and deploy ZPL II and EPL2 thermal labels, offline except for deployment."
     agent_file: AGENTS.md
-    sources: [AGENTS.md, README.md, PRD.md, docs/constitution.md]
     uses: [bamr87]
     # The hub row has no live_url or docs_url; the docs site above answers.
     # Fix the hub entry in bamr87/bamr87, not here.
@@ -107,7 +108,6 @@ repos:
     stack: [python, langgraph, opencode, shell]
     summary: "bashOS, a terminal-first AI runtime: Markdown slash commands routed by a LangGraph kernel onto the OpenCode engine, behind a CLI, a terminal desktop and a GUI. On a machine of its own it is a layer on Amrchy, installed from one ISO."
     agent_file: AGENTS.md
-    sources: [AGENTS.md, README.md, docs/constitution.md]
     uses: [bamr87, amrchy]
 
   - name: ".github"
@@ -120,7 +120,6 @@ repos:
     stack: [yaml, github-actions]
     summary: "The organization's GitHub profile and its fleet instance of the hub (bamr87/bamr87 ADR 0011): the registry of org repositories the console reads, the settings overlay and the weekly instance check. Edit _data/projects.yml, then regenerate the profile's project list with the hub's tools/dash upgrade."
     agent_file: README.md
-    sources: [README.md]
     uses: [bamr87]
     # No hub_name: the hub registry has no row for this repository (its own
     # `.github` row is bamr87/.github). The skeleton comes from the hub's
