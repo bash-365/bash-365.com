@@ -122,26 +122,26 @@ Shared helpers: a strict YAML-subset reader/writer for `_data/loop/*.yml` (no bl
 
 ## The org brain (`brain/`)
 
-The organization's context source: this repository read in place as one vault, plus hand-written notes and snapshots of the other org repos, with a brief for any agent about to contribute to an org repository. Standard library only; reuses `loop/_lib.py` for data files and `content_lint.py` for front matter. Operator's guide: [`docs/brain.md`](../docs/brain.md).
+The organization's context source, built to the README context engine's contracts (bamr87/README): this repository read in place as one vault under README's collect rule, with README's layout, note and graph formats, CLI verbs and MCP tool names, plus the org registry, the agent-readiness standard and the work order. Standard library only; reuses `loop/_lib.py` for data files and `content_lint.py` for front matter. Operator's guide: [`docs/brain.md`](../docs/brain.md).
 
 ### `brain/brain.py`
 
-The command line: `hot`, `query`, `note`, `neighbours`, `repos`, `brief`, `audit`, `sync`, `build`, `check`, `lint`, `save`.
+The command line, with README's verbs: `hot`, `query`, `note`, `neighbours`, `projects`, `facts`, `pack` (the work order; `brief` is an alias), `audit`, `status`, `sync`, `build`, `check`, `lint`, `save`.
 
 ```bash
-python3 scripts/brain/brain.py brief bash-365-apex --task "add a security.txt"
-python3 scripts/brain/brain.py build        # rewrite brain/generated/ and brain/graph.json
+python3 scripts/brain/brain.py pack bash-365-apex --task "add a security.txt"
+python3 scripts/brain/brain.py build        # rewrite brain/ and context/
 python3 scripts/brain/brain.py check        # the CI gate (staleness warns; --strict fails)
 python3 scripts/brain/brain.py --self-test  # the tests in brain/test_brain.py
 ```
 
 ### `brain/mcp_server.py`
 
-The read-only `bash-brain` MCP server registered in `.mcp.json`: the same answers over stdio JSON-RPC, other repositories' text fenced as `untrusted-doc`.
+The read-only `bash-brain` MCP server registered in `.mcp.json`: README's tool names, provenance key and `untrusted-doc` fence, plus `knowledge_pack`, `get_standard` and `audit`.
 
 ### `brain/vault.py`, `brain/org.py`, `brain/generate.py`, `brain/common.py`
 
-The note model and link resolver; the registry, the standard's checks, `sync` and the brief; the generated layer; shared plumbing.
+The note model, link resolver and graph; the registry, the standard's checks, `sync`, profiles and the work order; the generated layer; shared plumbing and README's constants. `explorer.html` is the graph explorer's template.
 
 ## Preview images
 

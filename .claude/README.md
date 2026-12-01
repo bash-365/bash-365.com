@@ -14,8 +14,8 @@ Start at the root [`CLAUDE.md`](../CLAUDE.md). This file maps what lives here an
 │   ├── linkedin-share/      Draft on-brand LinkedIn company-page copy, staged for approval
 │   ├── brand/               Apply the BASH verbal + visual identity
 │   ├── content-loop/        One cycle of the content loop: plan → write from real work → gate → ledger → one PR
-│   ├── org-brain/           Ask, cite and grow the org brain (docs/brain.md)
-│   ├── org-contribute/      Contribute to any org repository the same way: brief → rules → gates → one PR
+│   ├── org-brain/           Ask, cite and grow the org brain, README's framework for the org (docs/brain.md)
+│   ├── org-contribute/      Contribute to any org repository the same way: work order → rules → gates → one PR
 │   └── _shared/quarantine.md  Shared guardrails every agent + skill cites: untrusted-input quarantine, honesty rule, merge discipline (agent-context kit v0.4.0)
 ├── agents/              # Subagents — delegate a bounded job to a fresh context
 │   ├── article-reviewer-editor.md   Editorial + SEO + frontmatter review (has project memory)

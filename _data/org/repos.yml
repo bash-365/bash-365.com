@@ -4,13 +4,17 @@
 # The org brain (scripts/brain/, docs/brain.md) reads this file to know which
 # repositories make up the organization, how an agent should approach each one,
 # and which upstream projects the organization builds on but does not own.
+# The fleet-wide records stay where they are: the hub's _data/projects.yml is
+# the roster, and bamr87/README's _data/projects.yml says what its crawl
+# collects from each repository (the three members are registered there).
 #
-#   role: member    a repository in the bash-365 GitHub organization. The brain
-#                   snapshots its agent-facing docs into brain/sources/, audits
-#                   it against _data/org/standard.yml, and writes a repo card.
+#   role: member    a repository in the bash-365 GitHub organization. `sync`
+#                   writes its source manifest (context/sources/), the build
+#                   reads its profile into context/facts/, audits it against
+#                   _data/org/standard.yml and writes brain/projects/<name>.md.
 #   role: upstream  a project the org depends on and never forks. The brain
-#                   writes a card that says where to change it; it is not
-#                   audited here (the hub's conformance gate owns that).
+#                   writes a project note that says where to change it; it is
+#                   not audited here (the hub's conformance gate owns that).
 #
 # uses: the upstreams a member actually calls (reusable workflows and actions in
 # its .github/workflows/, the theme in _config.yml). It draws the org map.
@@ -24,7 +28,7 @@
 # record; this file is the org's own view and says so where the two disagree.
 #
 # Format: the YAML subset scripts/loop/_lib.py reads (no block scalars, no
-# anchors, no flow maps). Validate: python3 scripts/brain/brain.py repos --check
+# anchors, no flow maps). Validate: python3 scripts/brain/brain.py projects --check
 # =============================================================================
 
 schema: org-repos/v1
@@ -44,7 +48,6 @@ repos:
     stack: [jekyll, ruby, python, typescript]
     summary: "BASH Consulting's website, its governed AI content pipeline, the Prompt Orchestrator VS Code extension, and the org brain every agent reads first."
     agent_file: AGENTS.md
-    sources: [AGENTS.md, README.md, PRD.md, docs/constitution.md]
     uses: [bamr87, zer0-mistakes, zer0-CMS]
 
   - name: bash-365-apex
@@ -58,7 +61,6 @@ repos:
     stack: [html, github-pages]
     summary: "Client-side redirect from the bash-365.com apex domain to www, served by GitHub Pages because the Microsoft 365 DNS host has no ALIAS records."
     agent_file: AGENTS.md
-    sources: [AGENTS.md, README.md, PRD.md, docs/constitution.md]
     uses: [bamr87]
 
   - name: csv-vscoode
@@ -71,13 +73,13 @@ repos:
     live_url: "https://apps.bash-365.com/csv-vscode/"
     stack: [typescript, vscode]
     summary: "CSV Grid Editor, a VS Code extension published as bash-365.csv-grid-viewer: a spreadsheet grid over delimited files with filters, SQL queries and re-runnable pipelines."
-    agent_file: CLAUDE.md
-    sources: [CLAUDE.md, README.md, docs/README.md]
+    agent_file: AGENTS.md
     uses: [bamr87]
     # The hub registry still lists this repo as archived and unmaintained (six
     # commits). The checkout says otherwise: version 1.0.0 on the Marketplace,
     # docs at apps.bash-365.com, CI and release workflows, merges in 2026-11.
-    # Fix the hub entry in bamr87/bamr87, not here.
+    # Fix the hub entry in bamr87/bamr87, not here. bamr87/README's inventory
+    # had it under bamr87/ too (bamr87/README#100 moves it to bash-365/).
     hub_drift: "hub registry status is archived; the repository is active"
 
   - name: bamr87

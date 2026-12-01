@@ -8,7 +8,7 @@ The source of [bash-365.com](https://www.bash-365.com), the site of BASH Consult
 
 1. **Jekyll site** (repo root): the marketing and content site on the `bamr87/zer0-mistakes` remote theme, deployed on every merge to `main`. The primary project.
 2. **VS Code extension** (`extension/`): *Prompt Orchestrator*, a self-contained TypeScript sub-project that runs the shared `.github/prompts/` library from the editor.
-3. **The org brain** (`brain/`, `scripts/brain/`, `_data/org/`): BASH's knowledge, rules and repositories as one queryable vault, so any agent can contribute to any org repository consistently. See [docs/brain.md](docs/brain.md).
+3. **The org brain** (`brain/`, `notes/`, `context/`, `scripts/brain/`, `_data/org/`): BASH's knowledge, rules and repositories as one queryable vault, so any agent can contribute to any org repository consistently. It is the organization's overlay on the fleet brain, [bamr87/README](https://github.com/bamr87/README), built to the same contracts. See [docs/brain.md](docs/brain.md).
 
 The repo is a working demonstration of what BASH sells, a practice that runs on **governed AI**: rules in files, reusable playbooks, agents that draft, humans who approve. When you work here you maintain the showcase too, so practice what we preach. **Done** means the gates under Stack & commands pass for what you touched, the nearest README and this file say what changed, and a human merges the pull request.
 
@@ -18,11 +18,11 @@ Before changing this repo or any other org repository, ask the brain. It reads t
 
 ```bash
 python3 scripts/brain/brain.py hot                                   # where to start
-python3 scripts/brain/brain.py brief <repo> --task "what you will do"  # the work order
+python3 scripts/brain/brain.py pack <repo> --task "what you will do"   # the work order
 python3 scripts/brain/brain.py query <words>                         # ranked notes; cite their paths
 ```
 
-The same answers come over MCP from the `bash-brain` server in `.mcp.json` (`get_brief`, `search`, `get_note`, …). The rules every org contribution follows are [brain/notes/org-operating-rules.md](brain/notes/org-operating-rules.md); the `org-brain` and `org-contribute` skills are the procedures.
+The same answers come over MCP from the `bash-brain` server in `.mcp.json`, which uses README's tool names (`search_context`, `get_note`, `get_project`, …) plus `knowledge_pack` for the work order. The rules every org contribution follows are [notes/org-operating-rules.md](notes/org-operating-rules.md); the `org-brain` and `org-contribute` skills are the procedures.
 
 ## Stack & commands
 
@@ -42,7 +42,7 @@ python3 tools/unwrap-prose.py --check    # Markdown: one paragraph per line (--w
 # The org brain
 python3 scripts/brain/brain.py --self-test
 python3 scripts/brain/brain.py check     # registry + standard valid, no secrets; warns when stale
-python3 scripts/brain/brain.py build     # regenerate brain/generated/ after changing a source
+python3 scripts/brain/brain.py build     # regenerate brain/ and context/ after changing a source
 
 # Extension
 cd extension && npm install && npm run lint && npm run compile && npm test
@@ -62,7 +62,7 @@ git switch -c docs/<slug> && git push -u origin HEAD && gh pr create --fill
 | `pages/` | Site content: `_posts/` (corp, erp, muses, tech), `_services/`, `_toolkit/`, `_case-studies/`, `_about/` |
 | `_data/` | Site data (entity, navigation, taxonomy, characters, the content loop) and `org/`, the org registry, standard and brain config |
 | `_layouts/`, `_includes/`, `_plugins/`, `assets/` | Site-local overrides of the remote theme, local plugins (dev only), static assets |
-| `brain/` | The org brain: `notes/` (hand-written), `sources/` (other org repos' snapshots), `generated/` and `graph.json` (generated) |
+| `brain/`, `notes/`, `context/` | The org brain, in README's layout: generated notes, hand-written notes, and the machine layer (graph, facts, reports, other org repos' source manifests) |
 | `scripts/` | Content linter, doctrine check, the content loop (`loop/`), the brain (`brain/`), preview images, publishing helpers |
 | `extension/` | Prompt Orchestrator (independent sub-project) |
 | `api/`, `infra/azure/` | Azure Functions chat proxy; Bicep and bootstrap for Static Web Apps |
@@ -78,7 +78,7 @@ Read from the top; the deeper layers auto-load or are pulled in on demand.
 |---|---|---|
 | This file | `AGENTS.md` | Always first |
 | The constitution | `docs/constitution.md` | Before changing anything; it wins over this file |
-| Org operating rules | `brain/notes/org-operating-rules.md` | Before contributing to any org repository |
+| Org operating rules | `notes/org-operating-rules.md` | Before contributing to any org repository |
 | Project reference | `.github/copilot-instructions.md` | Once per session |
 | Brand, the single source of truth | `.github/instructions/brand.instructions.md` | Before any brand, voice or identity work |
 | Content style | `.github/instructions/content-style.instructions.md` | Editing any customer-facing page |
@@ -112,7 +112,7 @@ Read from the top; the deeper layers auto-load or are pulled in on demand.
 - **Minimal, surgical changes.** Match the surrounding style; do not refactor adjacent code or restructure the remote theme.
 - **Governed content.** Customer-facing copy obeys `content-style.instructions.md` and `brand.instructions.md`: no banned phrases, acronyms expanded on first use, sentence-case headings, one H1, `description` 120–155 characters with no trailing period, one CTA. **Enact, don't announce:** never name a piece's own creative device in reader-facing text. The final polish pass on any content is done with Opus 4.8.
 - **Deterministic-first.** If a step can be a script, it is a script (`scripts/`); spend the model where judgment is needed.
-- **Never:** invent metrics, client names, logos or certifications (describe what frameworks require; never claim BASH is certified); commit secrets (refuse literal `ghp_*`, `sk-*`, `AKIA*`; keys live server-side in `api/` or Azure app settings); hand-edit generated files (`_data/playbook.yml`, tool tables, `brain/generated/`, the PRD feature-catalog block); commit `_site/`, `node_modules/`, `vendor/` or `.playwright-mcp/`; mix site and extension changes in one commit.
+- **Never:** invent metrics, client names, logos or certifications (describe what frameworks require; never claim BASH is certified); commit secrets (refuse literal `ghp_*`, `sk-*`, `AKIA*`; keys live server-side in `api/` or Azure app settings); hand-edit generated files (`_data/playbook.yml`, tool tables, `brain/` and `context/`, the PRD feature-catalog block); commit `_site/`, `node_modules/`, `vendor/` or `.playwright-mcp/`; mix site and extension changes in one commit.
 
 **Obsidian wikilinks (a repeated foot-gun).** Internal cross-links use `[[Page Title]]`, resolved client-side in production. Use the pipeless form only: kramdown turns `[[a|b]]` into a table; reword instead of aliasing. The wiki index covers collection docs and pages with an `.html` `output_ext`, not root-level pages (`tools.md`, `ai-operations.md`): link those with a normal Markdown link. Full detail: the `wikilinks` skill.
 
@@ -130,7 +130,7 @@ Local dev is the only stack where `_plugins/` run; GitHub Pages is safe mode, so
 
 ## Fleet context
 
-A member of the bamr87 fleet, checked out in the hub [bamr87/bamr87](https://github.com/bamr87/bamr87) as `projects/bash-365.com`: commit and push here first; the hub bumps its pointer afterwards. The hub owns the standards this repo is measured against ([specs/](https://github.com/bamr87/bamr87/tree/main/specs)), the kits that seeded `ci.yml`, `markdown-oneline.yml`, `conformance.yml` and `verify.yml` (change those through the hub, never here), and the content atlas that files editorial directives. Org-wide context (who BASH is, the rules, a card for every org repository and its agent-readiness) lives in the org brain, [github.com/bash-365/bash-365.com/tree/main/brain](https://github.com/bash-365/bash-365.com/tree/main/brain); the fleet-wide documentation brain is [bamr87/README](https://github.com/bamr87/README).
+A member of the bamr87 fleet, checked out in the hub [bamr87/bamr87](https://github.com/bamr87/bamr87) as `projects/bash-365.com`: commit and push here first; the hub bumps its pointer afterwards. The hub owns the standards this repo is measured against ([specs/](https://github.com/bamr87/bamr87/tree/main/specs)), the kits that seeded `ci.yml`, `markdown-oneline.yml`, `conformance.yml` and `verify.yml` (change those through the hub, never here), and the content atlas that files editorial directives. Org-wide context (who BASH is, the rules, a profile for every org repository and its agent-readiness) lives in the org brain, [github.com/bash-365/bash-365.com/tree/main/brain](https://github.com/bash-365/bash-365.com/tree/main/brain); the fleet-wide documentation brain is [bamr87/README](https://github.com/bamr87/README), which crawls this repository too, and whose contracts the org brain follows.
 
 ## Standard deviations
 

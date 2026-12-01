@@ -733,9 +733,12 @@ exclude:
   - features/
   - verify/
   - tools/
-  # The org brain (docs/brain.md): agent context with repo-relative links and
-  # snapshots of other repositories. Read on GitHub and over MCP, never served.
+  # The org brain (docs/brain.md), in the README context engine's layout:
+  # generated notes, hand-written notes and the machine layer. Read on GitHub,
+  # in Obsidian and over MCP, never served.
   - brain/
+  - notes/
+  - context/
 
 # Sass/SCSS
 sass:
