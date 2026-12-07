@@ -15,8 +15,8 @@ keywords:
   - platform sign in
   - client portal
   - zer0-CMS sign in
-  - passkey sign in
-  - single sign-on
+  - BASH platform access
+  - official BASH sign-in address
 ---
 
 {% assign open_services = site.data.platform.services | where: "enabled", true %}
@@ -24,7 +24,7 @@ keywords:
 ## Choose where to sign in
 
 {% if open_services.size > 0 %}
-Each application signs you in on its own address, with a [passkey](https://fidoalliance.org/passkeys/), a one-time code or your organization's single sign-on. BASH Consulting never asks for your password on this page.
+Each application signs you in on its own address, in its own way. BASH Consulting never asks for your password on this page.
 
 <div class="list-group my-4">
   {% for service in open_services %}
@@ -38,12 +38,12 @@ Each application signs you in on its own address, with a [passkey](https://fidoa
   {% endfor %}
 </div>
 {% else %}
-No application is open for sign-in yet. When one is, it is listed here with a link to its own sign-in, which uses a [passkey](https://fidoalliance.org/passkeys/), a one-time code or your organization's single sign-on.
+No application is open for sign-in yet. When one is, it is listed here with a link to its own sign-in.
 {% endif %}
 
 ## Check the address before you sign in
 
-Every BASH sign-in address starts with `https://` and ends in `bash-365.com`. This page only links to those addresses. If a page anywhere else asks for your BASH sign-in, close it and [tell us](/contact/).
+In your browser's address bar, read the host name: the part between `https://` and the next `/`. On a BASH sign-in page it is exactly `bash-365.com`, or it ends in `.bash-365.com`, with the dot in front. Any other host is not a BASH sign-in page, however close it looks: `my-bash-365.com` and `bash-365.com.example.net` both fail the check. This page only links to addresses that pass it. If any other address asks for your BASH sign-in, close the page and [tell us](/contact/).
 
 ## Ask for access
 

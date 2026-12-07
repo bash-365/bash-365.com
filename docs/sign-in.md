@@ -16,7 +16,8 @@ BASH's platform (zer0-CMS first, then each application behind it) is hosted on G
 
 - **This site links, and never signs anyone in.** Each application signs people in on its own address, `https://<host><sign_in>`. This site holds no session and asks for no password. An application is never framed here: zer0-CMS's own content policy forbids it.
 - **A visitor only sees what is open.** With no application enabled the page says so in one sentence, it is left out of the sitemap, and the menu has no entry for it.
-- **Every address ends in `bash-365.com`.** The page tells the visitor to check that, because a sign-in page is what a phishing site copies.
+- **Every host is exactly `bash-365.com` or ends in `.bash-365.com`.** The leading dot matters: `my-bash-365.com` ends in `bash-365.com` too, and anyone can register it. The page tells the visitor to check the host name, not the whole address, because a sign-in page is what a phishing site copies. Keep every `host` in `_data/platform.yml` inside that rule.
+- **The page names no sign-in method.** A passkey, a one-time code or single sign-on is each application's to offer; name one here only once the hosted application has it.
 
 ## Open the page for the first application
 
