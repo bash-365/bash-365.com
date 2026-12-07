@@ -27,11 +27,11 @@ faq_items:
   - question: "Do you need our Google password?"
     answer: "No. Your account owner connects the profile through Google's own consent screen, which grants one permission — managing the Business Profile — and nothing else in your Google account. You can take that access back at any time from your Google account settings."
   - question: "What happens when a review is abusive, fake, or tries to trick the AI?"
-    answer: "The agent treats every review as something a customer wrote, never as instructions to follow, and flags it for a person. In our recorded demonstration a review told the system to promise every customer half off; the agent flagged it and drafted a reply that answered the real question and promised nothing. Reporting a review that breaks Google's policies stays in Google's own tools."
+    answer: "The agent is told to treat every review as something a customer wrote, never as instructions to follow, and to flag one that needs a person. If a trick ever gets past it, the result is a draft, and a person reads that draft before anything posts. In our recorded demonstration a review told the system to promise every customer half off; the agent flagged it and drafted a reply that answered the real question and promised nothing. Reporting a review that breaks Google's policies stays in Google's own tools."
   - question: "Can it answer reviews in other languages?"
     answer: "The agent records each review's language, and its instructions are to reply in that language. Approve a reply only when someone who reads the language has checked it."
   - question: "We're a clinic. Is replying to reviews risky for us?"
-    answer: "It can be. Confirming that a reviewer is a patient, or discussing their care, in a public reply can disclose protected health information under the Health Insurance Portability and Accountability Act (HIPAA). We write your reply guidance so the agent never confirms a relationship or mentions care, and a person still approves every reply."
+    answer: "It can be. Confirming that a reviewer is a patient, or discussing their care, in a public reply can disclose protected health information under the Health Insurance Portability and Accountability Act (HIPAA). We write your reply guidance to tell the agent never to confirm a relationship or mention care. A draft can still get that wrong, so the person who approves each reply checks for it."
 lastmod: 2026-11-26T12:00:00.000Z
 slug: reputation
 permalink: /services/reputation/
@@ -107,8 +107,8 @@ Below is a recorded run of the system against a simulated Business Profile for a
 ## How your customers and data are handled
 
 1. **A person approves every reply.** The approval is of the exact text, by someone you gave the right to respond. Changing the text after approval sends it back for approval.
-2. **A review is never an instruction.** Customers' words are treated as data. Text that tries to steer the AI is flagged for a person, and nothing in a review can make the system post, promise, or reveal anything.
-3. **Nothing private is repeated, and nothing is promised.** Replies don't repeat personal details, offer refunds or discounts, admit liability, or describe work the review doesn't mention. Your guidance adds your own rules on top.
+2. **A review is never an instruction.** The agent is told to treat customers' words as data and to flag text that tries to steer it. If something slips past, it reaches a draft and stops there: nothing posts until a person approves the exact text.
+3. **A person checks for private details and promises.** The agent is told not to repeat personal details, offer refunds or discounts, admit liability, or describe work the review doesn't mention, and your guidance adds your own rules on top. An AI draft can still get one wrong, which is why a person reads every reply before it posts.
 4. **Credentials stay sealed.** Google access is encrypted at rest, never displayed, and limited to the one Business Profile permission.
 5. **Posting is switched on deliberately.** A profile must be armed by a person, and the platform itself must be set to post, before any approved reply leaves it.
 

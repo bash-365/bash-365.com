@@ -61,8 +61,12 @@
           </li>
           <li class="demo-step" data-demo-step>
             <h3 class="fs-6 fw-bold text-body-emphasis mb-1">4 · A person decides</h3>
+            {%- assign draft_words = r.draft | normalize_whitespace -%}
+            {%- assign posted_words = r.posted | normalize_whitespace -%}
             {%- if r.added != "" %}
             <p class="small mb-0">Added what only the business knows — <mark>{{ r.added | escape }}</mark> — then approved the exact text.</p>
+            {%- elsif r.posted != "" and posted_words != draft_words %}
+            <p class="small mb-0">Changed the draft's wording, then approved the exact text.</p>
             {%- elsif r.posted != "" %}
             <p class="small mb-0">Read it and approved the exact text as drafted.</p>
             {%- else %}

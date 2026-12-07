@@ -27,7 +27,10 @@
     var next = panel.querySelector('[data-demo-next]');
     var every = panel.querySelector('[data-demo-all]');
     var done = shown >= all.length;
-    next.disabled = done;
+    // aria-disabled, not disabled: a disabled button drops keyboard focus to the page. A click past the last step
+    // changes nothing, because `shown` is clamped.
+    next.setAttribute('aria-disabled', done ? 'true' : 'false');
+    next.classList.toggle('disabled', done);
     next.textContent = done ? 'All five steps shown' : 'Next step';
     every.hidden = done;
   }
@@ -51,6 +54,8 @@
       reveal(panel, Number(panel.getAttribute('data-shown') || 1) + 1);
     });
     panel.querySelector('[data-demo-all]').addEventListener('click', function () {
+      // This button is about to hide, so hand its focus on first.
+      panel.querySelector('[data-demo-next]').focus();
       reveal(panel, steps(panel).length);
     });
   });

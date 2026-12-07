@@ -30,7 +30,7 @@ Nothing in this repository posts to Google, and nothing on the site is written b
 - **OAuth client:** a web client for the local platform with two redirect URIs, `http://localhost:8000/api/v2/reputation/oauth/google/` and the same path on `:8001`; open the studio on the host and port of the URI the platform uses, so the session that started the connection is the one Google returns to. Its ID and secret live only in the local zer0-CMS `.env`, never in a repository. A deployed platform needs its own redirect URI added to the client.
 - **Connected (local):** on 2026-11-27 the profile "BASH Consulting" for the BASH site was connected from a local build of the reputation app's branch, on `:8001`, as the bashconsultants.com account that manages the Business Profile. Its one location, BASH Consulting LLC in Denver, synced with no error; Google held no reviews for it then, so `_data/reviews.yml` stays empty and the homepage band shows nothing. Auto draft and armed are off; the guidance below is set.
 - **Not set:** `ZER0_GBP_PUBLISH` (replies stay unpostable until someone decides) and `ZER0_GBP_SIMULATOR`.
-- **Still waiting:** the platform's reputation app reaching zer0-CMS's `main`, and a deployed platform's redirect URI, before the connection runs anywhere but this machine.
+- **Still waiting:** a deployed platform and its redirect URI, before the connection runs anywhere but this machine. The reputation app itself reached zer0-CMS's `main` on 2026-12-06 (bamr87/zer0-CMS#114).
 
 ## The reply guidance
 
@@ -62,7 +62,7 @@ What the file and the include will not do, on purpose:
 
 ## Drafting from Claude Code
 
-`/review-reply <review id>` runs the [`google-review-reply`](../.claude/skills/google-review-reply/SKILL.md) skill: it reads the review through zer0-CMS's MCP endpoint as the `reputation` agent, records its analysis, and proposes a reply — with a token minted for its read, analysis, draft and revise tools only, so it cannot post. When a reply already waits and you ask for a change, it revises that reply rather than drafting a second. The skill says how to mint the token and add the server to your own Claude Code config; the token never goes into this repository's `.mcp.json`.
+`/review-reply <review id>` runs the [`google-review-reply`](../.claude/skills/google-review-reply/SKILL.md) skill: it reads the review through zer0-CMS's MCP endpoint as the `reputation` agent, records its analysis, and proposes a reply — with a token minted for its read, analysis, draft and revise tools only, so it cannot post. When a reply already waits, it revises that reply if you asked for a change and otherwise leaves it alone and shows it to you; it never drafts a second. The skill says how to mint the token and add the server to your own Claude Code config; the token never goes into this repository's `.mcp.json`.
 
 ## The demonstration on /services/reputation/
 
