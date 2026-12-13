@@ -58,7 +58,7 @@ flowchart LR
         OLD[Older ERP, during transition]
     end
     subgraph Cloud[Cloud]
-        HUB[Hub network<br/>VPN gateway, firewall, DNS]
+        HUB[Hub network<br/>gateway, firewall, name resolution]
         Q([Message queue])
         ERP[ERP application]
         DB[(ERP database)]
@@ -77,9 +77,9 @@ The cloud side follows a hub-and-spoke pattern: shared connectivity (the gateway
 
 | Option | What it is | Fits when |
 |---|---|---|
-| **Site-to-site VPN** | An encrypted tunnel over your existing internet connection | Most small and mid-sized plants: modest volume, standard latency, fast to set up |
+| **Site-to-site virtual private network (VPN)** | An encrypted tunnel over your existing internet connection | Most small and mid-sized plants: modest volume, standard latency, fast to set up |
 | **Two VPN tunnels over two providers** | The same, with a second internet provider for failover | The plant cannot tolerate a single provider's outage |
-| **Private circuit** (Azure ExpressRoute, AWS Direct Connect, Google Cloud Interconnect) | A dedicated connection through a carrier, not over the internet | High volume, predictable latency, or a policy that forbids internet transit |
+| **Private circuit** (Azure ExpressRoute, Amazon Web Services (AWS) Direct Connect, Google Cloud Interconnect) | A dedicated connection through a carrier, not over the internet | High volume, predictable latency, or a policy that forbids internet transit |
 
 One trap belongs in every proposal review: **a private circuit is private, but it is not encrypted by default.** If a requirement says the traffic must be encrypted, the design needs encryption on top of the circuit, or a VPN. And a private circuit is still one circuit; it needs a backup path too.
 

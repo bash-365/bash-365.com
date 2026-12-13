@@ -32,7 +32,7 @@ This paper gives the owner, chief financial officer (CFO) or controller the arit
 
 ## Executive summary
 
-- **Two numbers come before any design.** How much data you can afford to lose, and how long you can afford to be down. The business sets both; IT designs to them.
+- **Two numbers come before any design.** How much data you can afford to lose, and how long you can afford to be down. The business sets both; the information technology (IT) team designs to them.
 - **Each extra nine cuts the downtime budget tenfold**, and usually costs more than the last one.
 - **Every dependency in the chain lowers availability.** Four services that are each very reliable add up to a system that is less reliable than any one of them.
 - **Price resilience like insurance.** Compare each option's yearly cost with the loss it avoids, after filtering out every option that misses your targets.
@@ -42,9 +42,9 @@ This paper gives the owner, chief financial officer (CFO) or controller the arit
 
 **Recovery point objective (RPO)** is the maximum data loss you accept, measured in time. "We can afford to re-key at most 15 minutes of orders."
 
-**Recovery time objective (RTO)** is the maximum time to restore service. "The ERP must be back within four hours."
+**Recovery time objective (RTO)** is the maximum time to restore service. "The Enterprise Resource Planning (ERP) system must be back within four hours."
 
-Ask the people who feel the outage, not the people who run the servers. The controller knows what re-keying an hour of invoices costs. The plant or warehouse manager knows what an hour without the Enterprise Resource Planning (ERP) system does to shipping. Write their answers down as numbers.
+Ask the people who feel the outage, not the people who run the servers. The controller knows what re-keying an hour of invoices costs. The plant or warehouse manager knows what an hour without the ERP does to shipping. Write their answers down as numbers.
 
 Two more terms keep vendor conversations honest:
 
@@ -109,7 +109,7 @@ Here is a worked example. **Every number in it is an illustrative input, not a m
 - An hour of downtime costs USD 8,000 (idle lines, missed shipments); re-keying an hour of lost transactions costs USD 5,000
 - The chance of losing the whole primary region in a year: 2%
 
-| Option | Extra yearly cost | Expected yearly loss | Total | Meets targets? |
+| Option | Extra yearly cost (USD) | Expected yearly loss (USD) | Total (USD) | Meets targets? |
 |---|---|---|---|---|
 | Backup and restore (RTO 8 h, RPO 60 min) | 600 | 1,380 | 1,980 | No |
 | Pilot light (RTO 2 h, RPO 5 min) | 4,800 | 328 | 5,128 | Yes |
@@ -163,7 +163,7 @@ The restore itself is rarely the slowest part. Noticing the damage, deciding who
 - Microsoft, [Azure Well-Architected Framework: reliability](https://learn.microsoft.com/azure/well-architected/reliability/) — defining targets and designing for failure.
 - Microsoft, [Azure availability zones](https://learn.microsoft.com/azure/reliability/availability-zones-overview) — what zone redundancy protects against.
 - Microsoft, [Service level agreements for online services](https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services) — the current terms for each service.
-- CISA, [Back up business data](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data) — baseline backup guidance for small and medium businesses.
+- Cybersecurity and Infrastructure Security Agency (CISA), [Back up business data](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data) — baseline backup guidance for small and medium businesses.
 
 ## Next in the series
 

@@ -16,7 +16,7 @@ keywords:
   - choosing a database for ERP
   - general ledger database design
   - Azure SQL vs PostgreSQL
-  - Cosmos DB for accounting
+  - NoSQL vs SQL for accounting
   - ACID transactions accounting
   - double-entry database constraints
   - ERP database in the cloud
@@ -28,13 +28,13 @@ sidebar:
 
 Every cloud platform offers a shelf of databases, and every vendor demo makes its favorite look fast. For an Enterprise Resource Planning (ERP) or accounting system, speed and scale are the wrong first questions. The first question is whether the database refuses to record a lie: an entry that does not balance, a line that posts to an account that does not exist, half a journal entry left behind after a crash.
 
-This paper is for the controller, chief financial officer (CFO) or IT lead deciding where a new or migrated ERP's data will live. It translates what the general ledger (GL) needs into what a database must guarantee, compares the realistic options, and shows how to make the choice in a way an auditor, or your successor, can follow.
+This paper is for the controller, chief financial officer (CFO) or information technology (IT) lead deciding where a new or migrated ERP's data will live. It translates what the general ledger (GL) needs into what a database must guarantee, compares the realistic options, and shows how to make the choice in a way an auditor, or your successor, can follow.
 
 ## Executive summary
 
 - **Choose by the ledger's requirements, not by the feature list.** Integrity comes first; cost, operations and portability rank the candidates that pass.
 - **The ledger needs a relational database.** Transactions that post whole or not at all, keys that refuse orphan lines, and constraints that refuse unbalanced entries are relational features.
-- **More scale is not a reason.** A globally distributed NoSQL database is a superb product for catalogs and telemetry. It is the wrong home for double-entry books.
+- **More scale is not a reason.** A globally distributed non-relational (NoSQL) database is a strong fit for catalogs and telemetry. It is the wrong home for double-entry books.
 - **Let the database enforce the rules, not only the application.** Integrations, scripts and future systems will write to the same tables.
 - **Some protections must be chosen on day one.** Backup geography, private networking and retention are cheaper to set at creation than to retrofit.
 
@@ -65,7 +65,7 @@ The names below are Microsoft Azure's, with the Amazon Web Services (AWS) and Go
 | **Azure Database for PostgreSQL** (Amazon RDS or Aurora for PostgreSQL; Google Cloud SQL) | Managed open source relational database | Open source or modern ERPs, and anyone who values running the same engine anywhere |
 | **Azure Cosmos DB** (Amazon DynamoDB; Google Firestore) | Globally distributed NoSQL with tunable consistency | Product catalogs, session data and telemetry; not double-entry books |
 
-The managed options cost more per hour than a virtual machine and far less per year, because patching, backups and failover become the provider's job instead of yours. A self-managed database server is a reasonable choice only when something forces it.
+The managed options cost more per hour than a virtual machine and usually less per year once staff time is counted, because patching, backups and failover become the provider's job instead of yours. A self-managed database server is a reasonable choice only when something forces it.
 
 ## Why more scale is the wrong question
 
@@ -137,7 +137,7 @@ flowchart LR
 |---|---|---|
 | Compute tier | Burstable, the smallest size | Sized from a load test, General Purpose or larger |
 | High availability | Off | Zone-redundant: a standby in another datacenter, automatic failover |
-| Network access | One allowed IP address | Private network only, no public endpoint |
+| Network access | One allowed internet protocol (IP) address | Private network only, no public endpoint |
 | Sign-in | A password | Microsoft Entra ID, so applications connect with managed identities and no stored password |
 | Backups | 7-day retention | Up to 35 days, plus geo-redundant backup if a regional outage is a real risk |
 

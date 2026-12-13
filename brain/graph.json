@@ -1,6 +1,6 @@
 {
  "schema": "org-brain-graph/v1",
- "fingerprint": "e0c908f1d7a95af8",
+ "fingerprint": "03ab75f7e97d2230",
  "nodes": [
   {
    "path": ".claude/agents/article-reviewer-editor.md",

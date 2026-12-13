@@ -2,7 +2,7 @@
 title: "The cloud charter: governance before workloads"
 sub-title: "White paper 1 of 5 in Enterprise architecture for small business"
 description: Why a small business should set cloud governance before its first workload, and the four decisions that keep the bill, the access and the audit in order
-excerpt: Most surprise cloud bills and cloud audit findings trace back to rules nobody wrote down. Write the charter first, as code, and let every workload inherit it.
+excerpt: Surprise cloud bills and cloud audit findings often trace back to rules nobody wrote down. Write the charter first, as code, and let every workload inherit it.
 author: "Amr Abdel-Motaleb"
 layout: default
 categories: [business]
@@ -14,7 +14,7 @@ permalink: /tools/business/cloud-charter/
 tags: [white-paper, cloud, governance, azure, cost-management, small-business]
 keywords:
   - cloud governance for small business
-  - Azure landing zone small business
+  - cloud landing zone small business
   - cloud cost allocation tags
   - Azure Policy small business
   - cloud budget alerts
@@ -26,9 +26,9 @@ sidebar:
   nav: toolkit
 ---
 
-Most surprise cloud bills and most cloud audit findings share one cause: the first workload arrived before anyone decided who may build, where, and on whose budget. The cloud lets anyone with a login create billable resources in seconds, and its defaults are permissive. Rules written after the fact become exceptions, rework and the occasional outage.
+Surprise cloud bills and cloud audit findings often share one cause: the first workload arrived before anyone decided who may build, where, and on whose budget. The cloud lets anyone with a login create billable resources in seconds, and its defaults are permissive. Rules written after the fact become exceptions, rework and the occasional outage.
 
-A cloud charter is those decisions, written down as code before the first server exists. This paper is for the owner, chief financial officer (CFO) or controller who will sign off on a move to the cloud, and for the IT lead who has to explain why the first two weeks of the project are spent on things that are not the application.
+A cloud charter is those decisions, written down as code before the first server exists. This paper is for the owner, chief financial officer (CFO) or controller who will sign off on a move to the cloud, and for the information technology (IT) lead who has to explain why the first two weeks of the project are spent on things that are not the application.
 
 ## Executive summary
 
@@ -54,7 +54,7 @@ The examples use Microsoft Azure names, with the Amazon Web Services (AWS) and G
 
 | Question | Cloud mechanism | Finance twin |
 |---|---|---|
-| Who may act? | Microsoft Entra ID groups and role-based access control (RBAC); AWS IAM Identity Center; Google Cloud IAM | Segregation of duties and approval limits |
+| Who may act? | Microsoft Entra ID groups and role-based access control (RBAC); Google Cloud Identity and Access Management (IAM); AWS IAM Identity Center | Segregation of duties and approval limits |
 | How is the estate divided? | Management groups, subscriptions and resource groups; AWS Organizations accounts; Google Cloud folders and projects | Legal entities, departments and the chart of accounts structure |
 | What is never allowed? | Azure Policy; AWS service control policies; Google Cloud organization policies | Preventive controls on the close checklist |
 | Who pays? | Tags, budgets and cost reports; AWS cost allocation tags; Google Cloud labels | Cost centers and departmental budgets |
@@ -159,6 +159,6 @@ A charter governs where your systems live. The next paper, [[Where the general l
 
 ## Start with the decisions
 
-If your first cloud workload is already running without a charter, the fix is still short: inventory what exists, tag it, and bring the rules in through audit mode before you enforce. Our [[Cloud architecture]] design work starts here, and the move itself is covered in [[Moving to the cloud: a small-business playbook]]. The first call is a conversation about your systems and the one or two problems that matter most, and you leave with a clearer picture whether or not you hire us.
+If your first cloud workload is already running without a charter, the fix is still short: inventory what exists, tag it, and bring the rules in through audit mode before you enforce. Governance is part of our [[Cloud architecture]] design work, and the move itself is covered in [[Moving to the cloud: a small-business playbook]]. The first call is a conversation about your systems and the one or two problems that matter most, and you leave with a clearer picture whether or not you hire us.
 
 [Book a free consultation](/contact/)

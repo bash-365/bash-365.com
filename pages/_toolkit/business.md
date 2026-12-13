@@ -28,7 +28,7 @@ These guides are written for the person who runs the business, not an IT departm
 
 New here? Start with [[The small-business IT foundation]], then follow whichever thread is slowing you down.
 
-Planning something bigger, such as a cloud move or a new ERP? The white papers at the end of this page are a five-part series, *Enterprise architecture for small business*, written for the owner or chief financial officer who has to approve the design.
+Planning something bigger, such as a cloud move or a new Enterprise Resource Planning (ERP) system? The white papers at the end of this page are a five-part series, *Enterprise architecture for small business*, written for the owner or chief financial officer who has to approve the design.
 
 {% assign topic_order = "foundations,ai,cloud,erp,fintech,data,dev,strategy,security,whitepapers" | split: "," %}
 {% assign track_docs = site.toolkit | where_exp: "d", "d.categories contains 'business'" | where_exp: "d", "d.topic" %}

@@ -16,17 +16,17 @@ keywords:
   - how to evaluate a cloud proposal
   - cloud architecture review checklist
   - questions to ask a cloud consultant
-  - Azure Well-Architected review
+  - well-architected framework review
   - architecture decision records
   - avoid cloud vendor lock-in
-  - Azure Solutions Architect Expert
+  - what a cloud certification tells you
 lastmod: 2026-12-13T12:00:00.000Z
 mermaid: false
 sidebar:
   nav: toolkit
 ---
 
-Sooner or later someone hands you a cloud design: a vendor, a managed service provider, a partner, or your own IT lead. It arrives as a diagram full of icons and a monthly estimate, and you are asked to approve it. You do not need to be a cloud architect to review it well. You need one question, asked of every component, and four documents, asked for at the end.
+Sooner or later someone hands you a cloud design: a vendor, a managed service provider, a partner, or your own information technology (IT) lead. It arrives as a diagram full of icons and a monthly estimate, and you are asked to approve it. You do not need to be a cloud architect to review it well. You need one question, asked of every component, and four documents, asked for at the end.
 
 This paper is the method, written for the owner, chief financial officer (CFO) or controller who signs the order, and for the IT lead who wants a design to survive that review. It closes the series by gathering the questions from the first four papers into one checklist.
 
@@ -68,7 +68,7 @@ Some designs answer every requirement with the biggest service on the shelf. The
 
 - **Kubernetes for a team that has never run it**, when a managed container service or a web app service would carry the same workload.
 - **Active-active across two regions** for a system the business can do without for four hours.
-- **A globally distributed NoSQL database for the general ledger**, which needs relational guarantees instead; see [[Where the general ledger should live]].
+- **A globally distributed non-relational (NoSQL) database for the general ledger**, which needs relational guarantees instead; see [[Where the general ledger should live]].
 - **A private circuit to the plant** for a few messages a minute; see [[From plant floor to cloud ERP: a hybrid design]].
 - **Premium tiers everywhere**, with no line in the requirements that asks for premium features.
 - **"Future-proof"** as the only justification. Every design can be extended later; paying now for a future that may not arrive is a choice to make explicitly.
@@ -160,6 +160,6 @@ This paper closes *Enterprise architecture for small business*. The five papers,
 
 ## Get a second opinion
 
-If you have a proposal on your desk and the component table has more blanks than answers, a second opinion before you sign costs far less than a year of paying for the wrong design. Our [[IT strategy]] work includes an outside review of a proposal before you sign, done the way this paper describes. The first call is a conversation about your systems and the one or two problems that matter most, and you leave with a clearer picture whether or not you hire us.
+If you have a proposal on your desk and the component table has more blanks than answers, a second opinion before you sign costs far less than a year of paying for the wrong design. Our [[IT strategy]] work includes an outside review of a proposal before you sign. The first call is a conversation about your systems and the one or two problems that matter most, and you leave with a clearer picture whether or not you hire us.
 
 [Book a free consultation](/contact/)
