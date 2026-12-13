@@ -1,6 +1,6 @@
 {
  "schema": "org-brain-graph/v1",
- "fingerprint": "10fdc95d5fd2388b",
+ "fingerprint": "e0c908f1d7a95af8",
  "nodes": [
   {
    "path": ".claude/agents/article-reviewer-editor.md",
@@ -157,6 +157,17 @@
    "description": "Scaffold a new BASH toolkit doc (business or partner track) with correct frontmatter and nav wiring"
   },
   {
+   "path": ".claude/commands/review-reply.md",
+   "title": "/review-reply",
+   "kind": "command",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Read a Google review of BASH and stage a reply in the BASH voice in zer0-CMS for a person to approve"
+  },
+  {
    "path": ".claude/skills/brand/SKILL.md",
    "title": "brand",
    "kind": "skill",
@@ -188,6 +199,17 @@
    "tags": [],
    "permalink": null,
    "description": "Run one cycle of the BASH content loop — turn a deterministic plan (a story from the practice's own recent work, an editorial directive the hub filed as an issue, or a page the…"
+  },
+  {
+   "path": ".claude/skills/google-review-reply/SKILL.md",
+   "title": "google-review-reply",
+   "kind": "skill",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Read a Google review of BASH Consulting and draft — or, when a person asks for a change, revise — the business's reply in the BASH voice, staged in zer0-CMS for a person to…"
   },
   {
    "path": ".claude/skills/linkedin-share/SKILL.md",
@@ -845,6 +867,17 @@
    "description": "This page documents the BASH domain portfolio and email architecture in the Microsoft 365 tenant, including the 2026-08 MX outage and its standing workaround. It is an internal…"
   },
   {
+   "path": "docs/google-reviews.md",
+   "title": "Google reviews: BASH's Business Profile through zer0-CMS",
+   "kind": "operations",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "How BASH Consulting's Google Business Profile is run: zer0-CMS's reputation app syncs the profile and its reviews, its agent reads each new review and drafts a reply, a person…"
+  },
+  {
    "path": "docs/linkedin-api-application.md",
    "title": "LinkedIn Community Management API — application answers",
    "kind": "operations",
@@ -887,6 +920,17 @@
    "tags": [],
    "permalink": null,
    "description": "How the AI-generated banner images for posts and section pages work, and the rules that keep frontmatter, filenames, and the generator in sync."
+  },
+  {
+   "path": "docs/sign-in.md",
+   "title": "The sign-in page",
+   "kind": "operations",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "How a visitor gets from bash-365.com into an application on the hosted platform, and how to open the page for the first one."
   },
   {
    "path": "docs/the-preacher.md",
@@ -1571,6 +1615,25 @@
    "description": "Manufacturing ERP already reaches into machines and the plant network. It will ship as an open-source OS distribution, the way SteamOS did for gaming"
   },
   {
+   "path": "pages/_posts/muses/2026-11-20-when-change-is-the-enemy.md",
+   "title": "When change is the enemy",
+   "kind": "post",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": "2026-11-20",
+   "tags": [
+    "ai-coding-agents",
+    "denver-smb",
+    "erp",
+    "make-vs-buy",
+    "muses",
+    "smb",
+    "vendor-lock-in"
+   ],
+   "permalink": null,
+   "description": "When a vendor owns the change, every release is someone else's operations decision, and agent harnesses are rewriting the make-versus-buy math"
+  },
+  {
    "path": "pages/_posts/tech/2000-01-01-index.md",
    "title": "Tech news: navigating the digital frontier",
    "kind": "post",
@@ -1905,6 +1968,24 @@
    "description": "Managed IT services for Denver small businesses — helpdesk, monitoring, patching, and verified backups with response windows agreed up front"
   },
   {
+   "path": "pages/_services/reputation.md",
+   "title": "Reviews and reputation",
+   "kind": "service",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": "2026-11-26",
+   "tags": [
+    "ai services",
+    "ai solutions",
+    "customer communication",
+    "google business profile",
+    "it consulting",
+    "reputation management"
+   ],
+   "permalink": "/services/reputation/",
+   "description": "Google review management for Denver small businesses: AI reads each review and drafts a reply in your voice, and a person approves it before it posts"
+  },
+  {
    "path": "pages/_services/strat.md",
    "title": "IT strategy",
    "kind": "service",
@@ -1983,7 +2064,7 @@
    "kind": "toolkit",
    "repo": "bash-365/bash-365.com",
    "trust": "first-party",
-   "date": "2026-07-07",
+   "date": "2026-12-13",
    "tags": [
     "business",
     "small-business",
@@ -2010,6 +2091,25 @@
    ],
    "permalink": "/tools/partners/claude-context-framework/",
    "description": "Turn a repository into a governed AI context framework — instruction files, skills, subagents, commands, and hooks that make AI output repeatable"
+  },
+  {
+   "path": "pages/_toolkit/cloud-charter.md",
+   "title": "The cloud charter: governance before workloads",
+   "kind": "toolkit",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": "2026-12-13",
+   "tags": [
+    "azure",
+    "business",
+    "cloud",
+    "cost-management",
+    "governance",
+    "small-business",
+    "white-paper"
+   ],
+   "permalink": "/tools/business/cloud-charter/",
+   "description": "Why a small business should set cloud governance before its first workload, and the four decisions that keep the bill, the access and the audit in order"
   },
   {
    "path": "pages/_toolkit/cloud-landing-zones.md",
@@ -2303,6 +2403,25 @@
    "description": "Advanced technical training for IT consultants — production AI, cloud landing zones, ERP and data architecture, and security frameworks"
   },
   {
+   "path": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "title": "From plant floor to cloud ERP: a hybrid design",
+   "kind": "toolkit",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": "2026-12-13",
+   "tags": [
+    "business",
+    "erp",
+    "hybrid-cloud",
+    "integration",
+    "manufacturing",
+    "small-business",
+    "white-paper"
+   ],
+   "permalink": "/tools/business/plant-floor-to-cloud-erp/",
+   "description": "How a manufacturer or distributor can run ERP in the cloud while plant systems stay on-site, with a link, queue and cutover plan that survive outages"
+  },
+  {
    "path": "pages/_toolkit/preview-image-pipeline.md",
    "title": "The preview image pipeline",
    "kind": "toolkit",
@@ -2321,6 +2440,25 @@
    ],
    "permalink": "/tools/partners/preview-image-pipeline/",
    "description": "How this site defines, styles, and generates its AI preview images — the configuration behind each stage, the prompt, the providers, and the render path"
+  },
+  {
+   "path": "pages/_toolkit/pricing-downtime.md",
+   "title": "Pricing downtime: what resilience is worth",
+   "kind": "toolkit",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": "2026-12-13",
+   "tags": [
+    "business",
+    "business-continuity",
+    "cloud",
+    "disaster-recovery",
+    "rto-rpo",
+    "small-business",
+    "white-paper"
+   ],
+   "permalink": "/tools/business/pricing-downtime/",
+   "description": "How a small business can set recovery targets, do the availability arithmetic, and price disaster recovery against the real cost of downtime and data loss"
   },
   {
    "path": "pages/_toolkit/production-ai.md",
@@ -2383,6 +2521,25 @@
    ],
    "permalink": "/tools/partners/record-to-report/",
    "description": "A controls-engineering reference for record-to-report automation — close orchestration, reconciliation tooling, consolidation, and COSO-mapped controls"
+  },
+  {
+   "path": "pages/_toolkit/reviewing-a-cloud-proposal.md",
+   "title": "How to review a cloud architecture proposal",
+   "kind": "toolkit",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": "2026-12-13",
+   "tags": [
+    "architecture-review",
+    "business",
+    "cloud",
+    "cost-management",
+    "small-business",
+    "vendor-management",
+    "white-paper"
+   ],
+   "permalink": "/tools/business/reviewing-a-cloud-proposal/",
+   "description": "A method for owners and CFOs to judge any cloud design they are handed, by tracing each part to a requirement and asking for the evidence behind it"
   },
   {
    "path": "pages/_toolkit/security-architecture.md",
@@ -2460,6 +2617,25 @@
    ],
    "permalink": "/tools/business/system-integrations/",
    "description": "A plain-English guide to connecting your business software with low-code tools or an API so data flows without manual copy-paste"
+  },
+  {
+   "path": "pages/_toolkit/where-the-ledger-lives.md",
+   "title": "Where the general ledger should live",
+   "kind": "toolkit",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": "2026-12-13",
+   "tags": [
+    "azure",
+    "business",
+    "database",
+    "erp",
+    "general-ledger",
+    "small-business",
+    "white-paper"
+   ],
+   "permalink": "/tools/business/where-the-ledger-lives/",
+   "description": "How to choose a cloud database for an ERP or accounting system by the ledger's integrity requirements first, and why more scale is the wrong question"
   },
   {
    "path": "privacy.md",
@@ -2558,6 +2734,21 @@
   {
    "from": ".claude/skills/content-loop/SKILL.md",
    "to": "docs/content-loop.md",
+   "style": "md"
+  },
+  {
+   "from": ".claude/skills/google-review-reply/SKILL.md",
+   "to": ".github/instructions/brand.instructions.md",
+   "style": "md"
+  },
+  {
+   "from": ".claude/skills/google-review-reply/SKILL.md",
+   "to": ".github/instructions/content-style.instructions.md",
+   "style": "md"
+  },
+  {
+   "from": ".claude/skills/google-review-reply/SKILL.md",
+   "to": "docs/google-reviews.md",
    "style": "md"
   },
   {
@@ -2702,7 +2893,17 @@
   },
   {
    "from": "PRD.md",
+   "to": "docs/google-reviews.md",
+   "style": "md"
+  },
+  {
+   "from": "PRD.md",
    "to": "docs/news-desk.md",
+   "style": "md"
+  },
+  {
+   "from": "PRD.md",
+   "to": "docs/sign-in.md",
    "style": "md"
   },
   {
@@ -2887,6 +3088,11 @@
   },
   {
    "from": "docs/README.md",
+   "to": "docs/google-reviews.md",
+   "style": "md"
+  },
+  {
+   "from": "docs/README.md",
    "to": "docs/linkedin-api-application.md",
    "style": "md"
   },
@@ -2898,6 +3104,11 @@
   {
    "from": "docs/README.md",
    "to": "docs/preview-images.md",
+   "style": "md"
+  },
+  {
+   "from": "docs/README.md",
+   "to": "docs/sign-in.md",
    "style": "md"
   },
   {
@@ -2988,6 +3199,16 @@
   {
    "from": "docs/constitution.md",
    "to": "docs/amendments/README.md",
+   "style": "md"
+  },
+  {
+   "from": "docs/google-reviews.md",
+   "to": ".claude/skills/google-review-reply/SKILL.md",
+   "style": "md"
+  },
+  {
+   "from": "docs/google-reviews.md",
+   "to": ".github/instructions/brand.instructions.md",
    "style": "md"
   },
   {
@@ -3371,6 +3592,21 @@
    "style": "wiki"
   },
   {
+   "from": "pages/_posts/muses/2026-11-20-when-change-is-the-enemy.md",
+   "to": "contact.md",
+   "style": "md"
+  },
+  {
+   "from": "pages/_posts/muses/2026-11-20-when-change-is-the-enemy.md",
+   "to": "pages/_posts/erp/2026-09-13-erp-customizations-should-be-the-default.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_posts/muses/2026-11-20-when-change-is-the-enemy.md",
+   "to": "pages/_posts/muses/2026-08-19-best-practice-is-the-interest-of-the-stronger.md",
+   "style": "wiki"
+  },
+  {
    "from": "pages/_posts/tech/2025-08-12-ai-integration-reality.md",
    "to": "pages/_services/ai.md",
    "style": "wiki"
@@ -3602,6 +3838,11 @@
   },
   {
    "from": "pages/_services/index.md",
+   "to": "pages/_services/reputation.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_services/index.md",
    "to": "pages/_services/strat.md",
    "style": "wiki"
   },
@@ -3613,6 +3854,16 @@
   {
    "from": "pages/_services/managed-it.md",
    "to": "pages/_services/strat.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_services/reputation.md",
+   "to": "pages/_services/ai.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_services/reputation.md",
+   "to": "pages/_services/managed-it.md",
    "style": "wiki"
   },
   {
@@ -3728,6 +3979,31 @@
   {
    "from": "pages/_toolkit/claude-context-framework.md",
    "to": "pages/_toolkit/production-ai.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/cloud-charter.md",
+   "to": "contact.md",
+   "style": "md"
+  },
+  {
+   "from": "pages/_toolkit/cloud-charter.md",
+   "to": "pages/_services/cloud.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/cloud-charter.md",
+   "to": "pages/_toolkit/cloud-landing-zones.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/cloud-charter.md",
+   "to": "pages/_toolkit/cloud-migration.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/cloud-charter.md",
+   "to": "pages/_toolkit/where-the-ledger-lives.md",
    "style": "wiki"
   },
   {
@@ -4111,6 +4387,46 @@
    "style": "wiki"
   },
   {
+   "from": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "to": "contact.md",
+   "style": "md"
+  },
+  {
+   "from": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "to": "pages/_case-studies/qad-mfgpro-upgrade.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "to": "pages/_case-studies/shop-floor-data-syteline.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "to": "pages/_services/erp.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "to": "pages/_toolkit/legacy-system-revival.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "to": "pages/_toolkit/reviewing-a-cloud-proposal.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "to": "pages/_toolkit/security-architecture.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "to": "pages/_toolkit/system-integrations.md",
+   "style": "wiki"
+  },
+  {
    "from": "pages/_toolkit/preview-image-pipeline.md",
    "to": "pages/_services/ai.md",
    "style": "wiki"
@@ -4118,6 +4434,26 @@
   {
    "from": "pages/_toolkit/preview-image-pipeline.md",
    "to": "pages/_toolkit/deterministic-first.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/pricing-downtime.md",
+   "to": "contact.md",
+   "style": "md"
+  },
+  {
+   "from": "pages/_toolkit/pricing-downtime.md",
+   "to": "pages/_services/cloud.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/pricing-downtime.md",
+   "to": "pages/_toolkit/backup-and-recovery.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/pricing-downtime.md",
+   "to": "pages/_toolkit/plant-floor-to-cloud-erp.md",
    "style": "wiki"
   },
   {
@@ -4206,6 +4542,36 @@
    "style": "wiki"
   },
   {
+   "from": "pages/_toolkit/reviewing-a-cloud-proposal.md",
+   "to": "contact.md",
+   "style": "md"
+  },
+  {
+   "from": "pages/_toolkit/reviewing-a-cloud-proposal.md",
+   "to": "pages/_services/strat.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/reviewing-a-cloud-proposal.md",
+   "to": "pages/_toolkit/cloud-charter.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/reviewing-a-cloud-proposal.md",
+   "to": "pages/_toolkit/plant-floor-to-cloud-erp.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/reviewing-a-cloud-proposal.md",
+   "to": "pages/_toolkit/pricing-downtime.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/reviewing-a-cloud-proposal.md",
+   "to": "pages/_toolkit/where-the-ledger-lives.md",
+   "style": "wiki"
+  },
+  {
    "from": "pages/_toolkit/security-architecture.md",
    "to": "contact.md",
    "style": "md"
@@ -4282,6 +4648,31 @@
   },
   {
    "from": "pages/_toolkit/system-integrations.md",
+   "to": "pages/_toolkit/spreadsheets-to-dashboards.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/where-the-ledger-lives.md",
+   "to": "contact.md",
+   "style": "md"
+  },
+  {
+   "from": "pages/_toolkit/where-the-ledger-lives.md",
+   "to": "pages/_services/erp.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/where-the-ledger-lives.md",
+   "to": "pages/_toolkit/erp-architecture.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/where-the-ledger-lives.md",
+   "to": "pages/_toolkit/pricing-downtime.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_toolkit/where-the-ledger-lives.md",
    "to": "pages/_toolkit/spreadsheets-to-dashboards.md",
    "style": "wiki"
   },
