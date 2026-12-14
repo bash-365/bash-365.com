@@ -10,7 +10,7 @@ The repo deploys to two hosts from the same source:
 
 | Host | Deployed by | Serves |
 | --- | --- | --- |
-| Azure Static Web Apps (SWA) — app `swa-bash365-prod` (planned primary) | `.github/workflows/azure-swa.yml` after `./infra/azure/bootstrap.sh` | Static site plus managed Azure Functions under `/api/`, PR staging URLs. Custom domains: `bash-365.com` and `www.bash-365.com` after `./infra/azure/cutover.sh`. |
+| Azure Static Web Apps (SWA) — app `swa-bash365-prod` (planned primary) | `.github/workflows/azure-swa.yml` after `./infra/azure/bootstrap.sh` | Static site plus managed Azure Functions under `/api/`: production from `main`, one staging environment from `develop`, nothing per pull request ([branching.md](./branching.md)). Custom domains: `bash-365.com` and `www.bash-365.com` after `./infra/azure/cutover.sh`. |
 | GitHub Pages | GitHub's built-in Pages build (github-pages gem + `remote_theme`) | Static site only. DNS rollback target. `/api/chat` does not exist here. Keep Pages enabled; do not delete the repo `CNAME` file. |
 
 The AI chat widget only has a working backend on SWA. `_config.azure.yml` sets `ai_chat.proxy_ready: true`; `_config.yml` keeps it `false`, so a DNS rollback to Pages does not render a dead widget.
@@ -25,7 +25,7 @@ What it does, in order:
 
 1. Answers `OPTIONS` preflight; rejects anything that isn't `POST`.
 2. Rejects requests whose `Origin` header isn't on the allowlist
-(production domains, this SWA's own hostnames including per-PR staging hostnames, plus anything in the `ALLOWED_ORIGINS` setting).
+(production domains, this SWA's own hostnames including the staging hostname, plus anything in the `ALLOWED_ORIGINS` setting).
 3. Returns `503` when neither `CLAUDE_CODE_OAUTH_TOKEN` nor `ANTHROPIC_API_KEY` is configured, so an accidentally enabled widget fails cleanly.
 4. Applies a fixed-window in-memory rate limit per client IP (default 20 requests per minute per function instance).
 5. Caps the request body size (default 512 KB) and validates the JSON shape (`messages` must be a non-empty array).
@@ -72,7 +72,7 @@ The site's `ai_chat.system_prompt` tells the model to report through `create_git
 | `ANTHROPIC_API_KEY` | One of these two to activate chat | — | Workspace API key with a spend cap. Fallback, used only when no OAuth token. |
 | `CHAT_MODEL` | No | `claude-opus-4-8` | Model, pinned server-side; the client's `model` field is always ignored. Bicep sets this. |
 | `MAX_TOKENS_CAP` | No | `2048` on SWA (code default 4096) | Upper bound on client-requested `max_tokens`. Bicep/workflow set 2048 for SWA's 45s ceiling. |
-| `SWA_ORIGIN_PREFIX` | Yes on SWA | first label of `defaultHostname` | Allows this app's default and PR-staging `*.azurestaticapps.net` origins. Never hardcode a previous app name. |
+| `SWA_ORIGIN_PREFIX` | Yes on SWA | first label of `defaultHostname` | Allows this app's default and staging `*.azurestaticapps.net` origins. Never hardcode a previous app name. |
 | `MAX_BODY_BYTES` | No | `524288` | Request body cap in bytes. |
 | `ALLOWED_ORIGINS` | No | production + SWA hostnames | Comma-separated extra origins (e.g. `http://localhost:4000` while testing). |
 | `RATE_LIMIT_MAX` / `RATE_LIMIT_WINDOW_MS` | No | `20` / `60000` | Requests per window per IP, and window length. |
@@ -96,7 +96,7 @@ Note on the API runtime: SWA picks the managed-functions Node.js version from `p
 
 File: `.github/workflows/build-validate.yml`
 
-Runs on every push to `main` and on pull requests (with `paths-ignore: extension/**`). It is the quality gate in front of deploy. `.github/workflows/azure-swa.yml` also rebuilds the Azure stack before `swa deploy`. Three jobs:
+Runs on every push to `main` or `develop` and on pull requests (with `paths-ignore: extension/**`). It is the quality gate in front of deploy. `.github/workflows/azure-swa.yml` also rebuilds the Azure stack before `swa deploy`. Three jobs:
 
 - **build-pages** — builds the production GitHub Pages stack (`github-pages`
 gem + `remote_theme: bamr87/zer0-mistakes@v1.26.0`, `_config.yml` only, `--safe`) in a `ruby:3.3` container, proving the Pages build stays green.
@@ -123,11 +123,11 @@ Provisions nothing. Infra is Bicep + `az` in `infra/azure/`. The workflow authen
 
 Optional repository variables: `AZURE_RESOURCE_GROUP` (default `rg-bash365-prod`), `AZURE_STATIC_WEB_APP_NAME` (default `swa-bash365-prod`).
 
-PRs deploy to a staging environment named `pr<number>` (Free SKU has three slots; closing the PR deletes it). Staging may 503 on `/api/chat`; that is acceptable.
+Environments, one per long-lived branch ([branching.md](./branching.md), ADR 0004): a push to `main` deploys **production**; a push to `develop` deploys **staging**, one named environment reused on every merge; a pull request builds the Azure stack and deploys nothing. The Free SKU allows three preview environments, and the per-PR environments (`pr<number>`) this workflow used to create ran out of them, so the staging job deletes any `pr<number>` environment still standing before it deploys. Staging gets production's app settings except `CHAT_ISSUES_TOKEN`, so the chat works there but files no real issues. Every Azure build writes `/version.json` (the last release, the commit and the branch), so `curl https://<host>/version.json` tells you what an environment runs.
 
 ### One-time bootstrap and DNS cutover
 
-Production deploys from **`bash-365/bash-365.com`** (moved from `bamr87/bashconsultants` on 2026-10-12). The Entra app `sp-bash365-swa-github` trusts this repo through two federated credentials, `bash-365-main` and `bash-365-pull-request`. This repo uses GitHub's **immutable OIDC subjects**, so the subjects are `repo:bash-365@337864329/bash-365.com@504711227:ref:refs/heads/main` and `…:pull_request`, not `repo:bash-365/bash-365.com:…`. A credential with the plain form fails login with `AADSTS700213`. `gh api repos/bash-365/bash-365.com/actions/oidc/customization/sub` prints the exact prefix.
+Production deploys from **`bash-365/bash-365.com`** (moved from `bamr87/bashconsultants` on 2026-10-12). The Entra app `sp-bash365-swa-github` trusts this repo through three federated credentials: `bash-365-main` (production), `bash-365-develop` (staging, added with ADR 0004) and `bash-365-pull-request` (no longer used for deploys). This repo uses GitHub's **immutable OIDC subjects**, so the subjects are `repo:bash-365@337864329/bash-365.com@504711227:ref:refs/heads/main`, `…:ref:refs/heads/develop` and `…:pull_request`, not `repo:bash-365/bash-365.com:…`. A credential with the plain form fails login with `AADSTS700213`. `gh api repos/bash-365/bash-365.com/actions/oidc/customization/sub` prints the exact prefix.
 
 1. `az login` then `./infra/azure/bootstrap.sh` — resource group, Entra app + federated credentials (subject prefix read from the GitHub API above; existing credentials are matched by subject, so a re-run is safe), Contributor on the RG, Bicep SWA **without** a GitHub `repositoryUrl`.
 2. Paste the printed IDs into GitHub secrets; add the chat credential.

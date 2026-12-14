@@ -13,7 +13,7 @@ Thanks for helping. This is the default guide for every repo in the bamr87 fleet
 
 ## 2. Branch
 
-Branch off the default branch: `feature/…`, `fix/…`, `docs/…`, `refactor/…`, `test/…` or `chore/…`. Never push to the default branch directly.
+Branch off `develop`: `feature/…`, `fix/…`, `docs/…`, `refactor/…`, `test/…` or `chore/…`, and open the pull request into `develop`. A merge there deploys the staging environment; `main` is production and takes promotions from `develop` (plus `hotfix/*` cut from `main`). Never push to `develop` or `main` directly. The model, environments and versioning are in [docs/branching.md](docs/branching.md).
 
 ## 3. Read the agent instructions
 
