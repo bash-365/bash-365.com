@@ -19,7 +19,7 @@ tags:
   - about
 draft: published
 date: 2024-05-31T01:35:49.414Z
-lastmod: 2026-11-04T12:00:00.000Z
+lastmod: 2026-12-14T05:03:16.000Z
 permalink: /about/
 slug: about
 ---
@@ -69,7 +69,7 @@ With more than a decade in finance and accounting information systems, we bridge
 
 ## Meet the founder
 
-BASH Consulting was founded by **Amr Abdel-Motaleb**, our Solutions Architect. Amr started the practice to share the business and systems practices he used inside large manufacturers with the smaller businesses that rarely get access to them.
+BASH Consulting was founded by **Amr Abdel-Motaleb**, our principal architect. Amr started the practice to share the business and systems practices he used inside large manufacturers with the smaller businesses that rarely get access to them.
 
 <div class="text-center my-4">
   <img src="/assets/images/Amr-Headshot_v2.jpg" class="img-fluid rounded-3 shadow-sm" alt="Headshot of Amr Abdel-Motaleb, founder of BASH Consulting" loading="lazy" style="max-width: 320px;">
