@@ -49,7 +49,7 @@ Every command takes `--json`. Over MCP, the `bash-brain` server in `.mcp.json` (
 5. the notes in the vault that bear on the task;
 6. the Definition of Done every org contribution meets.
 
-For an upstream (the hub, the theme, zer0-CMS, `.github`, the fleet README brain), the brief says where the change belongs instead: the organization consumes those by reference and never forks them.
+For an upstream (the hub, the theme, zer0-CMS, the fleet README brain), the brief says where the change belongs instead: the organization consumes those by reference and never forks them.
 
 ## Keep it current
 

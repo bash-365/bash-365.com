@@ -17,12 +17,15 @@
 # amrchy as a git subtree). It draws the org map.
 # There is no bamr87/.github entry: GitHub serves a .github repository's
 # community-health defaults only to repositories of the same owner, so it
-# reaches nothing in the bash-365 organization.
+# reaches nothing in the bash-365 organization. bash-365/.github is a member:
+# it is the organization's own profile and fleet instance.
 #
 # hub_name is the entry's name in the hub registry (bamr87/bamr87
 # _data/projects.yml), so the fleet tools (`tools/fanout.sh --target`,
-# `tools/dash`) can be pointed at it. The hub registry stays the fleet-wide
-# record; this file is the org's own view and says so where the two disagree.
+# `tools/dash`) can be pointed at it. A member with no hub_name has no row
+# there, and the audit names no fanout command for it. The hub registry stays
+# the fleet-wide record; this file is the org's own view and says so where the
+# two disagree.
 #
 # Format: the YAML subset scripts/loop/_lib.py reads (no block scalars, no
 # anchors, no flow maps). Validate: python3 scripts/brain/brain.py repos --check
@@ -106,6 +109,23 @@ repos:
     agent_file: AGENTS.md
     sources: [AGENTS.md, README.md, docs/constitution.md]
     uses: [bamr87, amrchy]
+
+  - name: ".github"
+    repo: bash-365/.github
+    role: member
+    branch: main
+    status: active
+    kind: control-plane
+    live_url: "https://github.com/bash-365"
+    stack: [yaml, github-actions]
+    summary: "The organization's GitHub profile and its fleet instance of the hub (bamr87/bamr87 ADR 0011): the registry of org repositories the console reads, the settings overlay and the weekly instance check. Edit _data/projects.yml, then regenerate the profile's project list with the hub's tools/dash upgrade."
+    agent_file: README.md
+    sources: [README.md]
+    uses: [bamr87]
+    # No hub_name: the hub registry has no row for this repository (its own
+    # `.github` row is bamr87/.github). The skeleton comes from the hub's
+    # instance kit (templates/instance/), which ships no agent file yet, so
+    # the README is what an agent reads.
 
   - name: bamr87
     repo: bamr87/bamr87

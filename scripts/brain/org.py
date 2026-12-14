@@ -276,11 +276,11 @@ def audit_repo(entry: dict, std: dict, view: RepoView | None = None) -> dict:
         return result
     for c in std.get("checks") or []:
         ok, detail = TESTS[c["test"]](view, c)
-        hub = entry.get("hub_name") or entry["name"]
+        hub = entry.get("hub_name")   # none: no row in the hub registry, so nothing to point a kit at
         result["results"].append({
             "id": c["id"], "ups": c.get("ups"), "level": c["level"], "title": c["title"], "pass": ok,
             "detail": detail, "fix": c["fix"],
-            "remediate": str(c["remediate"]).replace("<hub_name>", hub) if c.get("remediate") else None,
+            "remediate": str(c["remediate"]).replace("<hub_name>", hub) if c.get("remediate") and hub else None,
         })
     fails = [r for r in result["results"] if not r["pass"]]
     result["errors"] = sum(1 for r in fails if r["level"] == "must")
