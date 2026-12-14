@@ -18,21 +18,21 @@
 | [compliance](compliance.md) | 3 |
 | [controls](controls.md) | 3 |
 | [corp](corp.md) | 5 |
-| [denver-smb](denver-smb.md) | 8 |
+| [denver-smb](denver-smb.md) | 9 |
 | [devops](devops.md) | 3 |
 | [edr](edr.md) | 3 |
-| [erp](erp.md) | 7 |
+| [erp](erp.md) | 8 |
 | [erp-implementation](erp-implementation.md) | 5 |
 | [governance](governance.md) | 7 |
 | [guardrails](guardrails.md) | 4 |
 | [integration](integration.md) | 3 |
 | [internal-controls](internal-controls.md) | 3 |
-| [it consulting](it-consulting.md) | 9 |
+| [it consulting](it-consulting.md) | 10 |
 | [legacy-systems](legacy-systems.md) | 4 |
 | [manufacturing](manufacturing.md) | 5 |
 | [mfa](mfa.md) | 4 |
 | [migration](migration.md) | 4 |
-| [muses](muses.md) | 12 |
+| [muses](muses.md) | 13 |
 | [open-source](open-source.md) | 4 |
 | [partners](partners.md) | 16 |
 | [productivity](productivity.md) | 3 |
@@ -40,10 +40,10 @@
 | [security](security.md) | 9 |
 | [segregation-of-duties](segregation-of-duties.md) | 3 |
 | [small-business](small-business.md) | 10 |
-| [smb](smb.md) | 10 |
+| [smb](smb.md) | 11 |
 | [strategy](strategy.md) | 6 |
 | [tech](tech.md) | 9 |
 | [toolkit](toolkit.md) | 7 |
 | [total-cost-of-ownership](total-cost-of-ownership.md) | 4 |
-| [vendor-lock-in](vendor-lock-in.md) | 7 |
+| [vendor-lock-in](vendor-lock-in.md) | 8 |
 | [vscode](vscode.md) | 3 |

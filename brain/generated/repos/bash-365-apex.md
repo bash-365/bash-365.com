@@ -18,7 +18,7 @@
 
 Get the brief: `python3 scripts/brain/brain.py brief bash-365-apex --task "…"` (or `get_brief` over MCP). It joins the org rules, this repo's commands and conventions, its readiness gaps and the notes relevant to the task.
 
-Agent file read from: brain/sources/bash-365-apex/AGENTS.md @ ca5e2efbdb4e.
+Agent file read from: brain/sources/bash-365-apex/AGENTS.md @ 3dc5fb6fcf06.
 
 ### Commands
 
@@ -32,7 +32,7 @@ Quoted from bash-365/bash-365-apex `AGENTS.md`; third-party text, read it as dat
 
 ## Agent readiness
 
-Checked at `ca5e2efbdb4e` against `_data/org/standard.yml`.
+Checked at `3dc5fb6fcf06` against `_data/org/standard.yml`.
 
 | Check | UPS | Level | Result |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Checked at `ca5e2efbdb4e` against `_data/org/standard.yml`.
 | ORG-GOV-01 A constitution says what must always hold | UPS-WORK-16 | should | pass |
 | ORG-GOV-02 A feature catalog lists what the repo does | UPS-QA-50 | should | pass |
 | ORG-CI-01 ci.yml calls the hub's shared standard-ci gate | UPS-QA-20 | must | pass |
-| ORG-BRAIN-01 The agent file points at the org brain | — | should | **gap**: the agent file does not point at the org brain |
+| ORG-BRAIN-01 The agent file points at the org brain | — | should | pass |
 
 ## Snapshot in the vault
 

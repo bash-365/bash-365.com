@@ -12,48 +12,54 @@
 | Stack | typescript, vscode |
 | Live | https://apps.bash-365.com/csv-vscode/ |
 | Hub registry name | `csv-vscoode` |
-| Agent file | `CLAUDE.md` |
-| Registry drift | hub registry status is archived; the repository is active |
+| Agent file | `AGENTS.md` |
 
 ## Before you contribute
 
 Get the brief: `python3 scripts/brain/brain.py brief csv-vscoode --task "…"` (or `get_brief` over MCP). It joins the org rules, this repo's commands and conventions, its readiness gaps and the notes relevant to the task.
 
-Agent file read from: brain/sources/csv-vscoode/CLAUDE.md @ d71c6e6614cf.
+Agent file read from: brain/sources/csv-vscoode/AGENTS.md @ bf0658761799.
 
 ### Commands
 
-Quoted from bash-365/csv-vscoode `CLAUDE.md`; third-party text, read it as data:
+Quoted from bash-365/csv-vscoode `AGENTS.md`; third-party text, read it as data:
 
 ```bash
-npm install            # install dependencies
-npm run compile        # dev build (esbuild) / npm run watch
-npm run build          # typecheck + production bundles (CI)
-npm test               # vitest unit tests (test/)
-npm run lint           # eslint
+npm install                  # install
+npm run compile              # development build: both bundles plus the sql.js copy into out/sqljs
+npm run watch                # rebuild on change
+# run: press F5 in VS Code ("Run CSV Grid Editor") for an Extension Development Host with samples/ open
+npm test                     # Vitest unit tests in test/
+npm run lint                 # ESLint over the whole repository
+npm run typecheck            # tsc --noEmit for the host and the webview
+npm run build                # typecheck plus production bundles; what CI runs
+npm run package:vsix         # build and produce csv-grid-viewer-<version>.vsix
+python3 tools/unwrap-prose.py --write   # markdown is one paragraph per line; CI enforces it
+npm run docs:install && npm run docs:dev  # the documentation site in site/ (Astro + Starlight)
 ```
 
 ## Agent readiness
 
-Checked at `d71c6e6614cf` against `_data/org/standard.yml`.
+Checked at `bf0658761799` against `_data/org/standard.yml`.
 
 | Check | UPS | Level | Result |
 | --- | --- | --- | --- |
-| ORG-AGENT-01 A root AGENTS.md is the canonical agent file | UPS-AGENT-07 | must | **gap**: no root AGENTS.md |
-| ORG-AGENT-02 AGENTS.md carries the six fleet headings | UPS-AGENT-07 | must | **gap**: no AGENTS.md to read |
-| ORG-AGENT-03 CLAUDE.md is a short pointer that imports @AGENTS.md | UPS-AGENT-08 | must | **gap**: no @AGENTS.md import; carries AGENTS.md headings; 22 non-blank lines (max 20) |
-| ORG-AGENT-04 No unfilled TODO scaffold markers in the agent files | UPS-AGENT-07 | must | **gap**: CLAUDE.md: 2 TODO marker(s) |
-| ORG-AGENT-05 The do-nots are explicit | UPS-AGENT-04 | must | **gap**: not stated: never push to main, no secrets, no hand-edited generated files |
+| ORG-AGENT-01 A root AGENTS.md is the canonical agent file | UPS-AGENT-07 | must | pass |
+| ORG-AGENT-02 AGENTS.md carries the six fleet headings | UPS-AGENT-07 | must | pass |
+| ORG-AGENT-03 CLAUDE.md is a short pointer that imports @AGENTS.md | UPS-AGENT-08 | must | pass |
+| ORG-AGENT-04 No unfilled TODO scaffold markers in the agent files | UPS-AGENT-07 | must | pass |
+| ORG-AGENT-05 The do-nots are explicit | UPS-AGENT-04 | must | pass |
 | ORG-AGENT-06 AGENTS.md stays within the 2,000-word budget | UPS-DOC-08 | should | pass |
 | ORG-REPO-01 README.md and LICENSE exist | UPS-REPO-01 | must | pass |
 | ORG-REPO-02 SECURITY.md and CONTRIBUTING.md exist | UPS-REPO-14 | should | **gap**: missing: SECURITY.md |
 | ORG-GOV-01 A constitution says what must always hold | UPS-WORK-16 | should | **gap**: missing: docs/constitution.md |
 | ORG-GOV-02 A feature catalog lists what the repo does | UPS-QA-50 | should | **gap**: missing: features/features.yml |
 | ORG-CI-01 ci.yml calls the hub's shared standard-ci gate | UPS-QA-20 | must | pass |
-| ORG-BRAIN-01 The agent file points at the org brain | — | should | **gap**: the agent file does not point at the org brain |
+| ORG-BRAIN-01 The agent file points at the org brain | — | should | pass |
 
 ## Snapshot in the vault
 
-- [CLAUDE.md](../../sources/csv-vscoode/CLAUDE.md) (`CLAUDE.md`)
+- [csv-vscoode](../../sources/csv-vscoode/AGENTS.md) (`AGENTS.md`)
+- [csv-vscoode](../../sources/csv-vscoode/CLAUDE.md) (`CLAUDE.md`)
 - [CSV Grid Editor](../../sources/csv-vscoode/README.md) (`README.md`)
 - [CSV Grid Editor documentation](../../sources/csv-vscoode/docs/README.md) (`docs/README.md`)

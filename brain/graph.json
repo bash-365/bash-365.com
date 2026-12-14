@@ -1,6 +1,6 @@
 {
  "schema": "org-brain-graph/v1",
- "fingerprint": "10fdc95d5fd2388b",
+ "fingerprint": "fd96b380524d663d",
  "nodes": [
   {
    "path": ".claude/agents/article-reviewer-editor.md",
@@ -157,6 +157,17 @@
    "description": "Scaffold a new BASH toolkit doc (business or partner track) with correct frontmatter and nav wiring"
   },
   {
+   "path": ".claude/commands/review-reply.md",
+   "title": "/review-reply",
+   "kind": "command",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Read a Google review of BASH and stage a reply in the BASH voice in zer0-CMS for a person to approve"
+  },
+  {
    "path": ".claude/skills/brand/SKILL.md",
    "title": "brand",
    "kind": "skill",
@@ -188,6 +199,17 @@
    "tags": [],
    "permalink": null,
    "description": "Run one cycle of the BASH content loop — turn a deterministic plan (a story from the practice's own recent work, an editorial directive the hub filed as an issue, or a page the…"
+  },
+  {
+   "path": ".claude/skills/google-review-reply/SKILL.md",
+   "title": "google-review-reply",
+   "kind": "skill",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Read a Google review of BASH Consulting and draft — or, when a person asks for a change, revise — the business's reply in the BASH voice, staged in zer0-CMS for a person to…"
   },
   {
    "path": ".claude/skills/linkedin-share/SKILL.md",
@@ -607,6 +629,17 @@
    "description": "How any agent contributes to any BASH Consulting repository: read first, one repo per pull request, gates run, nothing gated merged, knowledge left behind"
   },
   {
+   "path": "brain/sources/.github/README.md",
+   "title": "bash-365/.github",
+   "kind": "source",
+   "repo": "bash-365/.github",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "BASH Consulting LLC's control plane: a fleet instance of bamr87/bamr87 (ADR 0011), run for alone."
+  },
+  {
    "path": "brain/sources/bash-365-apex/AGENTS.md",
    "title": "bash-365-apex",
    "kind": "source",
@@ -662,15 +695,70 @@
    "description": "The rules every change to this repo must satisfy, whoever makes it — a human or an AI agent. Agents read this before AGENTS.md conventions, the PRD, or the feature catalog…"
   },
   {
-   "path": "brain/sources/csv-vscoode/CLAUDE.md",
-   "title": "CLAUDE.md",
+   "path": "brain/sources/bashos/AGENTS.md",
+   "title": "bashos",
+   "kind": "source",
+   "repo": "bash-365/bashos",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "bashOS's direction is to become the ultimate open home for all things terminal-first AI runtime: data, tools, resources and transparency, with an inspectable kernel for slash…"
+  },
+  {
+   "path": "brain/sources/bashos/CLAUDE.md",
+   "title": "bashos",
+   "kind": "source",
+   "repo": "bash-365/bashos",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The canonical agent instructions for this repo are in AGENTS.md. Claude Code loads them through the import below; add nothing else here."
+  },
+  {
+   "path": "brain/sources/bashos/README.md",
+   "title": "bashOS",
+   "kind": "source",
+   "repo": "bash-365/bashos",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "bashOS's direction is to become the ultimate open home for all things terminal-first AI runtime: data, tools, resources and transparency, with an inspectable kernel for slash…"
+  },
+  {
+   "path": "brain/sources/bashos/docs/constitution.md",
+   "title": "bashos — Constitution",
+   "kind": "source",
+   "repo": "bash-365/bashos",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The rules every change to this repo must satisfy, whoever makes it — a human or an AI agent. Agents read this before AGENTS.md conventions, the PRD, or the feature catalog…"
+  },
+  {
+   "path": "brain/sources/csv-vscoode/AGENTS.md",
+   "title": "csv-vscoode",
    "kind": "source",
    "repo": "bash-365/csv-vscoode",
    "trust": "untrusted-third-party",
    "date": null,
    "tags": [],
    "permalink": null,
-   "description": "Guidance for AI coding agents (Claude Code, Copilot, Cursor) working in csv-vscoode."
+   "description": "The source of CSV Grid Editor, a VS Code extension published as (version 1.0.0) on the Visual Studio Marketplace and Open VSX. It opens , , and files in a spreadsheet-style grid…"
+  },
+  {
+   "path": "brain/sources/csv-vscoode/CLAUDE.md",
+   "title": "csv-vscoode",
+   "kind": "source",
+   "repo": "bash-365/csv-vscoode",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The canonical agent instructions for this repo are in AGENTS.md. Claude Code loads them through the import below; add nothing else here."
   },
   {
    "path": "brain/sources/csv-vscoode/README.md",
@@ -693,6 +781,61 @@
    "tags": [],
    "permalink": null,
    "description": "Everything the extension can do, grouped by task. Start with Getting started if this is your first time."
+  },
+  {
+   "path": "brain/sources/label-studio/AGENTS.md",
+   "title": "label-studio",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Label Studio's direction is to become the ultimate open home for all things thermal labels: data, tools, resources and transparency, with offline ZPL II and EPL2 preview…"
+  },
+  {
+   "path": "brain/sources/label-studio/CLAUDE.md",
+   "title": "label-studio",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The canonical agent instructions for this repo are in AGENTS.md. Claude Code loads them through the import below; add nothing else here."
+  },
+  {
+   "path": "brain/sources/label-studio/PRD.md",
+   "title": "PRD — Label Studio (bash-365/label-studio)",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Product requirements for Label Studio: problem, users, goals, scope and proposed success metrics, derived from this repo's README, agent docs, config and code, with anything they…"
+  },
+  {
+   "path": "brain/sources/label-studio/README.md",
+   "title": "Label Studio",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Label Studio's direction is to become the ultimate open home for all things thermal labels: data, tools, resources and transparency, with offline ZPL II and EPL2 preview…"
+  },
+  {
+   "path": "brain/sources/label-studio/docs/constitution.md",
+   "title": "label-studio — Constitution",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The rules every change to this repo must satisfy, whoever makes it — a human or an AI agent. Agents read this before AGENTS.md conventions, the PRD, or the feature catalog…"
   },
   {
    "path": "contact.md",
@@ -845,6 +988,17 @@
    "description": "This page documents the BASH domain portfolio and email architecture in the Microsoft 365 tenant, including the 2026-08 MX outage and its standing workaround. It is an internal…"
   },
   {
+   "path": "docs/google-reviews.md",
+   "title": "Google reviews: BASH's Business Profile through zer0-CMS",
+   "kind": "operations",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "How BASH Consulting's Google Business Profile is run: zer0-CMS's reputation app syncs the profile and its reviews, its agent reads each new review and drafts a reply, a person…"
+  },
+  {
    "path": "docs/linkedin-api-application.md",
    "title": "LinkedIn Community Management API — application answers",
    "kind": "operations",
@@ -887,6 +1041,17 @@
    "tags": [],
    "permalink": null,
    "description": "How the AI-generated banner images for posts and section pages work, and the rules that keep frontmatter, filenames, and the generator in sync."
+  },
+  {
+   "path": "docs/sign-in.md",
+   "title": "The sign-in page",
+   "kind": "operations",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "How a visitor gets from bash-365.com into an application on the hosted platform, and how to open the page for the first one."
   },
   {
    "path": "docs/the-preacher.md",
@@ -1571,6 +1736,25 @@
    "description": "Manufacturing ERP already reaches into machines and the plant network. It will ship as an open-source OS distribution, the way SteamOS did for gaming"
   },
   {
+   "path": "pages/_posts/muses/2026-11-20-when-change-is-the-enemy.md",
+   "title": "When change is the enemy",
+   "kind": "post",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": "2026-11-20",
+   "tags": [
+    "ai-coding-agents",
+    "denver-smb",
+    "erp",
+    "make-vs-buy",
+    "muses",
+    "smb",
+    "vendor-lock-in"
+   ],
+   "permalink": null,
+   "description": "When a vendor owns the change, every release is someone else's operations decision, and agent harnesses are rewriting the make-versus-buy math"
+  },
+  {
    "path": "pages/_posts/tech/2000-01-01-index.md",
    "title": "Tech news: navigating the digital frontier",
    "kind": "post",
@@ -1903,6 +2087,24 @@
    ],
    "permalink": "/services/managed-it/",
    "description": "Managed IT services for Denver small businesses — helpdesk, monitoring, patching, and verified backups with response windows agreed up front"
+  },
+  {
+   "path": "pages/_services/reputation.md",
+   "title": "Reviews and reputation",
+   "kind": "service",
+   "repo": "bash-365/bash-365.com",
+   "trust": "first-party",
+   "date": "2026-11-26",
+   "tags": [
+    "ai services",
+    "ai solutions",
+    "customer communication",
+    "google business profile",
+    "it consulting",
+    "reputation management"
+   ],
+   "permalink": "/services/reputation/",
+   "description": "Google review management for Denver small businesses: AI reads each review and drafts a reply in your voice, and a person approves it before it posts"
   },
   {
    "path": "pages/_services/strat.md",
@@ -2561,6 +2763,21 @@
    "style": "md"
   },
   {
+   "from": ".claude/skills/google-review-reply/SKILL.md",
+   "to": ".github/instructions/brand.instructions.md",
+   "style": "md"
+  },
+  {
+   "from": ".claude/skills/google-review-reply/SKILL.md",
+   "to": ".github/instructions/content-style.instructions.md",
+   "style": "md"
+  },
+  {
+   "from": ".claude/skills/google-review-reply/SKILL.md",
+   "to": "docs/google-reviews.md",
+   "style": "md"
+  },
+  {
    "from": ".claude/skills/linkedin-share/SKILL.md",
    "to": ".github/instructions/brand.instructions.md",
    "style": "md"
@@ -2702,7 +2919,17 @@
   },
   {
    "from": "PRD.md",
+   "to": "docs/google-reviews.md",
+   "style": "md"
+  },
+  {
+   "from": "PRD.md",
    "to": "docs/news-desk.md",
+   "style": "md"
+  },
+  {
+   "from": "PRD.md",
+   "to": "docs/sign-in.md",
    "style": "md"
   },
   {
@@ -2841,6 +3068,86 @@
    "style": "md"
   },
   {
+   "from": "brain/sources/bashos/AGENTS.md",
+   "to": "brain/sources/bashos/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/bashos/CLAUDE.md",
+   "to": "brain/sources/bashos/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/bashos/README.md",
+   "to": "brain/sources/bashos/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/bashos/README.md",
+   "to": "brain/sources/bashos/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/bashos/docs/constitution.md",
+   "to": "brain/sources/bashos/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/csv-vscoode/AGENTS.md",
+   "to": "brain/sources/csv-vscoode/docs/README.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/csv-vscoode/CLAUDE.md",
+   "to": "brain/sources/csv-vscoode/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/AGENTS.md",
+   "to": "brain/sources/label-studio/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/CLAUDE.md",
+   "to": "brain/sources/label-studio/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/PRD.md",
+   "to": "brain/sources/label-studio/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/PRD.md",
+   "to": "brain/sources/label-studio/README.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/PRD.md",
+   "to": "brain/sources/label-studio/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/README.md",
+   "to": "brain/sources/label-studio/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/README.md",
+   "to": "brain/sources/label-studio/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/docs/constitution.md",
+   "to": "brain/sources/label-studio/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/docs/constitution.md",
+   "to": "brain/sources/label-studio/PRD.md",
+   "style": "md"
+  },
+  {
    "from": "contact.md",
    "to": "privacy.md",
    "style": "md"
@@ -2887,6 +3194,11 @@
   },
   {
    "from": "docs/README.md",
+   "to": "docs/google-reviews.md",
+   "style": "md"
+  },
+  {
+   "from": "docs/README.md",
    "to": "docs/linkedin-api-application.md",
    "style": "md"
   },
@@ -2898,6 +3210,11 @@
   {
    "from": "docs/README.md",
    "to": "docs/preview-images.md",
+   "style": "md"
+  },
+  {
+   "from": "docs/README.md",
+   "to": "docs/sign-in.md",
    "style": "md"
   },
   {
@@ -2988,6 +3305,16 @@
   {
    "from": "docs/constitution.md",
    "to": "docs/amendments/README.md",
+   "style": "md"
+  },
+  {
+   "from": "docs/google-reviews.md",
+   "to": ".claude/skills/google-review-reply/SKILL.md",
+   "style": "md"
+  },
+  {
+   "from": "docs/google-reviews.md",
+   "to": ".github/instructions/brand.instructions.md",
    "style": "md"
   },
   {
@@ -3371,6 +3698,21 @@
    "style": "wiki"
   },
   {
+   "from": "pages/_posts/muses/2026-11-20-when-change-is-the-enemy.md",
+   "to": "contact.md",
+   "style": "md"
+  },
+  {
+   "from": "pages/_posts/muses/2026-11-20-when-change-is-the-enemy.md",
+   "to": "pages/_posts/erp/2026-09-13-erp-customizations-should-be-the-default.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_posts/muses/2026-11-20-when-change-is-the-enemy.md",
+   "to": "pages/_posts/muses/2026-08-19-best-practice-is-the-interest-of-the-stronger.md",
+   "style": "wiki"
+  },
+  {
    "from": "pages/_posts/tech/2025-08-12-ai-integration-reality.md",
    "to": "pages/_services/ai.md",
    "style": "wiki"
@@ -3602,6 +3944,11 @@
   },
   {
    "from": "pages/_services/index.md",
+   "to": "pages/_services/reputation.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_services/index.md",
    "to": "pages/_services/strat.md",
    "style": "wiki"
   },
@@ -3613,6 +3960,16 @@
   {
    "from": "pages/_services/managed-it.md",
    "to": "pages/_services/strat.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_services/reputation.md",
+   "to": "pages/_services/ai.md",
+   "style": "wiki"
+  },
+  {
+   "from": "pages/_services/reputation.md",
+   "to": "pages/_services/managed-it.md",
    "style": "wiki"
   },
   {
