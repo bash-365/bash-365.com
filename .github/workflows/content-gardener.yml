@@ -46,7 +46,7 @@ name: Content gardener
 
 on:
   schedule:
-    - cron: '23 14 * * 1' # Mondays 14:23 UTC (~7–8 AM Denver)
+    - cron: '24 14 * * 1' # Mondays 14:24 UTC (~7–8 AM Denver)
   workflow_dispatch:
     inputs:
       topic:
