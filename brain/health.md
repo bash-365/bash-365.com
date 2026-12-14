@@ -11,7 +11,7 @@ title: Vault health
 
 # Vault health
 
-**1** unresolved link targets, **40** orphan pages, **1** titles shared by more than one page. Fix these where the page lives: `brain/` and `context/` are regenerated. Graph fingerprint `fc92d3700e96a66b`.
+**1** unresolved link targets, **41** orphan pages, **1** titles shared by more than one page. Fix these where the page lives: `brain/` and `context/` are regenerated. Graph fingerprint `2b1acda9366ea0e8`.
 
 ## Unresolved links
 
@@ -23,7 +23,7 @@ title: Vault health
 
 - About (6): [[pages/_about/settings/analytics|Analytics Dashboard]], [[pages/_about/settings/collections|Collection Manager]], [[pages/_about/settings/environment|Environment & Build Info]], [[pages/_about/settings/navigation|Navigation Editor]], [[pages/_about/settings/theme|Theme Customizer]], [[pages/_about/site/sitemap|Sitemap]]
 - Subagents (4): [[.claude/agents/article-reviewer-editor|article-reviewer-editor]], [[.claude/agents/jekyll-build-validator|jekyll-build-validator]], [[.claude/agents/loop-writer|loop-writer]], [[.claude/agents/verifier|verifier]]
-- Slash commands (7): [[.claude/commands/brain|/brain]], [[.claude/commands/brand-check|/brand-check]], [[.claude/commands/brief|/brief]], [[.claude/commands/linkedin-draft|/linkedin-draft]], [[.claude/commands/lint-content|/lint-content]], [[.claude/commands/loop-run|/loop-run]], [[.claude/commands/new-toolkit-doc|/new-toolkit-doc]]
+- Slash commands (8): [[.claude/commands/brain|/brain]], [[.claude/commands/brand-check|/brand-check]], [[.claude/commands/brief|/brief]], [[.claude/commands/linkedin-draft|/linkedin-draft]], [[.claude/commands/lint-content|/lint-content]], [[.claude/commands/loop-run|/loop-run]], [[.claude/commands/new-toolkit-doc|/new-toolkit-doc]], [[.claude/commands/review-reply|/review-reply]]
 - Decisions and amendments (1): [[docs/amendments/proposed/agent-merge-review-gate|NEW — Agent merge of mergeable PRs, and a review gate]]
 - Repository docs (8): [[SECURITY|Security Policy]], [[_data/loop/runs/README|— the loop's ledger, one file per run]], [[pages/2026-09-10-calibrate-dont-guess|Calibrate, Don't Guess: Running an Enrichment Framework at Full Scale]], [[pages/2026-09-10-enrichment-framework-providers-propose|Providers Propose, Resolution Disposes: Building an Enrichment Framework]], [[pages/2026-09-10-legal-form-is-a-registration-fact|A Legal Form Is a Registration Fact]], [[pages/2026-09-10-open-company-data-master-list|There Is No Company Database. There Is a Spine and Some Satellites.]], [[scripts/features/posthog/README|— server-side PostHog integration]], [[tools/README|bash-365.com tools]]
 - Portable prompts (10): [[.github/prompts/article-review.prompt|article review]], [[.github/prompts/code-implementation.prompt|code implementation]], [[.github/prompts/code-refactoring.prompt|code refactoring]], [[.github/prompts/commit-publish.prompt|Commit & Publish — BASH Consultants]], [[.github/prompts/debugging.prompt|debugging]], [[.github/prompts/documentation.prompt|documentation]], [[.github/prompts/prompt-engineering.prompt|prompt engineering]], [[.github/prompts/requirements-analysis.prompt|requirements analysis]], [[.github/prompts/system-design.prompt|system design]], [[.github/prompts/test-generation.prompt|test generation]]

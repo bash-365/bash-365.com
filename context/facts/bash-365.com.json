@@ -3,7 +3,7 @@
   "commit": "working tree",
   "facts": {
     "ci_calls_standard_ci": true,
-    "features": 9,
+    "features": 12,
     "sdlc": {
       "backlog": "issues",
       "tier": "active",

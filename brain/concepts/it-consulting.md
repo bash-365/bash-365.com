@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 9
+pages: 10
 projects: 1
 tags:
 - brain/concept
@@ -16,7 +16,7 @@ title: IT Consulting
 # IT Consulting
 
 > [!abstract] Summary
-> 9 pages across 2 kinds (Site pages, Services) cover this subject.
+> 10 pages across 2 kinds (Site pages, Services) cover this subject.
 
 ## Across the organization
 
@@ -25,16 +25,17 @@ title: IT Consulting
 - [[contact|Contact Us]]
 - [[index|Enterprise-grade IT for Denver small businesses]]
 
-### Services (7)
+### Services (8)
 
 - [[pages/_services/ai|AI solutions and intelligent automation]]
 - [[pages/_services/data|Data and BI]]
 - [[pages/_services/erp|ERP consulting]]
 - [[pages/_services/fintech|Finance tech]]
 - [[pages/_services/managed-it|Managed IT services]]
+- [[pages/_services/reputation|Reviews and reputation]]
 - [[pages/_services/index|Services]]
 - [[pages/_services/dev|Software development]]
 
 ## Often tagged with
 
-`small business` (2), `data analytics` (2), `data management` (2), `custom software development` (2), `development` (2), `erp systems` (2), `managed it` (2), `about` (1)
+`small business` (2), `ai services` (2), `ai solutions` (2), `data analytics` (2), `data management` (2), `custom software development` (2), `development` (2), `erp systems` (2)

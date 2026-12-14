@@ -1,0 +1,38 @@
+{
+  "copied": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "default_branch": "main",
+  "facts": {
+    "ci_calls_standard_ci": true,
+    "features": 44,
+    "sdlc": {
+      "backlog": "issues",
+      "tier": "active",
+      "type": "app"
+    }
+  },
+  "files": {
+    ".github/sdlc.yml": true,
+    ".github/workflows/ci.yml": true,
+    "AGENTS.md": true,
+    "CLAUDE.md": true,
+    "CONTRIBUTING.md": true,
+    "LICENSE": true,
+    "README.md": true,
+    "SECURITY.md": true,
+    "docs/constitution.md": true,
+    "features/features.yml": true
+  },
+  "fingerprint": "8431ca04e6fd2879",
+  "head": {
+    "date": "2026-12-11T22:02:44-07:00",
+    "sha": "3abd38c71431c06e146ea24b079ec7204491bde7"
+  },
+  "name": "bashos",
+  "redacted_lines": 0,
+  "repo": "bash-365/bashos",
+  "schema_version": "1.0",
+  "url": "https://github.com/bash-365/bashos"
+}

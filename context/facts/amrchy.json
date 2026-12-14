@@ -1,0 +1,15 @@
+{
+  "branch": "main",
+  "change_here": "The framework and its upstream sync. A change made in bashos's amrchy/ goes back here as a pull request (bashos os amrchy push), then returns with bashos os amrchy pull.",
+  "hub_name": "amrchy",
+  "kind": "framework",
+  "live_url": null,
+  "name": "amrchy",
+  "repo": "bamr87/amrchy",
+  "role": "upstream",
+  "schema": "org-facts/v1",
+  "status": "maintenance",
+  "summary": "The maintainer's fork of Omarchy and the framework under the bootable bashOS. bashos carries it as amrchy/, a squashed git subtree (bashos ADR 0005); this repository stays the fork of record and runs the daily upstream sync.",
+  "trust": "untrusted-third-party",
+  "uses": []
+}

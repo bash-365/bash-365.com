@@ -1,0 +1,38 @@
+{
+  "copied": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "default_branch": "main",
+  "facts": {
+    "ci_calls_standard_ci": false,
+    "features": 13,
+    "sdlc": {
+      "backlog": "issues",
+      "tier": "active",
+      "type": "app"
+    }
+  },
+  "files": {
+    ".github/sdlc.yml": true,
+    ".github/workflows/ci.yml": true,
+    "AGENTS.md": true,
+    "CLAUDE.md": true,
+    "CONTRIBUTING.md": true,
+    "LICENSE": true,
+    "README.md": true,
+    "SECURITY.md": true,
+    "docs/constitution.md": true,
+    "features/features.yml": true
+  },
+  "fingerprint": "ffc6b340087533cf",
+  "head": {
+    "date": "2026-12-06T23:44:00-07:00",
+    "sha": "e8b2d236036711231188e9559d570230dae98058"
+  },
+  "name": "label-studio",
+  "redacted_lines": 0,
+  "repo": "bash-365/label-studio",
+  "schema_version": "1.0",
+  "url": "https://github.com/bash-365/label-studio"
+}

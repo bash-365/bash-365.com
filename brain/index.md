@@ -29,28 +29,43 @@ flowchart LR
     r0["bash-365/bash-365.com<br/><small>site · active</small>"]
     r1["bash-365/bash-365-apex<br/><small>site · maintenance</small>"]
     r2["bash-365/csv-vscoode<br/><small>extension · active</small>"]
+    r3["bash-365/label-studio<br/><small>extension · active</small>"]
+    r4["bash-365/bashos<br/><small>runtime · active</small>"]
+    r5["bash-365/.github<br/><small>control-plane · active</small>"]
   end
   subgraph upstreams["Upstreams the org builds on"]
-    r3["bamr87/bamr87<br/><small>hub · active</small>"]
-    r4["bamr87/zer0-mistakes<br/><small>theme · active</small>"]
-    r5["bamr87/zer0-CMS<br/><small>platform · active</small>"]
-    r6["bamr87/README<br/><small>knowledge · active</small>"]
+    r6["bamr87/bamr87<br/><small>hub · active</small>"]
+    r7["bamr87/zer0-mistakes<br/><small>theme · active</small>"]
+    r8["bamr87/zer0-CMS<br/><small>platform · active</small>"]
+    r9["bamr87/amrchy<br/><small>framework · maintenance</small>"]
+    r10["bamr87/README<br/><small>knowledge · active</small>"]
   end
-  r0 -->|uses| r3
-  r0 -->|uses| r4
-  r0 -->|uses| r5
-  r1 -->|uses| r3
-  r2 -->|uses| r3
+  r0 -->|uses| r6
+  r0 -->|uses| r7
+  r0 -->|uses| r8
+  r1 -->|uses| r6
+  r2 -->|uses| r6
+  r3 -->|uses| r6
+  r4 -->|uses| r6
+  r4 -->|uses| r9
+  r5 -->|uses| r6
   r0 -.->|source manifest| r1
   r0 -.->|source manifest| r2
+  r0 -.->|source manifest| r3
+  r0 -.->|source manifest| r4
+  r0 -.->|source manifest| r5
 ```
 
 - [[brain/projects/bash-365.com|bash-365/bash-365.com]]: meets the standard
 - [[brain/projects/bash-365-apex|bash-365/bash-365-apex]]: meets the standard
 - [[brain/projects/csv-vscoode|bash-365/csv-vscoode]]: 0 must · 3 should
+- [[brain/projects/label-studio|bash-365/label-studio]]: 1 must · 0 should
+- [[brain/projects/bashos|bash-365/bashos]]: 0 must · 2 should
+- [[brain/projects/.github|bash-365/.github]]: 6 must · 4 should
 - [[brain/projects/bamr87|bamr87/bamr87]]: upstream (not audited here)
 - [[brain/projects/zer0-mistakes|bamr87/zer0-mistakes]]: upstream (not audited here)
 - [[brain/projects/zer0-CMS|bamr87/zer0-CMS]]: upstream (not audited here)
+- [[brain/projects/amrchy|bamr87/amrchy]]: upstream (not audited here)
 - [[brain/projects/README|bamr87/README]]: upstream (not audited here)
 
 ## Notes
@@ -82,7 +97,7 @@ flowchart LR
 - [[brain/concepts/guardrails|Guardrails]] (4)
 - [[brain/concepts/integration|Integration]] (3)
 - [[brain/concepts/internal-controls|Internal Controls]] (3)
-- [[brain/concepts/it-consulting|IT Consulting]] (9)
+- [[brain/concepts/it-consulting|IT Consulting]] (10)
 - [[brain/concepts/legacy-systems|Legacy Systems]] (4)
 - [[brain/concepts/manufacturing|Manufacturing]] (5)
 - [[brain/concepts/master-data|Master Data]] (4)
