@@ -1,0 +1,292 @@
+{
+  "findings": [
+    {
+      "check": "ORG-REPO-02",
+      "cls": "gap",
+      "evidence": {
+        "commit": "bf0658761799",
+        "remediate": null,
+        "ups": "UPS-REPO-14"
+      },
+      "message": "missing: SECURITY.md",
+      "remedy": "Add them from the hub's community kit (bash-365 repos do not inherit bamr87/.github's defaults: those reach only bamr87-owned repositories).",
+      "repo": "csv-vscoode",
+      "severity": "warn",
+      "subject": "SECURITY.md and CONTRIBUTING.md exist"
+    },
+    {
+      "check": "ORG-GOV-01",
+      "cls": "gap",
+      "evidence": {
+        "commit": "bf0658761799",
+        "remediate": null,
+        "ups": "UPS-WORK-16"
+      },
+      "message": "missing: docs/constitution.md",
+      "remedy": "Seed docs/constitution.md and docs/amendments/ from the hub's governance kit.",
+      "repo": "csv-vscoode",
+      "severity": "warn",
+      "subject": "A constitution says what must always hold"
+    },
+    {
+      "check": "ORG-GOV-02",
+      "cls": "gap",
+      "evidence": {
+        "commit": "bf0658761799",
+        "remediate": null,
+        "ups": "UPS-QA-50"
+      },
+      "message": "missing: features/features.yml",
+      "remedy": "Add features/features.yml (schema features/v1) with one entry per user-facing capability.",
+      "repo": "csv-vscoode",
+      "severity": "warn",
+      "subject": "A feature catalog lists what the repo does"
+    },
+    {
+      "check": "ORG-CI-01",
+      "cls": "gap",
+      "evidence": {
+        "commit": "e8b2d2360367",
+        "remediate": "tools/fanout.sh --kit standardize --target label-studio --artifacts ci",
+        "ups": "UPS-QA-20"
+      },
+      "message": "ci.yml does not call the hub's standard-ci.yml",
+      "remedy": "Make .github/workflows/ci.yml a thin caller of bamr87/bamr87/.github/workflows/standard-ci.yml at a pinned major tag.",
+      "repo": "label-studio",
+      "severity": "error",
+      "subject": "ci.yml calls the hub's shared standard-ci gate"
+    },
+    {
+      "check": "ORG-AGENT-06",
+      "cls": "gap",
+      "evidence": {
+        "commit": "3abd38c71431",
+        "remediate": null,
+        "ups": "UPS-DOC-08"
+      },
+      "message": "3230 words",
+      "remedy": "Move detail into docs/ or .github/instructions/ and link it; AGENTS.md is loaded into every session.",
+      "repo": "bashos",
+      "severity": "warn",
+      "subject": "AGENTS.md stays within the 2,000-word budget"
+    },
+    {
+      "check": "ORG-BRAIN-01",
+      "cls": "gap",
+      "evidence": {
+        "commit": "3abd38c71431",
+        "remediate": null,
+        "ups": null
+      },
+      "message": "the agent file does not point at the org brain",
+      "remedy": "Add one line under Fleet context: org-wide context (who BASH is, the rules, every org repo's card) lives in the org brain, https://github.com/bash-365/bash-365.com/tree/main/brain.",
+      "repo": "bashos",
+      "severity": "warn",
+      "subject": "The agent file points at the org brain"
+    },
+    {
+      "check": "ORG-AGENT-01",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": "UPS-AGENT-07"
+      },
+      "message": "no root AGENTS.md",
+      "remedy": "Create AGENTS.md from the hub's templates/sdlc/AGENTS.template.md and move the rules out of CLAUDE.md into it.",
+      "repo": ".github",
+      "severity": "error",
+      "subject": "A root AGENTS.md is the canonical agent file"
+    },
+    {
+      "check": "ORG-AGENT-02",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": "UPS-AGENT-07"
+      },
+      "message": "no AGENTS.md to read",
+      "remedy": "Add the missing ## headings: What this repo is, Stack & commands, Layout, Conventions, Fleet context, Standard deviations.",
+      "repo": ".github",
+      "severity": "error",
+      "subject": "AGENTS.md carries the six fleet headings"
+    },
+    {
+      "check": "ORG-AGENT-03",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": "UPS-AGENT-08"
+      },
+      "message": "no CLAUDE.md",
+      "remedy": "Replace CLAUDE.md with the hub's templates/sdlc/CLAUDE.template.md: an @AGENTS.md import, no rules of its own, at most 20 non-blank lines.",
+      "repo": ".github",
+      "severity": "error",
+      "subject": "CLAUDE.md is a short pointer that imports @AGENTS.md"
+    },
+    {
+      "check": "ORG-AGENT-05",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": "UPS-AGENT-04"
+      },
+      "message": "no agent file",
+      "remedy": "State in AGENTS.md: never push to main, never commit secrets, never edit generated files by hand.",
+      "repo": ".github",
+      "severity": "error",
+      "subject": "The do-nots are explicit"
+    },
+    {
+      "check": "ORG-REPO-01",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": "UPS-REPO-01"
+      },
+      "message": "missing: LICENSE",
+      "remedy": "Add the missing file; the hub's standardize kit seeds both.",
+      "repo": ".github",
+      "severity": "error",
+      "subject": "README.md and LICENSE exist"
+    },
+    {
+      "check": "ORG-REPO-02",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": "UPS-REPO-14"
+      },
+      "message": "missing: SECURITY.md, CONTRIBUTING.md",
+      "remedy": "Add them from the hub's community kit (bash-365 repos do not inherit bamr87/.github's defaults: those reach only bamr87-owned repositories).",
+      "repo": ".github",
+      "severity": "warn",
+      "subject": "SECURITY.md and CONTRIBUTING.md exist"
+    },
+    {
+      "check": "ORG-GOV-01",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": "UPS-WORK-16"
+      },
+      "message": "missing: docs/constitution.md",
+      "remedy": "Seed docs/constitution.md and docs/amendments/ from the hub's governance kit.",
+      "repo": ".github",
+      "severity": "warn",
+      "subject": "A constitution says what must always hold"
+    },
+    {
+      "check": "ORG-GOV-02",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": "UPS-QA-50"
+      },
+      "message": "missing: features/features.yml",
+      "remedy": "Add features/features.yml (schema features/v1) with one entry per user-facing capability.",
+      "repo": ".github",
+      "severity": "warn",
+      "subject": "A feature catalog lists what the repo does"
+    },
+    {
+      "check": "ORG-CI-01",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": "UPS-QA-20"
+      },
+      "message": "no .github/workflows/ci.yml",
+      "remedy": "Make .github/workflows/ci.yml a thin caller of bamr87/bamr87/.github/workflows/standard-ci.yml at a pinned major tag.",
+      "repo": ".github",
+      "severity": "error",
+      "subject": "ci.yml calls the hub's shared standard-ci gate"
+    },
+    {
+      "check": "ORG-BRAIN-01",
+      "cls": "gap",
+      "evidence": {
+        "commit": "a0155d6337ea",
+        "remediate": null,
+        "ups": null
+      },
+      "message": "the agent file does not point at the org brain",
+      "remedy": "Add one line under Fleet context: org-wide context (who BASH is, the rules, every org repo's card) lives in the org brain, https://github.com/bash-365/bash-365.com/tree/main/brain.",
+      "repo": ".github",
+      "severity": "warn",
+      "subject": "The agent file points at the org brain"
+    }
+  ],
+  "repos": [
+    {
+      "checked": true,
+      "checks": 12,
+      "commit": "working tree",
+      "must": 0,
+      "name": "bash-365.com",
+      "repo": "bash-365/bash-365.com",
+      "should": 0,
+      "skipped": null
+    },
+    {
+      "checked": true,
+      "checks": 12,
+      "commit": "3dc5fb6fcf06",
+      "must": 0,
+      "name": "bash-365-apex",
+      "repo": "bash-365/bash-365-apex",
+      "should": 0,
+      "skipped": null
+    },
+    {
+      "checked": true,
+      "checks": 12,
+      "commit": "bf0658761799",
+      "must": 0,
+      "name": "csv-vscoode",
+      "repo": "bash-365/csv-vscoode",
+      "should": 3,
+      "skipped": null
+    },
+    {
+      "checked": true,
+      "checks": 12,
+      "commit": "e8b2d2360367",
+      "must": 1,
+      "name": "label-studio",
+      "repo": "bash-365/label-studio",
+      "should": 0,
+      "skipped": null
+    },
+    {
+      "checked": true,
+      "checks": 12,
+      "commit": "3abd38c71431",
+      "must": 0,
+      "name": "bashos",
+      "repo": "bash-365/bashos",
+      "should": 2,
+      "skipped": null
+    },
+    {
+      "checked": true,
+      "checks": 12,
+      "commit": "a0155d6337ea",
+      "must": 6,
+      "name": ".github",
+      "repo": "bash-365/.github",
+      "should": 4,
+      "skipped": null
+    }
+  ],
+  "schema": "org-agent-readiness/v1",
+  "standard": "_data/org/standard.yml"
+}

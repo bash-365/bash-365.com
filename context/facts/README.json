@@ -1,0 +1,15 @@
+{
+  "branch": "main",
+  "change_here": "Cross-fleet documentation questions. Query its MCP server (readme-context-engine) from a checkout of that repository.",
+  "hub_name": "README",
+  "kind": "knowledge",
+  "live_url": "https://bamr87.github.io/README/",
+  "name": "README",
+  "repo": "bamr87/README",
+  "role": "upstream",
+  "schema": "org-facts/v1",
+  "status": "active",
+  "summary": "The fleet-wide second brain: every fleet repository's documentation collected into one vault, served over its own read-only MCP server. The org brain covers BASH; this one covers the whole fleet.",
+  "trust": "untrusted-third-party",
+  "uses": []
+}

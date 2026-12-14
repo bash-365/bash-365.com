@@ -1,0 +1,68 @@
+{
+  "branch": "main",
+  "commit": "e8b2d2360367",
+  "facts": {
+    "ci_calls_standard_ci": false,
+    "features": 13,
+    "sdlc": {
+      "backlog": "issues",
+      "tier": "active",
+      "type": "app"
+    }
+  },
+  "hub_name": "label-studio",
+  "kind": "extension",
+  "live_url": "https://bash-365.github.io/label-studio/",
+  "missing": [],
+  "name": "label-studio",
+  "profile": {
+    "commands": {
+      "commit": "e8b2d2360367",
+      "path": "AGENTS.md",
+      "text": "npm ci                       # install dependencies (Node 22)\nnpm run watch                # esbuild watch for every bundle; then F5 to launch the Extension Development Host\nnpm run compile              # development build → out/extension.js + out/webview/\nnpm run build                # typecheck (host, webview, tests) + production bundles; what CI and vsce run\nnpm run lint                 # eslint . (flat config: eslint.config.mjs)\nnpm test                     # Vitest: unit + renderer draw-call tests (test:unit is an alias)\nnpm run test:coverage        # the same, failing below the coverage floor in vitest.config.mts\nnpm run test:integration     # VS Code extension-host suite (@vscode/test-electron)\nnpm run test:e2e             # Playwright webview tests (first: npx playwright install chromium)\nnpm run test:all             # full pipeline: coverage + integration + e2e\nnpm run package:vsix         # build and package label-studio-<version>.vsix\nnpm run publish:check        # verify publishing tokens in .env without publishing (docs/RELEASING.md)\nnpm run docs:install && npm run docs:dev  # the documentation site in site/ (Astro + Starlight)\nnpm run docs:reference       # regenerate docs/reference/*.md from package.json contributes"
+    },
+    "conventions": {
+      "commit": "e8b2d2360367",
+      "path": "AGENTS.md",
+      "text": "- **Backlog of record:** GitHub Issues with the fleet labels (`.github/sdlc.yml` `backlog.mode: issues`). Pick up issues labelled `agent:ready`; never touch `agent:hold` or `human-review`.\n- **Definition of Done:** the fleet default PR checklist (this repo has no `.github/pull_request_template.md`), plus the \"done\" bar above.\n- **Decisions:** ADRs in `docs/adr/NNNN-slug.md`, indexed in `docs/adr/README.md`. Add one for anything hard to reverse.\n- **Commits:** Conventional Commits (`feat fix docs style refactor test chore perf ci build`). The PR title is the squash subject.\n- **Branches:** `feature/`, `fix/`, `docs/`, `refactor/`, `test/` or `chore/` off `main`; open a PR, never push to `main` directly.\n- **Releases:** release-please (`.github/workflows/release.yml`) opens a release PR from the Conventional Commit titles; merging it tags `label-studio-vX.Y.Z`, creates the GitHub Release, and a `package` job runs `vsce package`, attaches the `.vsix` and publishes it to the Visual Studio Marketplace and Open VSX under the `bash-365` publisher — each only when its secret (`VSCE_PAT`, `OVSX_PAT`) exists (nothing is published to npm). Version source is `package.json` (`.release-please-manifest.json`, `release-please-config.json`, whose `bootstrap-sha` bridges the `zpl-viewer-v*` tags). An optional `RELEASE_PLEASE_TOKEN` PAT lets the release PR trigger CI. The procedure is [docs/RELEASING.md](docs/RELEASING.md). Never edit `CHANGELOG.md` or a version number by hand.\n- **Generated:** `docs/reference/{commands,settings,keybindings}.md` come from `package.json` `contributes` — after changing a command, setting or keybinding run `npm run docs:reference`; `test/unit/referenceDocs.test.ts` fails `npm test` while they are stale. The `docs/README.md` index span comes from each document's summary line (`python3 tools/docs_index.py --write`).\n- **Vendored, never edited here:** `tools/unwrap-prose.py`, `tools/docs_index.py`, `public/fleet-feedback*.js` — change them in the hub and re-vendor.\n- **README-First, README-Last:** read the nearest `README.md` before changing a directory, and update it after.\n- **Markdown** is one paragraph per line (`python3 tools/unwrap-prose.py --write`); CI enforces it.\n- **Secrets:** publishing tokens live in a git-ignored `.env` made from `.env.example`, and in repository secrets for CI. A new secrets file is excluded in both `.gitignore` and `.vscodeignore`, or it ships inside the VSIX.\n- **Never:** suppress type errors (`as any`, `@ts-ignore`, `# type: ignore`), leave empty exception handlers, or hand-edit generated files (`docs/reference/`, the generated site pages listed in `site/.gitignore`, `out/`)."
+    },
+    "deviations": {
+      "commit": "e8b2d2360367",
+      "path": "AGENTS.md",
+      "text": "none (`.github/sdlc.yml` declares `deviations: []`)"
+    },
+    "done_when": {
+      "commit": "e8b2d2360367",
+      "path": "AGENTS.md",
+      "text": "\"Done\" means ESLint is clean, `npm run build` passes (it typechecks the host, the webview and the tests, then writes the esbuild bundles `out/extension.js` and `out/webview/`), and the test pipeline is green — Vitest unit plus renderer draw-call geometry above its coverage floor (which also checks the generated reference docs), VS Code extension-host integration, and Playwright e2e — as run by the 3-OS CI matrix (`.github/workflows/ci.yml`, Node 22)."
+    },
+    "hard_rules": {
+      "commit": "e8b2d2360367",
+      "path": "AGENTS.md",
+      "text": "- **Never:** suppress type errors (`as any`, `@ts-ignore`, `# type: ignore`), leave empty exception handlers, or hand-edit generated files (`docs/reference/`, the generated site pages listed in `site/.gitignore`, `out/`)."
+    },
+    "layout": {
+      "commit": "e8b2d2360367",
+      "path": "AGENTS.md",
+      "text": "| Path | What lives there |\n| --- | --- |\n| `src/` | Extension source; [`src/README.md`](src/README.md) is the module guide |\n| `webview/` | The two webview bundles' entry points and HTML: the label preview (`main.ts`, `preview.html`) and the barcode studio (`studio/`). DOM only; `webview/tsconfig.json` lists the pure-layer directories it may import |\n| `test/` | Vitest unit and renderer tests (`test/unit`, `test/renderer`), the extension-host suite (`test/integration`, run by `test/runTest.ts` and `test/suite/`), Playwright e2e (`test/e2e`), shared helpers, fixtures (`test/fixtures/`) and verify evidence (`test/evidence/`) |\n| `esbuild.mjs`, `eslint.config.mjs`, `vitest.config.mts`, `tsconfig.json` | Build, lint, test and typecheck configuration (`webview/tsconfig.json` and `test/tsconfig.json` cover the other two TypeScript projects) |\n| `syntaxes/`, `snippets/`, `language-configuration*.json` | TextMate grammars, snippets and editor behaviour for ZPL and EPL |\n| `samples/` | Example labels and a sample data source (opened by the Run Extension launch config) |\n| `site/` | The documentation site (Astro + Starlight, its own `package.json`); `site/scripts/sync-docs.mjs` generates its guide and reference pages from `docs/`, `CHANGELOG.md` and `CONTRIBUTING.md`, and its live demo imports the parser and renderer from `src/` ([site/README.md](site/README.md)) |\n| `docs/` | The user guides (the source of the site's guide pages), the testing guide, `RELEASING.md`, ADRs (`docs/adr/`), the constitution and its amendments, and generated reference (`docs/reference/`); indexed in [docs/README.md](docs/README.md) |\n| `scripts/` | Node maintenance scripts: `gen-reference-docs.mjs`, `gen-verify-harness.mjs` (the preview harness page for e2e and the verify kit), `smoke-test.mjs`, and `publish.mjs` + `load-env.mjs` behind the `publish:*` scripts |\n| `tools/` | Vendored fleet tools (`unwrap-prose.py`, `docs_index.py`) |\n| `features/`, `verify/` | Feature index (`features/v1`) and the user-scenario verification kit |\n| `public/` | Vendored fleet feedback widget scripts |\n| `media/` | The Marketplace icon (`icon.png`, from `icon.svg`), the activity-bar and file icons |"
+    },
+    "purpose": {
+      "commit": "e8b2d2360367",
+      "path": "AGENTS.md",
+      "text": "**Label Studio** (extension id `bash-365.label-studio`; the repository was `bamr87/zpl-viewer` until 2026-12-03) is a VS Code extension for everything that happens to a thermal label before it reaches the printer: read, create, modify, analyze, import, merge and deploy, in ZPL II (`.zpl`, `.zpl2`, `.prn`, `.lbl`) and EPL2 (`.epl`, `.epl2`). Everything except deployment runs offline and in-process: each language parses into the shared drawing-op IR (`src/renderer/ir.ts`), `src/renderer/draw.ts` renders it to Canvas 2D, and pure-JS libraries (`bwip-js` for barcodes, `pdf-lib` for PDF) do the rest. The only socket in the codebase is `src/deploy/transports.ts`, used when a user explicitly deploys. It serves developers and warehouse/IT staff who write or troubleshoot labels. User documentation is published at <https://bash-365.github.io/label-studio/>, built from `docs/` by `site/`.\n\n\"Done\" means ESLint is clean, `npm run build` passes (it typechecks the host, the webview and the tests, then writes the esbuild bundles `out/extension.js` and `out/webview/`), and the test pipeline is green — Vitest unit plus renderer draw-call geometry above its coverage floor (which also checks the generated reference docs), VS Code extension-host integration, and Playwright e2e — as run by the 3-OS CI matrix (`.github/workflows/ci.yml`, Node 22)."
+    }
+  },
+  "readiness": {
+    "must": 1,
+    "should": 0
+  },
+  "repo": "bash-365/label-studio",
+  "role": "member",
+  "schema": "org-facts/v1",
+  "status": "active",
+  "summary": "Label Studio, a VS Code extension (id bash-365.label-studio; the repository was bamr87/zpl-viewer until 2026-12-03): read, preview, create, merge and deploy ZPL II and EPL2 thermal labels, offline except for deployment.",
+  "trust": "untrusted-third-party",
+  "uses": [
+    "bamr87"
+  ]
+}
