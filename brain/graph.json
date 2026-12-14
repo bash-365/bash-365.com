@@ -1,6 +1,6 @@
 {
  "schema": "org-brain-graph/v1",
- "fingerprint": "03ab75f7e97d2230",
+ "fingerprint": "196a185777627387",
  "nodes": [
   {
    "path": ".claude/agents/article-reviewer-editor.md",
@@ -591,7 +591,7 @@
    "kind": "page",
    "repo": "bash-365/bash-365.com",
    "trust": "first-party",
-   "date": "2026-11-04",
+   "date": "2026-12-14",
    "tags": [
     "about"
    ],
@@ -627,6 +627,17 @@
    ],
    "permalink": null,
    "description": "How any agent contributes to any BASH Consulting repository: read first, one repo per pull request, gates run, nothing gated merged, knowledge left behind"
+  },
+  {
+   "path": "brain/sources/.github/README.md",
+   "title": "bash-365/.github",
+   "kind": "source",
+   "repo": "bash-365/.github",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "BASH Consulting LLC's control plane: a fleet instance of bamr87/bamr87 (ADR 0011), run for alone."
   },
   {
    "path": "brain/sources/bash-365-apex/AGENTS.md",
@@ -684,15 +695,70 @@
    "description": "The rules every change to this repo must satisfy, whoever makes it — a human or an AI agent. Agents read this before AGENTS.md conventions, the PRD, or the feature catalog…"
   },
   {
-   "path": "brain/sources/csv-vscoode/CLAUDE.md",
-   "title": "CLAUDE.md",
+   "path": "brain/sources/bashos/AGENTS.md",
+   "title": "bashos",
+   "kind": "source",
+   "repo": "bash-365/bashos",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "bashOS's direction is to become the ultimate open home for all things terminal-first AI runtime: data, tools, resources and transparency, with an inspectable kernel for slash…"
+  },
+  {
+   "path": "brain/sources/bashos/CLAUDE.md",
+   "title": "bashos",
+   "kind": "source",
+   "repo": "bash-365/bashos",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The canonical agent instructions for this repo are in AGENTS.md. Claude Code loads them through the import below; add nothing else here."
+  },
+  {
+   "path": "brain/sources/bashos/README.md",
+   "title": "bashOS",
+   "kind": "source",
+   "repo": "bash-365/bashos",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "bashOS's direction is to become the ultimate open home for all things terminal-first AI runtime: data, tools, resources and transparency, with an inspectable kernel for slash…"
+  },
+  {
+   "path": "brain/sources/bashos/docs/constitution.md",
+   "title": "bashos — Constitution",
+   "kind": "source",
+   "repo": "bash-365/bashos",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The rules every change to this repo must satisfy, whoever makes it — a human or an AI agent. Agents read this before AGENTS.md conventions, the PRD, or the feature catalog…"
+  },
+  {
+   "path": "brain/sources/csv-vscoode/AGENTS.md",
+   "title": "csv-vscoode",
    "kind": "source",
    "repo": "bash-365/csv-vscoode",
    "trust": "untrusted-third-party",
    "date": null,
    "tags": [],
    "permalink": null,
-   "description": "Guidance for AI coding agents (Claude Code, Copilot, Cursor) working in csv-vscoode."
+   "description": "The source of CSV Grid Editor, a VS Code extension published as (version 1.0.0) on the Visual Studio Marketplace and Open VSX. It opens , , and files in a spreadsheet-style grid…"
+  },
+  {
+   "path": "brain/sources/csv-vscoode/CLAUDE.md",
+   "title": "csv-vscoode",
+   "kind": "source",
+   "repo": "bash-365/csv-vscoode",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The canonical agent instructions for this repo are in AGENTS.md. Claude Code loads them through the import below; add nothing else here."
   },
   {
    "path": "brain/sources/csv-vscoode/README.md",
@@ -715,6 +781,61 @@
    "tags": [],
    "permalink": null,
    "description": "Everything the extension can do, grouped by task. Start with Getting started if this is your first time."
+  },
+  {
+   "path": "brain/sources/label-studio/AGENTS.md",
+   "title": "label-studio",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Label Studio's direction is to become the ultimate open home for all things thermal labels: data, tools, resources and transparency, with offline ZPL II and EPL2 preview…"
+  },
+  {
+   "path": "brain/sources/label-studio/CLAUDE.md",
+   "title": "label-studio",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The canonical agent instructions for this repo are in AGENTS.md. Claude Code loads them through the import below; add nothing else here."
+  },
+  {
+   "path": "brain/sources/label-studio/PRD.md",
+   "title": "PRD — Label Studio (bash-365/label-studio)",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Product requirements for Label Studio: problem, users, goals, scope and proposed success metrics, derived from this repo's README, agent docs, config and code, with anything they…"
+  },
+  {
+   "path": "brain/sources/label-studio/README.md",
+   "title": "Label Studio",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "Label Studio's direction is to become the ultimate open home for all things thermal labels: data, tools, resources and transparency, with offline ZPL II and EPL2 preview…"
+  },
+  {
+   "path": "brain/sources/label-studio/docs/constitution.md",
+   "title": "label-studio — Constitution",
+   "kind": "source",
+   "repo": "bash-365/label-studio",
+   "trust": "untrusted-third-party",
+   "date": null,
+   "tags": [],
+   "permalink": null,
+   "description": "The rules every change to this repo must satisfy, whoever makes it — a human or an AI agent. Agents read this before AGENTS.md conventions, the PRD, or the feature catalog…"
   },
   {
    "path": "contact.md",
@@ -978,7 +1099,7 @@
    "kind": "about",
    "repo": "bash-365/bash-365.com",
    "trust": "first-party",
-   "date": "2026-07-07",
+   "date": "2026-12-14",
    "tags": [],
    "permalink": "/about/amr/",
    "description": "The finance-plus-IT background behind BASH Consulting — ERP, financial systems, and data work across 15 years of enterprise projects"
@@ -3039,6 +3160,86 @@
   {
    "from": "brain/sources/bash-365-apex/docs/constitution.md",
    "to": "brain/sources/bash-365-apex/PRD.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/bashos/AGENTS.md",
+   "to": "brain/sources/bashos/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/bashos/CLAUDE.md",
+   "to": "brain/sources/bashos/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/bashos/README.md",
+   "to": "brain/sources/bashos/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/bashos/README.md",
+   "to": "brain/sources/bashos/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/bashos/docs/constitution.md",
+   "to": "brain/sources/bashos/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/csv-vscoode/AGENTS.md",
+   "to": "brain/sources/csv-vscoode/docs/README.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/csv-vscoode/CLAUDE.md",
+   "to": "brain/sources/csv-vscoode/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/AGENTS.md",
+   "to": "brain/sources/label-studio/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/CLAUDE.md",
+   "to": "brain/sources/label-studio/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/PRD.md",
+   "to": "brain/sources/label-studio/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/PRD.md",
+   "to": "brain/sources/label-studio/README.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/PRD.md",
+   "to": "brain/sources/label-studio/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/README.md",
+   "to": "brain/sources/label-studio/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/README.md",
+   "to": "brain/sources/label-studio/docs/constitution.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/docs/constitution.md",
+   "to": "brain/sources/label-studio/AGENTS.md",
+   "style": "md"
+  },
+  {
+   "from": "brain/sources/label-studio/docs/constitution.md",
+   "to": "brain/sources/label-studio/PRD.md",
    "style": "md"
   },
   {

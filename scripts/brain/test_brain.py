@@ -153,6 +153,13 @@ class OrgChecks(unittest.TestCase):
         rem = [r["remediate"] for r in res["results"] if r["id"] == "ORG-AGENT-01"][0]
         self.assertEqual(rem, "tools/fanout.sh --kit sdlc --target demo")
 
+    def test_a_member_outside_the_hub_registry_gets_no_fanout_command(self):
+        v = self._repo({"README.md": "x"})
+        entry = {"name": ".github", "repo": "bash-365/.github", "role": "member", "status": "active"}
+        res = org.audit_repo(entry, org.load_standard(), v)
+        self.assertIn("ORG-AGENT-01", {r["id"] for r in res["results"] if not r["pass"]})
+        self.assertEqual({r["remediate"] for r in res["results"]}, {None})
+
     def test_upstream_and_archived_are_skipped(self):
         std = org.load_standard()
         self.assertIn("upstream", org.audit_repo({"name": "u", "repo": "bamr87/u", "role": "upstream", "status": "active"}, std)["skipped"])

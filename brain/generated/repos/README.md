@@ -9,20 +9,31 @@ flowchart LR
     r0["bash-365/bash-365.com<br/><small>site · active</small>"]
     r1["bash-365/bash-365-apex<br/><small>site · maintenance</small>"]
     r2["bash-365/csv-vscoode<br/><small>extension · active</small>"]
+    r3["bash-365/label-studio<br/><small>extension · active</small>"]
+    r4["bash-365/bashos<br/><small>runtime · active</small>"]
+    r5["bash-365/.github<br/><small>control-plane · active</small>"]
   end
   subgraph upstreams["Upstreams the org builds on"]
-    r3["bamr87/bamr87<br/><small>hub · active</small>"]
-    r4["bamr87/zer0-mistakes<br/><small>theme · active</small>"]
-    r5["bamr87/zer0-CMS<br/><small>platform · active</small>"]
-    r6["bamr87/README<br/><small>knowledge · active</small>"]
+    r6["bamr87/bamr87<br/><small>hub · active</small>"]
+    r7["bamr87/zer0-mistakes<br/><small>theme · active</small>"]
+    r8["bamr87/zer0-CMS<br/><small>platform · active</small>"]
+    r9["bamr87/amrchy<br/><small>framework · maintenance</small>"]
+    r10["bamr87/README<br/><small>knowledge · active</small>"]
   end
-  r0 -->|uses| r3
-  r0 -->|uses| r4
-  r0 -->|uses| r5
-  r1 -->|uses| r3
-  r2 -->|uses| r3
+  r0 -->|uses| r6
+  r0 -->|uses| r7
+  r0 -->|uses| r8
+  r1 -->|uses| r6
+  r2 -->|uses| r6
+  r3 -->|uses| r6
+  r4 -->|uses| r6
+  r4 -->|uses| r9
+  r5 -->|uses| r6
   r0 -.->|snapshots| r1
   r0 -.->|snapshots| r2
+  r0 -.->|snapshots| r3
+  r0 -.->|snapshots| r4
+  r0 -.->|snapshots| r5
 ```
 
 | Repository | Role | Status | What it is |
@@ -30,7 +41,11 @@ flowchart LR
 | [bash-365/bash-365.com](bash-365-com.md) | member | active | BASH Consulting's website, its governed AI content pipeline, the Prompt Orchestrator VS Code extension, and the org… |
 | [bash-365/bash-365-apex](bash-365-apex.md) | member | maintenance | Client-side redirect from the bash-365.com apex domain to www, served by GitHub Pages because the Microsoft 365 DNS… |
 | [bash-365/csv-vscoode](csv-vscoode.md) | member | active | CSV Grid Editor, a VS Code extension published as bash-365.csv-grid-viewer: a spreadsheet grid over delimited files… |
+| [bash-365/label-studio](label-studio.md) | member | active | Label Studio, a VS Code extension (id bash-365.label-studio; the repository was bamr87/zpl-viewer until 2026-12-03)… |
+| [bash-365/bashos](bashos.md) | member | active | bashOS, a terminal-first AI runtime: Markdown slash commands routed by a LangGraph kernel onto the OpenCode engine… |
+| [bash-365/.github](github.md) | member | active | The organization's GitHub profile and its fleet instance of the hub (bamr87/bamr87 ADR 0011): the registry of org… |
 | [bamr87/bamr87](bamr87.md) | upstream | active | The fleet hub: the Universal Project Standard (specs/), the kits fanned out to every repo, the reusable CI and AI… |
 | [bamr87/zer0-mistakes](zer0-mistakes.md) | upstream | active | The Jekyll theme bash-365.com renders with (remote_theme). Every deliberate fork is declared in this repo's… |
 | [bamr87/zer0-CMS](zer0-cms.md) | upstream | active | The content platform that reads this repo's zer0.json contract and runs the LinkedIn and X distribution lanes the… |
+| [bamr87/amrchy](amrchy.md) | upstream | maintenance | The maintainer's fork of Omarchy and the framework under the bootable bashOS. bashos carries it as amrchy/, a squashed… |
 | [bamr87/README](readme.md) | upstream | active | The fleet-wide second brain: every fleet repository's documentation collected into one vault, served over its own… |
