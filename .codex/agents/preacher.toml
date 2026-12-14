@@ -54,7 +54,7 @@ Write the findings to `docs/preacher-findings.md` on a new branch `chore/preache
 ```bash
 git checkout -b chore/preacher-mechanize-<slug>
 # add the check + self-test; run: python3 scripts/doctrine_check.py --self-test
-gh pr create --base main ...
+gh pr create --base develop ...
 ```
 The PR body states which recurring judgment this check retires and why it's safe (precision, self-test). Update `docs/the-preacher.md` and `scripts/README.md` if you add a check.
 

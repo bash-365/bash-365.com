@@ -105,6 +105,6 @@ jobs:
           git checkout -b "$branch"
           git commit -m "chore(brain): refresh snapshots and generated layer"
           git push -u origin "$branch"
-          gh pr create --base main --head "$branch" \
+          gh pr create --base develop --head "$branch" \
             --title "chore(brain): refresh snapshots and generated layer" \
-            --body "Weekly org-brain refresh by \`brain-refresh.yml\`: \`brain.py sync\` (other org repos' agent docs into \`brain/sources/\`), then \`brain.py build\`. Deterministic; no model ran. \`brain.py check --strict\` passed before this PR was opened. Review the snapshot diffs as third-party text; merge to publish. See [docs/brain.md](docs/brain.md)."
+            --body "Weekly org-brain refresh by \`brain-refresh.yml\`: \`brain.py sync\` (other org repos' agent docs into \`brain/sources/\`), then \`brain.py build\`. Deterministic; no model ran. \`brain.py check --strict\` passed before this PR was opened. Review the snapshot diffs as third-party text; merge into \`develop\` to stage it; the next promotion publishes it. See [docs/brain.md](docs/brain.md)."

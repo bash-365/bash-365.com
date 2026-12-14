@@ -227,8 +227,8 @@ jobs:
               git checkout -b content/weekly-<expand-or-new>-<slug>
               (when DIRECTIVE_NUMBER is non-blank, the branch is exactly
               "${{ steps.focus.outputs.branch }}")
-              commit the single changed/added file, push, and `gh pr create` against
-              main titled `content(<section>): <expand|add> — <subject>`. When
+              commit the single changed/added file, push, and `gh pr create --base develop` against
+              develop titled `content(<section>): <expand|add> — <subject>`. When
               DIRECTIVE_NUMBER is non-blank, the FIRST line of the body is exactly
               `Closes #<DIRECTIVE_NUMBER>` and the body links DIRECTIVE_URL; never
               write `Closes` otherwise. The body states the mode and why (cite the
