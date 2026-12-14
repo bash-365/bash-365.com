@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 3
+pages: 4
 projects: 1
 tags:
 - brain/concept
@@ -16,7 +16,7 @@ title: Integration
 # Integration
 
 > [!abstract] Summary
-> 3 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
+> 4 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
 
 ## Across the organization
 
@@ -24,11 +24,12 @@ title: Integration
 
 - [[pages/_posts/tech/2026-07-06-mcp-for-the-back-office|MCP for the back office]]
 
-### Toolkit guides (2)
+### Toolkit guides (3)
 
+- [[pages/_toolkit/plant-floor-to-cloud-erp|From plant floor to cloud ERP: a hybrid design]]
 - [[pages/_toolkit/integration-architecture|Integration architecture: APIs, events, legacy]]
 - [[pages/_toolkit/system-integrations|Making your software talk to each other]]
 
 ## Often tagged with
 
-`automation` (2), `api` (2), `ai` (1), `back-office` (1), `guardrails` (1), `mcp` (1), `tech` (1), `cdc` (1)
+`automation` (2), `api` (2), `business` (2), `ai` (1), `back-office` (1), `guardrails` (1), `mcp` (1), `tech` (1)

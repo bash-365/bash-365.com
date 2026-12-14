@@ -2,7 +2,7 @@
 title: Amr Abdel-Motaleb
 name: Amr Abdel-Motaleb
 avatar: /assets/images/Amr-Headshot_v2.jpg
-excerpt: Solutions architect with a finance and IT background — ERP, financial systems, and data work for manufacturers and growing businesses.
+excerpt: Principal architect with a finance and IT background — ERP, financial systems, and data work for manufacturers and growing businesses.
 description: The finance-plus-IT background behind BASH Consulting — ERP, financial systems, and data work across 15 years of enterprise projects
 preview: /images/previews/amr-abdel-motaleb.jpg
 location: Denver, CO
@@ -11,7 +11,7 @@ website: https://it-journey.dev
 github: bamr87
 twitter: bamr42
 linkedin: amrabdel
-lastmod: 2026-07-07T12:00:00.000Z
+lastmod: 2026-12-14T05:03:16.000Z
 permalink: /about/amr/
 github-profile: https://bamr87.github.io/
 github_user: bamr87
@@ -29,7 +29,7 @@ hide_intro: true
     </div>
     <div class="col-12 col-sm">
       <h1>Amr Abdel-Motaleb</h1>
-      <div class="amr-role">Founder and solutions architect, BASH Consulting</div>
+      <div class="amr-role">Founder and principal architect, BASH Consulting</div>
       <div class="amr-meta"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Denver, Colorado &nbsp;&middot;&nbsp; MS in Information Systems &nbsp;&middot;&nbsp; BS in Finance</div>
       <p class="amr-lead">Fifteen years bringing enterprise-grade financial systems, data, and cloud work to the businesses that were priced out of it &mdash; and teaching the people inside them to run it themselves.</p>
       <div class="amr-social">
@@ -175,7 +175,7 @@ Based in Denver, working with businesses across the United States. The quickest 
       <span class="amr-tl-co">BASH Consulting LLC</span>
       <span class="amr-tl-dates">January 2020 – Present</span>
     </div>
-    <div class="amr-tl-role">Solutions Architect – IT/Finance &middot; Denver, CO</div>
+    <div class="amr-tl-role">Founder and Principal Architect – IT/Finance &middot; Denver, CO</div>
     <div class="amr-tl-meta">Financial technology consulting &middot; North America</div>
     <ul class="amr-tl-list">
       <li>Technical and functional consulting in enterprise software (QAD, Infor LN, Infor CloudSuite, Hyperion Financial Management)</li>

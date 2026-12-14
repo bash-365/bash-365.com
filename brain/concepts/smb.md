@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 21
+pages: 26
 projects: 1
 tags:
 - brain/concept
@@ -16,7 +16,7 @@ title: SMB
 # SMB
 
 > [!abstract] Summary
-> 21 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
+> 26 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
 
 ## Across the organization
 
@@ -35,18 +35,23 @@ title: SMB
 - [[pages/_posts/muses/2026-08-15-your-best-programmer-thinks-theyre-just-good-at-excel|Your best programmer thinks they're just good at Excel]]
 - [[pages/_posts/muses/2026-09-14-your-business-runs-on-relics-and-their-makers-have-left|Your business runs on relics, and their makers have left]]
 
-### Toolkit guides (9)
+### Toolkit guides (14)
 
 - [[pages/_toolkit/adopting-ai|Adopting AI in your business without losing control]]
 - [[pages/_toolkit/backup-and-recovery|Backups and recovery that actually work]]
 - [[pages/_toolkit/it-roadmap|Building a 12-month IT roadmap]]
 - [[pages/_toolkit/faster-close|Closing your books faster with automation]]
+- [[pages/_toolkit/plant-floor-to-cloud-erp|From plant floor to cloud ERP: a hybrid design]]
+- [[pages/_toolkit/reviewing-a-cloud-proposal|How to review a cloud architecture proposal]]
 - [[pages/_toolkit/cloud-migration|Moving to the cloud: a small-business playbook]]
 - [[pages/_toolkit/outgrowing-quickbooks|Outgrowing QuickBooks: is it time for ERP?]]
+- [[pages/_toolkit/pricing-downtime|Pricing downtime: what resilience is worth]]
 - [[pages/_toolkit/business|The BASH toolkit for your business]]
+- [[pages/_toolkit/cloud-charter|The cloud charter: governance before workloads]]
 - [[pages/_toolkit/security-baseline|The security baseline every small business needs]]
 - [[pages/_toolkit/it-foundations|The small-business IT foundation]]
+- [[pages/_toolkit/where-the-ledger-lives|Where the general ledger should live]]
 
 ## Often tagged with
 
-`small-business` (10), `business` (9), `muses` (8), `accounting` (5), `strategy` (5), `security` (5), `ai` (4), `denver-smb` (4)
+`small-business` (15), `business` (14), `muses` (8), `erp` (5), `accounting` (5), `strategy` (5), `security` (5), `white-paper` (5)

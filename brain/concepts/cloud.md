@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 4
+pages: 7
 projects: 1
 tags:
 - brain/concept
@@ -16,7 +16,7 @@ title: Cloud
 # Cloud
 
 > [!abstract] Summary
-> 4 pages across 2 kinds (Site pages, Toolkit guides) cover this subject.
+> 7 pages across 2 kinds (Site pages, Toolkit guides) cover this subject.
 
 ## Across the organization
 
@@ -24,12 +24,15 @@ title: Cloud
 
 - [[index|Enterprise-grade IT for Denver small businesses]]
 
-### Toolkit guides (3)
+### Toolkit guides (6)
 
 - [[pages/_toolkit/cloud-landing-zones|Cloud landing zones and infrastructure as code]]
 - [[pages/_toolkit/google-workspace-to-microsoft-365|Google Workspace to Microsoft 365 migration]]
+- [[pages/_toolkit/reviewing-a-cloud-proposal|How to review a cloud architecture proposal]]
 - [[pages/_toolkit/cloud-migration|Moving to the cloud: a small-business playbook]]
+- [[pages/_toolkit/pricing-downtime|Pricing downtime: what resilience is worth]]
+- [[pages/_toolkit/cloud-charter|The cloud charter: governance before workloads]]
 
 ## Often tagged with
 
-`partners` (2), `migration` (2), `ai` (1), `bash` (1), `denver` (1), `it consulting` (1), `small business` (1), `guardrails` (1)
+`business` (4), `small-business` (4), `white-paper` (3), `cost-management` (2), `partners` (2), `migration` (2), `ai` (1), `bash` (1)

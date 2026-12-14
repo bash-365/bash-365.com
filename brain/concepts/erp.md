@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 8
+pages: 10
 projects: 1
 tags:
 - brain/concept
@@ -16,7 +16,7 @@ title: ERP
 # ERP
 
 > [!abstract] Summary
-> 8 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
+> 10 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
 
 ## Across the organization
 
@@ -29,11 +29,13 @@ title: ERP
 - [[pages/_posts/erp/2026-07-06-ai-audit-trail-log-prompts-like-journal-entries|The AI audit trail: log prompts like journal entries]]
 - [[pages/_posts/muses/2026-11-20-when-change-is-the-enemy|When change is the enemy]]
 
-### Toolkit guides (2)
+### Toolkit guides (4)
 
 - [[pages/_toolkit/erp-architecture|ERP implementation architecture]]
+- [[pages/_toolkit/plant-floor-to-cloud-erp|From plant floor to cloud ERP: a hybrid design]]
 - [[pages/_toolkit/outgrowing-quickbooks|Outgrowing QuickBooks: is it time for ERP?]]
+- [[pages/_toolkit/where-the-ledger-lives|Where the general ledger should live]]
 
 ## Often tagged with
 
-`denver-smb` (3), `vendor-lock-in` (3), `change-management` (2), `erp-implementation` (2), `manufacturing` (2), `ai` (2), `segregation-of-duties` (2), `smb` (2)
+`denver-smb` (3), `manufacturing` (3), `vendor-lock-in` (3), `business` (3), `small-business` (3), `change-management` (2), `erp-implementation` (2), `ai` (2)

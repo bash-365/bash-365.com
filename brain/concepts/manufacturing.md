@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 5
+pages: 6
 projects: 1
 tags:
 - brain/concept
@@ -16,7 +16,7 @@ title: Manufacturing
 # Manufacturing
 
 > [!abstract] Summary
-> 5 pages across 3 kinds (Posts, Services, Toolkit guides) cover this subject.
+> 6 pages across 3 kinds (Posts, Services, Toolkit guides) cover this subject.
 
 ## Across the organization
 
@@ -30,10 +30,11 @@ title: Manufacturing
 
 - [[pages/_services/erp|ERP consulting]]
 
-### Toolkit guides (1)
+### Toolkit guides (2)
 
 - [[pages/_toolkit/erp-architecture|ERP implementation architecture]]
+- [[pages/_toolkit/plant-floor-to-cloud-erp|From plant floor to cloud ERP: a hybrid design]]
 
 ## Often tagged with
 
-`vendor-lock-in` (3), `erp` (2), `agentic-ai` (2), `edge-computing` (2), `erp-implementation` (2), `linux` (2), `muses` (2), `open-source` (2)
+`erp` (3), `vendor-lock-in` (3), `agentic-ai` (2), `edge-computing` (2), `erp-implementation` (2), `linux` (2), `muses` (2), `open-source` (2)

@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 7
+pages: 8
 projects: 1
 tags:
 - brain/concept
@@ -16,7 +16,7 @@ title: Governance
 # Governance
 
 > [!abstract] Summary
-> 7 pages across 3 kinds (Notes, Posts, Toolkit guides) cover this subject.
+> 8 pages across 3 kinds (Notes, Posts, Toolkit guides) cover this subject.
 
 ## Across the organization
 
@@ -30,12 +30,13 @@ title: Governance
 - [[pages/_posts/tech/2026-10-29-automated-linkedin-posts-approved-by-a-person|Automated LinkedIn posts, approved by a person]]
 - [[pages/_posts/erp/2026-09-13-erp-customizations-should-be-the-default|ERP customizations should be the default]]
 
-### Toolkit guides (3)
+### Toolkit guides (4)
 
 - [[pages/_toolkit/adopting-ai|Adopting AI in your business without losing control]]
 - [[pages/_toolkit/claude-context-framework|Building a native Claude context framework]]
 - [[pages/_toolkit/ai-native-practice|Running an AI-native consulting practice]]
+- [[pages/_toolkit/cloud-charter|The cloud charter: governance before workloads]]
 
 ## Often tagged with
 
-`ai` (6), `automation` (3), `agents` (2), `smb` (2), `partners` (2), `brain/note` (1), `org` (1), `acceptable-use` (1)
+`ai` (6), `automation` (3), `agents` (2), `smb` (2), `business` (2), `small-business` (2), `partners` (2), `brain/note` (1)

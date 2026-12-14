@@ -33,6 +33,21 @@
     - title: Backups and recovery
       url: /tools/business/backup-and-recovery/
 
+- title: White papers
+  url: /tools/business/#white-papers
+  icon: bi-journal-text
+  children:
+    - title: "The cloud charter: governance before workloads"
+      url: /tools/business/cloud-charter/
+    - title: Where the general ledger should live
+      url: /tools/business/where-the-ledger-lives/
+    - title: "Pricing downtime: what resilience is worth"
+      url: /tools/business/pricing-downtime/
+    - title: "From plant floor to cloud ERP: a hybrid design"
+      url: /tools/business/plant-floor-to-cloud-erp/
+    - title: How to review a cloud architecture proposal
+      url: /tools/business/reviewing-a-cloud-proposal/
+
 - title: For BASH partners
   url: /tools/partners/
   icon: bi-mortarboard

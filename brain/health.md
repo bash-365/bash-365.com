@@ -11,7 +11,7 @@ title: Vault health
 
 # Vault health
 
-**1** unresolved link targets, **41** orphan pages, **1** titles shared by more than one page. Fix these where the page lives: `brain/` and `context/` are regenerated. Graph fingerprint `2b1acda9366ea0e8`.
+**1** unresolved link targets, **41** orphan pages, **1** titles shared by more than one page. Fix these where the page lives: `brain/` and `context/` are regenerated. Graph fingerprint `1e2fe1234b7b4a77`.
 
 ## Unresolved links
 
