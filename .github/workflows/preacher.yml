@@ -39,7 +39,7 @@ name: Preacher (weekly doctrine)
 
 on:
   schedule:
-    - cron: '42 14 * * 6' # Saturdays 14:42 UTC (~7–8 AM Denver)
+    - cron: '43 14 * * 6' # Saturdays 14:43 UTC (~7–8 AM Denver)
   workflow_dispatch:
     inputs:
       focus:

@@ -46,7 +46,7 @@ The preacher **never pushes to main.** PRs only; a human approves. That is AIPD,
 ## Running it
 
 - **Scheduled:** automatically every **Saturday** (`.github/workflows/preacher.yml`,
-  cron `42 14 * * 6` ≈ 7–8 AM Denver).
+  cron `43 14 * * 6` ≈ 7–8 AM Denver).
 - **On demand (CI):** the workflow's **Run workflow** button (`workflow_dispatch`),
   with an optional `focus` lens (e.g. `DRY`, `deterministic-first`, `brand`).
 - **Locally, in Claude Code:** invoke the `preacher` subagent
