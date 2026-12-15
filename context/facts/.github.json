@@ -1,0 +1,36 @@
+{
+  "branch": "main",
+  "commit": "a0155d6337ea",
+  "facts": {
+    "ci_calls_standard_ci": false,
+    "features": 0,
+    "sdlc": {}
+  },
+  "hub_name": null,
+  "kind": "control-plane",
+  "live_url": "https://github.com/bash-365",
+  "missing": [
+    "purpose",
+    "done_when",
+    "commands",
+    "layout",
+    "conventions",
+    "hard_rules",
+    "deviations"
+  ],
+  "name": ".github",
+  "profile": {},
+  "readiness": {
+    "must": 6,
+    "should": 4
+  },
+  "repo": "bash-365/.github",
+  "role": "member",
+  "schema": "org-facts/v1",
+  "status": "active",
+  "summary": "The organization's GitHub profile and its fleet instance of the hub (bamr87/bamr87 ADR 0011): the registry of org repositories the console reads, the settings overlay and the weekly instance check. Edit _data/projects.yml, then regenerate the profile's project list with the hub's tools/dash upgrade.",
+  "trust": "untrusted-third-party",
+  "uses": [
+    "bamr87"
+  ]
+}

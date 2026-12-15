@@ -1,0 +1,38 @@
+{
+  "copied": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "default_branch": "main",
+  "facts": {
+    "ci_calls_standard_ci": true,
+    "features": 4,
+    "sdlc": {
+      "backlog": "issues",
+      "tier": "active",
+      "type": "site"
+    }
+  },
+  "files": {
+    ".github/sdlc.yml": true,
+    ".github/workflows/ci.yml": true,
+    "AGENTS.md": true,
+    "CLAUDE.md": true,
+    "CONTRIBUTING.md": true,
+    "LICENSE": true,
+    "README.md": true,
+    "SECURITY.md": true,
+    "docs/constitution.md": true,
+    "features/features.yml": true
+  },
+  "fingerprint": "c85d82491d844c97",
+  "head": {
+    "date": "2026-11-27T10:47:01-06:00",
+    "sha": "3dc5fb6fcf06933d1ab975440725eb96fe501781"
+  },
+  "name": "bash-365-apex",
+  "redacted_lines": 0,
+  "repo": "bash-365/bash-365-apex",
+  "schema_version": "1.0",
+  "url": "https://github.com/bash-365/bash-365-apex"
+}
