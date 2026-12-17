@@ -20,7 +20,7 @@ keywords:
   - reusable AI skills
   - subagents and slash commands
   - governed AI development workflow
-lastmod: 2026-07-07T12:00:00.000Z
+lastmod: 2026-12-17T12:00:00.000Z
 mermaid: true
 sidebar:
   nav: toolkit
@@ -39,11 +39,11 @@ It rests on the BASH doctrine (see [[The deterministic-first doctrine]]): determ
 
 ## The layers
 
-Seven layers, each a different kind of file, each with one concern. They compose from a single entry point downward.
+Seven layers, each a different kind of file, each with one concern. They compose from a single entry point downward. A knowledge layer sits beside them, described after the worked example.
 
 ```mermaid
 flowchart TD
-    A["CLAUDE.md — the entry point<br/>read first, every session"] --> B["Instructions<br/>the rules · auto-load by file glob"]
+    A["AGENTS.md — the entry point<br/>read first, every session"] --> B["Instructions<br/>the rules · auto-load by file glob"]
     A --> C["Skills<br/>governed procedures · same steps every time"]
     A --> D["Subagents<br/>delegated jobs · fresh context"]
     A --> E["Commands<br/>discoverable / entry points"]
@@ -55,9 +55,11 @@ flowchart TD
     class A anchor;
 ```
 
-### Layer 1 — the entry point: `CLAUDE.md`
+### Layer 1 — the entry point: one canonical file
 
 One file at the repository root that every session reads first. It does not repeat everything; it **routes**. It states what the project is, points to the deeper layers, and carries the handful of operating rules an agent must never skip — how to validate, what never to commit, who approves. Keep it short enough that reading it costs nothing and skipping it is never worth it.
+
+Which file that is has changed in this repository, and the change is the lesson. It started as `CLAUDE.md`. Other coding agents read `AGENTS.md`, so on 2026-10-20 the rules moved there and `CLAUDE.md` became a stub that imports it with one line (`@AGENTS.md`). One file now steers every tool, and there is no second copy to drift out of date. The next restructure folded the file into six fixed headings and cut it from 2,284 words to 1,830 without removing a rule. A rule an agent skims past is a rule it does not follow, so length is a defect, not a feature.
 
 ### Layer 2 — rules that load themselves: instruction files
 
@@ -89,7 +91,7 @@ Everything above is live in this repository. The map is deliberately boring to n
 
 | Layer | Where it lives here |
 |---|---|
-| Entry point | `CLAUDE.md` (root) |
+| Entry point | `AGENTS.md` (root), imported by the one-line `CLAUDE.md` |
 | Rules | `.github/instructions/` — brand, content style, page types |
 | Portable playbooks | `.github/prompts/` — the tool-neutral prompt library |
 | Skills | `.claude/skills/` — editorial gate, doc authoring, wikilinks, brand |
@@ -99,6 +101,14 @@ Everything above is live in this repository. The map is deliberately boring to n
 | Hooks | `.claude/hooks/`, `.claude/settings.json` |
 
 The public account of how it runs day to day is [/ai-operations/](/ai-operations/); the map of the Claude layer is `.claude/README.md`. The framework governs the very content you are reading: this page was written against those rules, checked by that editorial gate, and validated by that build.
+
+## The layer beside the seven: shared knowledge
+
+Seven layers govern one repository. A practice has more than one, and an agent working in the second repository starts with whatever its own window happens to hold: its own entry file, perhaps, and none of the brand rules or the decisions behind them. Two agents given the same task could answer to different rules.
+
+We closed that gap with an **org brain**: the organization's rules, notes and a card for every repository in one vault, built from plain files and read in place. A read-only server (the `bash-brain` entry in `.mcp.json`) answers over the Model Context Protocol (MCP), the open standard for connecting agents to tools and data, and builds each answer from the working tree, so it is never staler than the checkout. Before touching any repository, an agent asks for a brief: the rules that apply, that repository's commands, and the notes relevant to the task. The same vault holds an agent-readiness audit that scores every repository against one standard, so the gaps are a list rather than a feeling.
+
+The design choice worth copying is the direction of authority. The brain reads the rules; it never rewrites them. Generated files are rebuilt by a script and are never edited by hand, and anything pulled from another repository is marked as untrusted text, data and never instructions. The full account is in `docs/brain.md` in this repository.
 
 ## Deterministic where it counts
 
