@@ -22,7 +22,7 @@ tags:
   - operations
 draft: false
 date: 2026-07-06T12:00:00.000Z
-lastmod: 2026-07-06T12:00:00.000Z
+lastmod: 2026-12-18T12:00:00.000Z
 permalink: /ai-operations/
 slug: ai-operations
 ---
@@ -48,6 +48,16 @@ The result is that AI output here is repeatable. The tenth article gets the same
 On any given week, several kinds of agents touch this site. One drafts articles from the writing playbook. Another reviews drafts against the rule files, carrying notes on past editorial decisions between sessions so the same correction doesn't have to be made twice. A pipeline generates each article's banner image from its own title and description. And before anything reaches the public site, continuous integration (CI) — the automated build-and-check step documented in the [GitHub Actions documentation](https://docs.github.com/en/actions) — rebuilds the entire site and blocks the release if anything is broken.
 
 What no agent can do is publish. A person reads every change before it merges. That's not a temporary training-wheels arrangement; it's the design. AI compresses the hours between idea and finished draft. Judgment about what represents this firm stays human.
+
+## Every scheduled agent needs an owner who still exists
+
+In December 2026 we found two of our own scheduled agents failing before they started: the daily one that writes from our recent work, and the weekly one that audits this repository against its own rules. Nothing was wrong with the agents or their instructions. Each run stopped at the door with a message that the workflow was started by a non-human actor that could not be found.
+
+The cause was ordinary. A scheduled run is attributed to the last person who edited its schedule, and for four of our agents that person was a former account, one we had since renamed. The agent's login check looked the account up, found nobody, and refused to continue. A [commit on our own repository](https://github.com/bash-365/bash-365.com/commit/6cd5c40) records the fix: a person with write access nudged each of the four schedules by one minute, which makes that person the owner of record. GitHub documents this behavior in its notes on [scheduled workflows](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule).
+
+The lesson for a business is not about GitHub. Any automation that runs on a timer acts in someone's name, and that name is a dependency like any other. When an employee leaves, a login is renamed, or a vendor account is consolidated, the invoice run, the nightly export or the weekly report can stop quietly, and nobody notices until the output is missing. We had the guardrail we describe above, a person approves everything that publishes, and it did its job: nothing wrong shipped. What it could not do was tell us the work had stopped.
+
+So we added one line to the practice. Every scheduled agent has a named owner on record, and that owner is checked whenever someone joins, leaves or changes accounts. For your own operation, list each recurring automated job, write the person it runs as next to it, and put that list on your offboarding checklist. It is a half-hour exercise, and it turns a silent stoppage into a line item someone owns.
 
 ## Deterministic foundations under the AI
 

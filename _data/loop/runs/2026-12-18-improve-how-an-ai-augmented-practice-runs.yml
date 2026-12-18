@@ -1,0 +1,15 @@
+# Content-loop run record — written by scripts/loop/ledger.py, committed in the
+# same pull request as the content it describes. Do not edit by hand except to
+# correct a mistake; never delete (the ledger is the loop's memory).
+id: "2026-12-18-improve-how-an-ai-augmented-practice-runs"
+date: "2026-12-18"
+mode: "improve"
+section: "corp"
+path: "ai-operations.md"
+title: "How an AI-augmented practice runs"
+signals:
+  - "day:2026-12-14"
+  - "6cd5c40"
+  - "5a2c492"
+summary: "Add a section on scheduled agents needing a living owner, from the re-owned Claude schedules"
+pr: ""
