@@ -252,7 +252,7 @@ jobs:
             WITH the content), then:
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git checkout -b loop/<run-id> ; commit ; push ; gh pr create --base main
+              git checkout -b loop/<run-id> ; commit ; push ; gh pr create --base develop
               python3 scripts/loop/ledger.py --set-pr <run-id> <pr-url> ; commit ; push
             Title the PR exactly `content(<section>): <new|improve> — <subject>`.
             Write `loop-result.json` at the repo root with pr, branch, file, mode,

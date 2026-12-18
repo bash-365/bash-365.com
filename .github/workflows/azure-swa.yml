@@ -1,10 +1,24 @@
 # Azure Static Web Apps — OIDC deploy of the prebuilt Jekyll Azure stack.
 #
+# One cloud environment per long-lived branch, never one per pull request
+# (ADR 0004, docs/branching.md):
+#
+#   push to main     → production   www.bash-365.com
+#   push to develop  → staging      one named environment, reused on every merge
+#   pull_request     → build only   no cloud environment
+#
+# The app is on the Free plan, which allows three preview environments. The
+# per-PR previews this workflow used to create ran out of them, and a PR closed
+# while it conflicted never released its slot. Before it deploys, the staging
+# job deletes any per-PR environment (pr<N>) still standing.
+#
 # Does not use Oryx and does not store AZURE_STATIC_WEB_APPS_API_TOKEN.
 # azure/login (Entra federated credential) → az staticwebapp secrets list →
-# swa deploy ./_site --api-location ./api.
+# swa deploy ./_site --api-location ./api --env <production|staging>.
 #
-# Bootstrap (one-time, local az): ./infra/azure/bootstrap.sh
+# Bootstrap (one-time, local az): ./infra/azure/bootstrap.sh. The Entra app
+# needs a federated credential for each ref that deploys: refs/heads/main and
+# refs/heads/develop (docs/branching.md, "One-time setup").
 # Custom domains (after default-hostname smoke): ./infra/azure/cutover.sh
 #
 # Required secrets: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
@@ -13,6 +27,7 @@
 # re-add the secrets.ANTHROPIC_API_KEY env and its app-setting/gate checks).
 # Optional secret: CHAT_ISSUES_TOKEN (fine-grained PAT, Issues read & write on
 # this repo only) — lets the chat file visitor reports via /api/github/issue.
+# Production only: staging never gets it, so testing there files no real issues.
 # Optional variables: AZURE_RESOURCE_GROUP, AZURE_STATIC_WEB_APP_NAME.
 #
 # Skips deploy when AZURE_CLIENT_ID is unset (bootstrap not done).
@@ -22,11 +37,10 @@ name: Azure Static Web Apps
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
     paths-ignore:
       - 'extension/**'
   pull_request:
-    types: [opened, synchronize, reopened, closed]
     paths-ignore:
       - 'extension/**'
   workflow_dispatch:
@@ -38,7 +52,6 @@ concurrency:
 permissions:
   contents: read
   id-token: write
-  pull-requests: write
 
 env:
   AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
@@ -46,7 +59,7 @@ env:
 
 jobs:
   # `secrets` isn't allowed in a job-level `if:`, so expose "is Azure
-  # configured?" as a job output the deploy jobs can gate on.
+  # configured?" as a job output the deploy job can gate on.
   azure-config:
     name: Check Azure config
     runs-on: ubuntu-latest
@@ -62,7 +75,6 @@ jobs:
 
   build:
     name: Build (Azure stack)
-    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container: ruby:3.3
@@ -90,6 +102,31 @@ jobs:
       - name: Build (gem theme, _config.yml + _config.azure.yml)
         run: bundle exec jekyll build --trace --config _config.yml,_config.azure.yml --destination _site
 
+      # What is running where: /version.json names the last release (the
+      # release-please manifest) and the exact commit, so production and
+      # staging can be told apart and traced back (docs/branching.md).
+      - name: Stamp the build (version.json)
+        run: |
+          ruby -rjson -rtime -e '
+            release = JSON.parse(File.read(".release-please-manifest.json"))["."]
+            stamp = {
+              "release" => "v#{release}",
+              "commit" => ENV.fetch("GITHUB_SHA"),
+              "ref" => ENV.fetch("GITHUB_REF_NAME"),
+              "built_at" => Time.now.utc.iso8601,
+            }
+            File.write("_site/version.json", JSON.pretty_generate(stamp) + "\n")
+          '
+          cat _site/version.json
+
+      # Staging is public but must not compete with production in search: on
+      # develop, robots.txt turns crawlers away (pages still carry production's
+      # canonical URLs).
+      - name: Keep staging out of search engines
+        if: github.ref == 'refs/heads/develop'
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+
       - name: Sanity-check output
         run: |
           set -eux
@@ -98,6 +135,7 @@ jobs:
           test -s _site/search/index.html
           test -s _site/contact/index.html
           test -s _site/staticwebapp.config.json
+          test -s _site/version.json
           cp -f staticwebapp.config.json _site/staticwebapp.config.json
 
       - name: Upload site artifact
@@ -110,9 +148,13 @@ jobs:
   deploy:
     name: Deploy (skip Oryx)
     needs: [build, azure-config]
-    if: github.event.action != 'closed' && needs.azure-config.outputs.configured == 'true'
+    # Pull requests build and stop here; only the two long-lived branches deploy.
+    if: >-
+      needs.azure-config.outputs.configured == 'true' &&
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       # Claude auth: OAuth only (CLAUDE_CODE_OAUTH_TOKEN). ANTHROPIC_API_KEY disabled for now (2026-11-15); to restore, re-add the secrets.ANTHROPIC_API_KEY reference.
@@ -129,6 +171,15 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '20'
+
+      - name: Pick the environment
+        id: target
+        run: |
+          case "$GITHUB_REF" in
+            refs/heads/main)    echo "env=production" ;;
+            refs/heads/develop) echo "env=staging" ;;
+            *) echo "::error::Only main and develop deploy (got $GITHUB_REF)." >&2; exit 1 ;;
+          esac >> "$GITHUB_OUTPUT"
 
       - name: Azure login (OIDC)
         uses: azure/login@v3
@@ -150,7 +201,7 @@ jobs:
           echo "prefix=https://${HOST%%.*}" >> "$GITHUB_OUTPUT"
 
       - name: Require chat credential on production
-        if: github.event_name != 'pull_request'
+        if: steps.target.outputs.env == 'production'
         run: |
           set -euo pipefail
           if [ -z "${CLAUDE_CODE_OAUTH_TOKEN}" ]; then
@@ -158,34 +209,61 @@ jobs:
             exit 1
           fi
 
+      # One staging environment only: delete every per-PR environment (pr<N>)
+      # the old workflow left behind, so staging always has a slot. The DELETE
+      # goes through `az rest`, which returns on the 202: `az staticwebapp
+      # environment delete` polls a subscription-scoped operation endpoint this
+      # resource-group-scoped identity cannot read, and reports AuthorizationFailed.
+      - name: Free the preview slots
+        if: steps.target.outputs.env == 'staging'
+        env:
+          RG: ${{ steps.names.outputs.rg }}
+          APP: ${{ steps.names.outputs.app }}
+        run: |
+          set -euo pipefail
+          list_stale() {
+            az staticwebapp environment list --name "$APP" --resource-group "$RG" --query "[].id" -o tsv \
+              | grep -E '/builds/pr[0-9]+$' || true
+          }
+          stale="$(list_stale)"
+          if [ -z "$stale" ]; then
+            echo "No per-PR environments to delete."
+            exit 0
+          fi
+          while read -r id; do
+            echo "Deleting ${id##*/}"
+            az rest --method delete --url "https://management.azure.com${id}?api-version=2022-09-01"
+          done <<< "$stale"
+          for _ in $(seq 1 30); do
+            [ -z "$(list_stale)" ] && { echo "Per-PR environments deleted."; exit 0; }
+            sleep 10
+          done
+          echo "::warning::Per-PR environments are still being deleted; the deploy may hit the slot limit."
+
       - name: Install API deps and SWA CLI
         run: |
           npm install --prefix api
           npm install -g @azure/static-web-apps-cli@2
 
       - name: Deploy prebuilt _site + api/
-        id: swa
         env:
           RG: ${{ steps.names.outputs.rg }}
           APP: ${{ steps.names.outputs.app }}
+          ENV_NAME: ${{ steps.target.outputs.env }}
         run: |
           set -euo pipefail
           export SWA_CLI_DEPLOYMENT_TOKEN
           SWA_CLI_DEPLOYMENT_TOKEN="$(az staticwebapp secrets list --name "$APP" --resource-group "$RG" --query properties.apiKey -o tsv)"
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            ENV_NAME="pr${{ github.event.pull_request.number }}"
-          else
-            ENV_NAME="production"
-          fi
           swa deploy ./_site --api-location ./api --env "$ENV_NAME"
-          echo "env=${ENV_NAME}" >> "$GITHUB_OUTPUT"
 
-      - name: Set production app settings
-        if: github.event_name != 'pull_request'
+      # Staging mirrors production's settings so the chat can be tested there,
+      # with one exception: CHAT_ISSUES_TOKEN stays on production only.
+      - name: Set app settings
         env:
           RG: ${{ steps.names.outputs.rg }}
           APP: ${{ steps.names.outputs.app }}
           PREFIX: ${{ steps.names.outputs.prefix }}
+          ENV_NAME: ${{ steps.target.outputs.env }}
         run: |
           set -euo pipefail
           SETTINGS=(
@@ -195,100 +273,49 @@ jobs:
           )
           if [ -n "${CLAUDE_CODE_OAUTH_TOKEN}" ]; then
             SETTINGS+=("CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}")
+          else
+            echo "::notice::CLAUDE_CODE_OAUTH_TOKEN is not set; the chat answers 503 on ${ENV_NAME}."
           fi
           # ANTHROPIC_API_KEY is no longer pushed (OAuth only for now, 2026-11-15).
           # Optional: without it /api/github/issue answers 503 and the chat
           # tells the visitor to email instead.
-          if [ -n "${CHAT_ISSUES_TOKEN}" ]; then
-            SETTINGS+=("CHAT_ISSUES_TOKEN=${CHAT_ISSUES_TOKEN}")
+          TARGET=()
+          if [ "$ENV_NAME" = "production" ]; then
+            if [ -n "${CHAT_ISSUES_TOKEN}" ]; then
+              SETTINGS+=("CHAT_ISSUES_TOKEN=${CHAT_ISSUES_TOKEN}")
+            else
+              echo "::notice::CHAT_ISSUES_TOKEN is not set; chat issue reporting stays off."
+            fi
           else
-            echo "::notice::CHAT_ISSUES_TOKEN is not set; chat issue reporting stays off."
+            TARGET=(--environment-name "$ENV_NAME")
           fi
           az staticwebapp appsettings set \
             --name "$APP" \
             --resource-group "$RG" \
-            --setting-names "${SETTINGS[@]}"
+            "${TARGET[@]}" \
+            --setting-names "${SETTINGS[@]}" >/dev/null
+          echo "App settings set on ${ENV_NAME}."
 
-      - name: Comment preview URL
-        if: github.event_name == 'pull_request'
-        uses: actions/github-script@v9
+      - name: Summary
         env:
           RG: ${{ steps.names.outputs.rg }}
           APP: ${{ steps.names.outputs.app }}
-          ENV_NAME: ${{ steps.swa.outputs.env }}
+          ENV_NAME: ${{ steps.target.outputs.env }}
           DEFAULT_HOST: ${{ steps.names.outputs.host }}
-        with:
-          script: |
-            const { execSync } = require('child_process');
-            const rg = process.env.RG;
-            const app = process.env.APP;
-            const envName = process.env.ENV_NAME;
-            let url = `https://${process.env.DEFAULT_HOST}`;
-            try {
-              const host = execSync(
-                `az staticwebapp environment list --name ${app} --resource-group ${rg} --query "[?name=='${envName}' || contains(name, '${envName}')].hostname | [0]" -o tsv`,
-                { encoding: 'utf8' }
-              ).trim();
-              if (host) url = host.startsWith('http') ? host : `https://${host}`;
-            } catch (err) {
-              core.warning(`Could not resolve preview hostname: ${err.message}`);
-            }
-            const marker = '<!-- azure-swa-preview -->';
-            const body = `${marker}\nAzure SWA preview: ${url}\n`;
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            const existing = comments.find((c) => c.body && c.body.includes(marker));
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
-
-  close-preview:
-    name: Close preview environment
-    needs: azure-config
-    if: github.event_name == 'pull_request' && github.event.action == 'closed' && needs.azure-config.outputs.configured == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Azure login (OIDC)
-        uses: azure/login@v3
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-
-      - name: Delete staging environment
-        env:
-          PR: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
-          RG="${AZURE_RESOURCE_GROUP:-rg-bash365-prod}"
-          APP="${AZURE_STATIC_WEB_APP_NAME:-swa-bash365-prod}"
-          ENV_NAME="pr${PR}"
-          if ENV_ID="$(az staticwebapp environment show --name "$APP" --resource-group "$RG" --environment-name "$ENV_NAME" --query id -o tsv 2>/dev/null)" && [ -n "$ENV_ID" ]; then
-            # Issue the ARM DELETE directly rather than `az staticwebapp
-            # environment delete`: that command polls the long-running
-            # operation at the subscription-scoped
-            # Microsoft.Web/locations/staticSitesOperationStatuses endpoint,
-            # which this resource-group-scoped identity cannot read, so the
-            # accepted (202) delete was reported as AuthorizationFailed.
-            # `az rest` returns on the 202 without polling.
-            az rest --method delete --url "https://management.azure.com${ENV_ID}?api-version=2022-09-01"
-            echo "Requested deletion of staging environment ${ENV_NAME}."
-          else
-            echo "No staging environment ${ENV_NAME} to delete."
+          host="$DEFAULT_HOST"
+          if [ "$ENV_NAME" != "production" ]; then
+            host="$(az staticwebapp environment show --name "$APP" --resource-group "$RG" \
+              --environment-name "$ENV_NAME" --query hostname -o tsv 2>/dev/null || true)"
+            host="${host:-$DEFAULT_HOST}"
           fi
+          url="https://${host#https://}"
+          echo "::notice title=Deployed to ${ENV_NAME}::${url} (commit ${GITHUB_SHA::7}; ${url}/version.json)"
+          {
+            echo "### Deployed to ${ENV_NAME}"
+            echo
+            echo "- URL: ${url}"
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Stamp: ${url}/version.json"
+          } >> "$GITHUB_STEP_SUMMARY"

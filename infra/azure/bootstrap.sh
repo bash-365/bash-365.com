@@ -118,6 +118,8 @@ CRED_PREFIX="$(basename "$GITHUB_REPOSITORY" | tr '.' '-' | sed 's/-com$//')"
 SUB_PREFIX="$(gh api "repos/${GITHUB_REPOSITORY}/actions/oidc/customization/sub" --jq '.sub_claim_prefix // empty' 2>/dev/null || true)"
 SUB_PREFIX="${SUB_PREFIX:-repo:${GITHUB_REPOSITORY}}"
 ensure_fed_cred "$APP_ID" "${CRED_PREFIX}-main" "${SUB_PREFIX}:ref:refs/heads/main"
+# develop deploys the one staging environment (ADR 0004, docs/branching.md).
+ensure_fed_cred "$APP_ID" "${CRED_PREFIX}-develop" "${SUB_PREFIX}:ref:refs/heads/develop"
 ensure_fed_cred "$APP_ID" "${CRED_PREFIX}-pull-request" "${SUB_PREFIX}:pull_request"
 
 RG_ID="$(az group show --name "$RG_NAME" --query id -o tsv)"

@@ -1,0 +1,96 @@
+# Sync develop — keep develop ahead of main (ADR 0004, docs/branching.md).
+#
+# main moves without develop in three ways: a hotfix, a release-please release
+# PR (the version bump and CHANGELOG), and the sanctioned automated pushes (the
+# LinkedIn and X publish logs). After every push to main this merges main into
+# develop, so the next promotion (develop → main) carries no surprise conflict
+# and a branch cut from main merges cleanly into develop.
+#
+# The push uses GITHUB_TOKEN, so it starts no other workflow: a sync does not
+# redeploy staging; the next merge into develop does. A conflict fails the run
+# and opens (or comments on) one issue; resolve it in a pull request into develop.
+
+name: Sync develop
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-develop
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Merge main into develop
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Merge and push
+        id: merge
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git ls-remote --exit-code --heads origin develop >/dev/null; then
+            git push origin "${SHA}:refs/heads/develop"
+            echo "develop did not exist; created it at ${SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # A merge into develop can land between fetch and push: retry on a rejected push.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin develop
+            git checkout --quiet -B develop origin/develop
+            if git merge-base --is-ancestor "$SHA" HEAD; then
+              echo "develop already contains ${SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if ! git merge --no-edit -m "Merge main into develop (sync after ${SHA::7})" "$SHA"; then
+              git diff --name-only --diff-filter=U > "$RUNNER_TEMP/conflicts.txt"
+              git merge --abort
+              echo "conflict=true" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+            if git push origin HEAD:refs/heads/develop; then
+              echo "Merged ${SHA::7} into develop." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "::warning::Push to develop was rejected (attempt ${attempt}); retrying."
+          done
+          echo "::error::Could not push develop after 3 attempts."
+          exit 1
+
+      - name: Report a conflict
+        if: failure() && steps.merge.outputs.conflict == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="Sync develop: main does not merge cleanly into develop"
+          {
+            echo "Commit ${SHA} on \`main\` conflicts with \`develop\` in:"
+            echo
+            while read -r file; do echo "- \`${file}\`"; done < "$RUNNER_TEMP/conflicts.txt"
+            echo
+            echo "Resolve it in a pull request into \`develop\`: \`git switch -c fix/sync-main origin/develop && git merge origin/main\`, fix the files, push, \`gh pr create --base develop\`. Until then promotions (develop → main) will conflict too. Run: ${RUN_URL}"
+          } > "$RUNNER_TEMP/body.md"
+          existing="$(gh issue list --state open --search "in:title \"${title}\"" --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md" --label needs-amr \
+              || gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi

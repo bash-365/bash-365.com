@@ -34,7 +34,7 @@ features:
       - verify/scenarios/smoke-home.yml
   - id: B365-002
     title: "Dual deploy: GitHub Pages (safe mode, theme pinned…"
-    description: "Dual deploy: GitHub Pages (safe mode, theme pinned v1.26.0) and Azure SWA (`/api/chat`, PR staging, IaC in `infra/azure/`)"
+    description: "Dual deploy: GitHub Pages (safe mode, theme pinned v1.26.0) and Azure SWA (`/api/chat`, one staging environment from `develop`, production from `main`, IaC in `infra/azure/`)"
     implemented: true
     status: shipped
     prd: [NFR2]

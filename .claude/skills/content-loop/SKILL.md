@@ -101,7 +101,7 @@ git checkout -b loop/<run-id>          # the run id the ledger printed
 git add <file> _data/loop/runs/<run-id>.yml
 git commit -m "content(<section>): <new|improve> — <subject>"
 git push -u origin loop/<run-id>
-gh pr create --base main --title "content(<section>): <new|improve> — <subject>" --body-file <body.md>
+gh pr create --base develop --title "content(<section>): <new|improve> — <subject>" --body-file <body.md>
 python3 scripts/loop/ledger.py --set-pr <run-id> <pr-url>   # then commit + push that one-line change
 ```
 

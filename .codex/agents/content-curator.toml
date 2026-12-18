@@ -42,7 +42,7 @@ Fix everything it reports. Confirm the build isn't broken if you changed structu
 ### 4. Open a PR (never push to main)
 ```bash
 git checkout -b content/weekly-<expand|new>-<slug>
-gh pr create --base main ...
+gh pr create --base develop ...
 ```
 Title: `content(<section>): <expand|add> — <subject>`. The PR body states which mode you chose and why (cite the inventory: which page was thin/stale, or which gap the new article fills), lists what you added, and — for a new post — the reviewer's promotion checklist (confirm/regenerate the preview image at the frontmatter's `preview:` path, and move it out of `drafts/` only if you drafted there).
 

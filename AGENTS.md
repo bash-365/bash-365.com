@@ -6,7 +6,7 @@
 
 The source of [bash-365.com](https://www.bash-365.com), the site of BASH Consulting (Bourne Again Solutions Hero), a Denver IT consulting practice for small and medium businesses, and the organization's context hub. It is three things; treat them independently and **never mix the site and the extension in one commit**:
 
-1. **Jekyll site** (repo root): the marketing and content site on the `bamr87/zer0-mistakes` remote theme, deployed on every merge to `main`. The primary project.
+1. **Jekyll site** (repo root): the marketing and content site on the `bamr87/zer0-mistakes` remote theme, staged on every merge to `develop` and deployed to production on every merge to `main` ([docs/branching.md](docs/branching.md)). The primary project.
 2. **VS Code extension** (`extension/`): *Prompt Orchestrator*, a self-contained TypeScript sub-project that runs the shared `.github/prompts/` library from the editor.
 3. **The org brain** (`brain/`, `scripts/brain/`, `_data/org/`): BASH's knowledge, rules and repositories as one queryable vault, so any agent can contribute to any org repository consistently. See [docs/brain.md](docs/brain.md).
 
@@ -51,8 +51,10 @@ cd extension && npm install && npm run lint && npm run compile && npm test
 python3 <bamr87/bamr87>/tools/governance_lint.py check .
 python3 <bamr87/bamr87>/tools/governance_lint.py prd-sync . --write
 
-# Publish: /commit-publish — branch, PR, CI green, merge commit; deploy runs on the merge to main
-git switch -c docs/<slug> && git push -u origin HEAD && gh pr create --fill
+# Publish: /commit-publish — branch off develop, PR into develop, CI green, merge commit; the merge deploys staging
+git switch -c docs/<slug> origin/develop && git push -u origin HEAD && gh pr create --fill --base develop
+# Release: promote staging to production (docs/branching.md)
+gh pr create --base main --head develop --title "chore(config): promote develop to main" --fill
 ```
 
 ## Layout
@@ -107,8 +109,8 @@ Read from the top; the deeper layers auto-load or are pulled in on demand.
 
 - **Backlog of record:** GitHub Issues (`.github/sdlc.yml`, `backlog.mode: issues`); `editorial:directive` issues from the hub feed the content lanes. **Definition of Done:** `.github/pull_request_template.md`. **Decisions:** ADRs in `docs/adr/`.
 - **Commits:** Conventional Commits, `<type>(<scope>): <subject>`, type ∈ `feat fix docs refactor chore ci`, scope ∈ `posts pages services config extension prompts docs toolkit brain`. Author is `Amr Abdel-Motaleb`.
-- **Branches and merging: pull requests only, never push to `main`.** Branch off `main` (`feature/` `fix/` `docs/` `refactor/` `test/` `chore/`), push only when asked, open a pull request, wait for CI (`ci.yml`, `build-validate.yml`, the Azure SWA staging build), and merge with a **merge commit**: never squash or rebase, never `--admin`, never force-push. `main` has no branch protection, so this is a convention you keep, not a setting that enforces it.
-- **Changelog:** add user-visible changes to `CHANGELOG.md` under `[Unreleased]`.
+- **Branches and merging: pull requests only, never push to `develop` or `main`.** Branch off `develop` (`feature/` `fix/` `docs/` `refactor/` `test/` `chore/`), push only when asked, open a pull request into `develop`, wait for CI (`ci.yml`, `build-validate.yml`, the Azure stack build), and merge with a **merge commit**: never squash or rebase, never `--admin`, never force-push. A merge into `develop` deploys the one staging environment; a promotion pull request from `develop` into `main` deploys production. Only `develop`, `hotfix/*` (a production fix, cut from `main`), the release-please release PR, Dependabot and the social lane (LinkedIn/X drafts and publish logs) may target `main`; `branch-policy.yml` fails anything else. `sync-develop.yml` merges `main` back into `develop` after every push to `main`. Neither branch has protection, so these are conventions you keep, enforced by checks rather than settings. Full model: [docs/branching.md](docs/branching.md) (ADR 0004).
+- **Versions and changelog:** release-please cuts every version (`vMAJOR.MINOR.PATCH`, SemVer, from the Conventional Commits that reached `main`) and writes `CHANGELOG.md`; never edit either by hand, and never push a tag. The commit subject is the changelog entry, so write it for a reader. The hand-kept `[Unreleased]` section is the record from before versioning (ADR 0004).
 - **Minimal, surgical changes.** Match the surrounding style; do not refactor adjacent code or restructure the remote theme.
 - **Governed content.** Customer-facing copy obeys `content-style.instructions.md` and `brand.instructions.md`: no banned phrases, acronyms expanded on first use, sentence-case headings, one H1, `description` 120–155 characters with no trailing period, one CTA. **Enact, don't announce:** never name a piece's own creative device in reader-facing text. The final polish pass on any content is done with Opus 4.8.
 - **Deterministic-first.** If a step can be a script, it is a script (`scripts/`); spend the model where judgment is needed.
@@ -124,7 +126,7 @@ Read from the top; the deeper layers auto-load or are pulled in on demand.
 |---|---|---|---|
 | Local dev | `_config.yml,_config_dev.yml` | path gem (`/zer0-mistakes` mount), port 4042 | No |
 | GitHub Pages | `_config.yml` alone | `remote_theme`, untagged | Yes (`build-pages`) |
-| Azure Static Web Apps | `_config.yml,_config.azure.yml` | `Gemfile.azure` gem pin | Yes (`build-azure`) |
+| Azure Static Web Apps | `_config.yml,_config.azure.yml` | `Gemfile.azure` gem pin | Yes (`build-azure`); deployed to staging from `develop` and to production from `main`, never per pull request |
 
 Local dev is the only stack where `_plugins/` run; GitHub Pages is safe mode, so anything that depends on a local plugin must also work without it. CI never builds the local-dev stack: validate against the stack the change ships on, and treat a green PR as evidence about Pages and Azure only.
 

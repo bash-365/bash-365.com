@@ -1,0 +1,79 @@
+# Branch policy — what may merge into main (ADR 0004, docs/branching.md).
+#
+# Work goes into develop, which deploys the one staging environment; main takes
+# only what has been staged, plus the few lanes that never change the built
+# site. A pull request into main passes when its head branch is:
+#
+#   develop             a promotion: staging → production
+#   hotfix/*            a production fix; sync-develop.yml merges it back
+#   release-please--*   the release PR (version bump and CHANGELOG)
+#   dependabot/*        GitHub Actions bumps, this repo's only ecosystem
+#
+# or when every file it changes is in the social lane, which publishes from main
+# on its own cadence: drafts/linkedin/, drafts/x/, .github/linkedin-log.json and
+# .github/x-log.json. Anything else fails with the command that retargets it.
+#
+# main has no branch protection, so this check is how the policy is kept. It runs
+# on every pull request (and on `edited`, which fires when the base changes), so
+# a retargeted pull request re-runs it and goes green.
+
+name: Branch policy
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: branch-policy-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: Branch policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check the base, the head and the lane
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ "$BASE_REF" != "main" ]; then
+            echo "Into ${BASE_REF}: the policy constrains pull requests into main only."
+            exit 0
+          fi
+          case "$HEAD_REF" in
+            develop)           echo "Promotion: develop → main."; exit 0 ;;
+            hotfix/*)          echo "Hotfix into main; sync-develop.yml merges it back into develop."; exit 0 ;;
+            release-please--*) echo "Release PR."; exit 0 ;;
+            dependabot/*)      echo "Dependabot: GitHub Actions bumps."; exit 0 ;;
+          esac
+          files="$(gh api --paginate "repos/${REPO}/pulls/${PR}/files" --jq '.[].filename')"
+          outside="$(printf '%s\n' "$files" \
+            | grep -v -E '^(drafts/linkedin/|drafts/x/|\.github/linkedin-log\.json$|\.github/x-log\.json$)' || true)"
+          if [ -n "$files" ] && [ -z "$outside" ]; then
+            echo "Social lane: only LinkedIn/X drafts and publish logs change."
+            exit 0
+          fi
+          {
+            echo "### Retarget this pull request to \`develop\`"
+            echo
+            echo "\`${HEAD_REF}\` may not merge into \`main\` directly. Work goes into \`develop\`, which deploys the staging environment; \`main\` takes promotions from \`develop\`, \`hotfix/*\`, the release PR, Dependabot and the social lane (docs/branching.md)."
+            echo
+            echo '```'
+            echo "gh pr edit ${PR} --base develop"
+            echo '```'
+            echo
+            echo "Files outside the social lane:"
+            printf '%s\n' "$outside" | head -20 | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Target develop::'${HEAD_REF}' may not merge into main directly. Retarget it: gh pr edit ${PR} --base develop (docs/branching.md)."
+          exit 1

@@ -69,9 +69,9 @@ Jekyll content under `pages/` follows standard Jekyll frontmatter: `title`, `des
 
 ## Workflow Conventions
 
-- **Pull requests, never direct-to-main**: branch off `main` (`feature/` `fix/` `docs/` `refactor/` `test/` `chore/`), open a pull request, wait for CI (`ci.yml`, `build-validate.yml`, the Azure SWA staging build) to go green, and merge with a **merge commit** — never squash or rebase, never `--admin`, never force-push. GitHub allows all three merge methods on this repo and `main` has no branch protection or rulesets, so the merge-commit rule is a convention you keep, not a setting that enforces it. Deploy happens when the merge lands on `main`. Use the `/commit-publish` prompt for the full review → validate → branch → PR → merge pipeline.
+- **Pull requests into `develop`, never direct pushes**: branch off `develop` (`feature/` `fix/` `docs/` `refactor/` `test/` `chore/`), open a pull request into `develop`, wait for CI (`ci.yml`, `build-validate.yml`, the Azure stack build) to go green, and merge with a **merge commit** — never squash or rebase, never `--admin`, never force-push. A merge into `develop` deploys the one staging environment; promoting `develop` to `main` deploys production. Only `develop`, `hotfix/*`, the release PR, Dependabot and the LinkedIn/X lane may target `main` (`branch-policy.yml`). See `docs/branching.md` (ADR 0004).
 - **Conventional commits**: `<type>(<scope>): <subject>` where type ∈ `feat fix docs refactor chore ci` and scope ∈ `posts pages services config extension prompts docs`.
-- **CHANGELOG**: Maintain `[Unreleased]` section at top of `CHANGELOG.md`.
+- **Versions and CHANGELOG**: release-please cuts SemVer versions from the Conventional Commits on `main` and writes `CHANGELOG.md`; never edit it or push a tag by hand.
 - **Never commit**: `_site/`, `node_modules/`, `vendor/`, `Gemfile.lock` if `.gitignore`'d.
 
 ## Editorial Voice (for content under `pages/`)

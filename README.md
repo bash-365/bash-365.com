@@ -2,7 +2,7 @@
 
 The source for **[bash-365.com](https://bash-365.com)** — the site of BASH Consulting (Bourne Again Solutions Hero), a Denver-based IT consulting practice for small and medium businesses. This repository holds three things:
 
-1. **Jekyll site** (repo root) — the marketing and content site, built on the [`bamr87/zer0-mistakes`](https://github.com/bamr87/zer0-mistakes) remote theme and deployed on every push to `main`.
+1. **Jekyll site** (repo root) — the marketing and content site, built on the [`bamr87/zer0-mistakes`](https://github.com/bamr87/zer0-mistakes) remote theme, staged on every merge to `develop` and deployed on every push to `main` ([docs/branching.md](docs/branching.md)).
 2. **VS Code extension** (`extension/`) — *Prompt Orchestrator*, a self-contained TypeScript extension that runs the shared prompt library in `.github/prompts/` from inside the editor.
 3. **The org brain** (`brain/`, `scripts/brain/`) — the organization's context source: BASH's knowledge, rules and repositories in one vault that people and AI agents query before they contribute to any org repository.
 
@@ -60,12 +60,12 @@ The generated layer in `brain/generated/` (hot cache, map of content, concepts, 
 
 ## Build and deploy
 
-Every push to `main` triggers two deploys, gated by CI:
+Every push to `main` triggers two production deploys, gated by CI. Work merges into `develop` first, which deploys the one Azure staging environment; `develop` is promoted to `main`, and release-please versions `main` ([docs/branching.md](docs/branching.md)):
 
 | Stack | Config | Theme | Notes |
 | --- | --- | --- | --- |
 | GitHub Pages | `_config.yml` | `remote_theme: bamr87/zer0-mistakes@v1.26.0` (safe mode) | Static only; DNS rollback. Custom `_plugins/` do not run |
-| Azure Static Web Apps | `_config.yml` + `_config.azure.yml` (`Gemfile.azure`) | `jekyll-theme-zer0` gem | `/api/chat`, PR staging. IaC in `infra/azure/`; deploy is `.github/workflows/azure-swa.yml` |
+| Azure Static Web Apps | `_config.yml` + `_config.azure.yml` (`Gemfile.azure`) | `jekyll-theme-zer0` gem | `/api/chat`, staging from `develop`. IaC in `infra/azure/`; deploy is `.github/workflows/azure-swa.yml` |
 
 `.github/workflows/build-validate.yml` builds **both** production stacks and runs the content linter on every push and pull request. Automation (nightly site-health, weekly content drafts, the AI chat proxy) is documented in [`docs/automation.md`](docs/automation.md).
 

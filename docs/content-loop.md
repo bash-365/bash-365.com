@@ -111,7 +111,7 @@ The pull request body states the mode and the planner's reason, names the story 
 
 ## Guardrails (do not remove)
 
-- **No push to `main`. No self-merge, no self-approval.** The loop works on `loop/*` branches and opens pull requests; a human merges.
+- **No push to `main`. No self-merge, no self-approval.** The loop works on `loop/*` branches and opens pull requests into `develop`, where a merge stages the piece; a human merges, and the piece goes live with the next promotion to `main` ([branching.md](./branching.md)).
 - **The variable is the switch.** The schedule idles until `CONTENT_LOOP_ENABLED` is `true`; the bot token cannot set variables, so the loop cannot enable itself. A manual run works without it — a human pressed the button.
 - **Backpressure.** `caps.max_open_prs` is honored on every run, forced modes included.
 - **Never invent.** No metrics, clients, certifications, or outcomes that are not in the diff or the page. No secrets, internal hostnames, or unpublished drafts in an article — the repository and the article are public.

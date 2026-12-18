@@ -149,8 +149,8 @@ jobs:
               add the new findings as a comment with `gh pr comment` instead of
               opening a duplicate. Otherwise: write the findings to
               `docs/preacher-findings.md`, commit it to a new branch
-              `chore/preacher-violations-<YYYY-MM-DD>`, and open a PR against main
-              with `gh pr create`, titled exactly:
+              `chore/preacher-violations-<YYYY-MM-DD>`, and open a PR against develop
+              with `gh pr create --base develop`, titled exactly:
                 Preacher: <N> doctrine violation(s) — week of <YYYY-MM-DD>
               (use `date -u +%Y-%m-%d`), with the same findings in the PR body.
               Group findings by principle, most severe first, each with `path:line`
@@ -163,7 +163,7 @@ jobs:
               high-precision (no false positives). Run `python3 scripts/doctrine_check.py --self-test`
               to prove it. Update `docs/the-preacher.md` and `scripts/README.md`.
               Then commit to a new branch `chore/preacher-mechanize-<slug>` and open a
-              PR against main with `gh pr create`, whose body names the judgment this
+              PR against develop with `gh pr create --base develop`, whose body names the judgment this
               check retires and why it is safe.
 
             Step 4 — print a short summary: gate results, the mode you chose, and the

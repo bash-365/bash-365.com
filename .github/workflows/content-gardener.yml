@@ -225,7 +225,7 @@ jobs:
               `-`, edges stripped, 50 chars). Commit the single new file with
               message "content(posts): weekly draft — <topic>" and push the
               branch.
-            - Open a PR against main with `gh pr create`, titled exactly:
+            - Open a PR against develop with `gh pr create --base develop`, titled exactly:
               content(posts): weekly draft — <topic>
               When DIRECTIVE_NUMBER is non-blank, the FIRST line of the PR
               body is exactly `Closes #<DIRECTIVE_NUMBER>` and the body links
