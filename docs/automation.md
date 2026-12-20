@@ -84,7 +84,7 @@ The site's `ai_chat.system_prompt` tells the model to report through `create_git
 
 ### Activating the chat widget
 
-1. **GitHub Actions secret** — `CLAUDE_CODE_OAUTH_TOKEN` (preferred; `claude setup-token`) **or** `ANTHROPIC_API_KEY`. The production deploy job fails closed if neither is set. After OIDC login it runs `az staticwebapp appsettings set` so the value never lives in Bicep or the repo.
+1. **GitHub Actions secret** — `CLAUDE_CODE_OAUTH_TOKEN` (preferred; `claude setup-token`) **or** `ANTHROPIC_API_KEY`. Since 2026-12-19 a missing chat credential no longer blocks a production deploy: the job logs a warning, publishes the site, and leaves the chat's existing Azure app setting unchanged (the chat answers `503` if none is stored there). After OIDC login it runs `az staticwebapp appsettings set` so the value never lives in Bicep or the repo.
 2. **Site config** — `_config.azure.yml` already sets `ai_chat.proxy_ready: true`. Leave `_config.yml` at `false` so GitHub Pages rollback does not show the widget.
 3. **Issue reports (optional)** — add the `CHAT_ISSUES_TOKEN` Actions secret (see above). Without it the chat still works; reports fall back to "email us".
 
@@ -118,7 +118,7 @@ Provisions nothing. Infra is Bicep + `az` in `infra/azure/`. The workflow authen
 | `AZURE_CLIENT_ID` | Entra app from `./infra/azure/bootstrap.sh`. Deploy is skipped when unset. |
 | `AZURE_TENANT_ID` | Same. |
 | `AZURE_SUBSCRIPTION_ID` | Same. |
-| `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | Chat credential. Production deploy fails if both are missing. |
+| `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | Chat credential. A missing credential warns but does not block the production deploy. |
 | `CHAT_ISSUES_TOKEN` | Optional. Lets the chat file visitor reports as issues. The deploy logs a notice when it is unset. |
 
 Optional repository variables: `AZURE_RESOURCE_GROUP` (default `rg-bash365-prod`), `AZURE_STATIC_WEB_APP_NAME` (default `swa-bash365-prod`).
