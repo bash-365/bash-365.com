@@ -61,7 +61,7 @@ git switch -c docs/<slug> && git push -u origin HEAD && gh pr create --fill
 |---|---|
 | `pages/` | Site content: `_posts/` (corp, erp, muses, tech), `_services/`, `_toolkit/`, `_case-studies/`, `_about/` |
 | `_data/` | Site data (entity, navigation, taxonomy, characters, the content loop) and `org/`, the org registry, standard and brain config |
-| `_layouts/`, `_includes/`, `_plugins/`, `assets/` | Site-local overrides of the remote theme, local plugins (dev only), static assets |
+| `_layouts/`, `_includes/`, `_plugins/`, `assets/` | Site-local overrides of the remote theme, our own `marketing` layout, local plugins (dev only), static assets and the design layer (`assets/css/user-overrides.css`) |
 | `brain/` | The org brain: `notes/` (hand-written), `sources/` (other org repos' snapshots), `generated/` and `graph.json` (generated) |
 | `scripts/` | Content linter, doctrine check, the content loop (`loop/`), the brain (`brain/`), preview images, publishing helpers |
 | `extension/` | Prompt Orchestrator (independent sub-project) |
@@ -117,6 +117,8 @@ Read from the top; the deeper layers auto-load or are pulled in on demand.
 **Obsidian wikilinks (a repeated foot-gun).** Internal cross-links use `[[Page Title]]`, resolved client-side in production. Use the pipeless form only: kramdown turns `[[a|b]]` into a table; reword instead of aliasing. The wiki index covers collection docs and pages with an `.html` `output_ext`, not root-level pages (`tools.md`, `ai-operations.md`): link those with a normal Markdown link. Full detail: the `wikilinks` skill.
 
 **Theme overrides.** The site is a thin consumer of `bamr87/zer0-mistakes`; anything under `_includes/` or `_layouts/` that shares a path with the theme shadows it. [`.theme-overrides.yml`](.theme-overrides.yml) is the source of truth for those forks: fork a file, add its row with an honest reason. Today: `_layouts/landing.html` (the bespoke homepage), `_includes/analytics/posthog.html` (consent gate; retirable now that theme v1.28.0 ships `posthog.privacy.*`, in its own PR after diffing the rendered init on both stacks), `_includes/analytics/google-tag-manager-head.html` (a deliberate no-op stub) and `assets/images/wizard-on-journey.png` (our image at a theme path). `_data/**` and `_plugins/**` are not overrides: Jekyll never loads either from a theme. `_data/authors.yml` exists because `remote_theme` does not ship it; its `name:` values must match post `author:` strings byte for byte.
+
+**Design layer and layouts.** Site styles live in `assets/css/user-overrides.css` (with `assets/js/user-overrides.js`), loaded last through the theme's `user_overrides` hook, in classes prefixed `bash-`; never fork theme Sass for them. Every page a buyer reads before hiring us takes `layout: marketing` (`_layouts/marketing.html`, our own file, so no `.theme-overrides.yml` row), and a new buyer-facing page does too; toolkit docs and posts keep the theme's layouts. Details: `.github/instructions/jekyll-theme.instructions.md`.
 
 **Build stacks.** Know which config you are in:
 
