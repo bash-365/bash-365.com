@@ -2,7 +2,7 @@
 title: Sign in
 description: Sign in to the BASH Consulting platform from one page that lists each hosted application and links to that application's own secure sign-in
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 slug: sign-in
 permalink: /sign-in/
 date: 2026-11-28T12:00:00.000Z

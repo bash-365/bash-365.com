@@ -490,12 +490,14 @@
   color: var(--bs-secondary-color);
 }
 
+/* The banner keeps its own shape. Most previews are 3:2, but some are not (a
+   1200×630 product screenshot on /services/reputation/, a 16:9 photo on
+   /contact/), and a forced 3:2 crop cut words off the screenshot. The width and
+   height attributes in the layout still reserve space until the image loads. */
 .bash-page-banner {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
   border: 1px solid var(--bash-hairline);
   border-radius: var(--bash-radius);
   box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
