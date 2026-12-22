@@ -2,10 +2,10 @@
   "id": "marketing-pages",
   "title": "Buyer-facing pages render in the marketing layout",
   "features": [
-    "B365-010"
+    "B365-014"
   ],
   "path": "verify/scenarios/marketing-pages.yml",
-  "started": "2026-11-20T01:08:31.791Z",
+  "started": "2026-12-22T21:53:41.029Z",
   "viewports": [
     {
       "name": "desktop",
@@ -17,7 +17,7 @@
           "step": "goto",
           "arg": "/",
           "ok": true,
-          "ms": 828
+          "ms": 767
         },
         {
           "step": "expect",
@@ -25,7 +25,7 @@
             "status": 200
           },
           "ok": true,
-          "ms": 0
+          "ms": 1
         },
         {
           "step": "expect",
@@ -33,7 +33,7 @@
             "visible": ".bash-hero h1"
           },
           "ok": true,
-          "ms": 32
+          "ms": 25
         },
         {
           "step": "expect",
@@ -41,7 +41,7 @@
             "visible": ".bash-stats"
           },
           "ok": true,
-          "ms": 2
+          "ms": 1
         },
         {
           "step": "expect",
@@ -54,7 +54,7 @@
           },
           "ok": true,
           "value": 1,
-          "ms": 2
+          "ms": 1
         },
         {
           "step": "expect",
@@ -66,20 +66,20 @@
             "sw": 1280,
             "cw": 1280
           },
-          "ms": 2
+          "ms": 1
         },
         {
           "step": "screenshot",
           "arg": "home",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-home.png",
-          "ms": 125
+          "ms": 120
         },
         {
           "step": "click",
           "arg": "button[aria-controls=faq-3]",
           "ok": true,
-          "ms": 90
+          "ms": 107
         },
         {
           "step": "expect",
@@ -102,13 +102,13 @@
           "arg": "home-faq-open",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-home-faq-open.png",
-          "ms": 49
+          "ms": 59
         },
         {
           "step": "goto",
           "arg": "/services/erp/",
           "ok": true,
-          "ms": 547
+          "ms": 536
         },
         {
           "step": "expect",
@@ -124,7 +124,7 @@
             "visible": ".bash-page-header h1"
           },
           "ok": true,
-          "ms": 12
+          "ms": 21
         },
         {
           "step": "expect",
@@ -145,7 +145,7 @@
           },
           "ok": true,
           "value": 1,
-          "ms": 0
+          "ms": 1
         },
         {
           "step": "expect",
@@ -190,13 +190,88 @@
           "arg": "service",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-service.png",
-          "ms": 92
+          "ms": 93
+        },
+        {
+          "step": "goto",
+          "arg": "/services/reputation/",
+          "ok": true,
+          "ms": 539
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-page-header h1"
+          },
+          "ok": true,
+          "ms": 22
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h1",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#bdSidebar",
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-prose [data-reputation-demo]"
+          },
+          "ok": true,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1280,
+            "cw": 1280
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "reputation",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/desktop-reputation.png",
+          "ms": 81
         },
         {
           "step": "goto",
           "arg": "/case-studies/qad-mfgpro-upgrade/",
           "ok": true,
-          "ms": 532
+          "ms": 524
         },
         {
           "step": "expect",
@@ -212,20 +287,20 @@
             "visible": ".bash-outcome"
           },
           "ok": true,
-          "ms": 9
+          "ms": 23
         },
         {
           "step": "screenshot",
           "arg": "case-study",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-case-study.png",
-          "ms": 85
+          "ms": 77
         },
         {
           "step": "goto",
           "arg": "/contact/",
           "ok": true,
-          "ms": 528
+          "ms": 524
         },
         {
           "step": "expect",
@@ -241,7 +316,7 @@
             "visible": ".bash-contact-panel a[href^='mailto:']"
           },
           "ok": true,
-          "ms": 19
+          "ms": 21
         },
         {
           "step": "expect",
@@ -276,7 +351,74 @@
           "arg": "contact",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-contact.png",
-          "ms": 69
+          "ms": 72
+        },
+        {
+          "step": "goto",
+          "arg": "/sign-in/",
+          "ok": true,
+          "ms": 524
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-page-header h1"
+          },
+          "ok": true,
+          "ms": 19
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h1",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#bdSidebar",
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 1280,
+            "cw": 1280
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "sign-in",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/desktop-sign-in.png",
+          "ms": 65
         }
       ],
       "console_errors": [],
@@ -284,11 +426,13 @@
         "test/evidence/marketing-pages/desktop-home.png",
         "test/evidence/marketing-pages/desktop-home-faq-open.png",
         "test/evidence/marketing-pages/desktop-service.png",
+        "test/evidence/marketing-pages/desktop-reputation.png",
         "test/evidence/marketing-pages/desktop-case-study.png",
-        "test/evidence/marketing-pages/desktop-contact.png"
+        "test/evidence/marketing-pages/desktop-contact.png",
+        "test/evidence/marketing-pages/desktop-sign-in.png"
       ],
       "evals": {},
-      "final_url": "http://127.0.0.1:4143/contact/"
+      "final_url": "http://127.0.0.1:4143/sign-in/"
     },
     {
       "name": "mobile",
@@ -300,7 +444,7 @@
           "step": "goto",
           "arg": "/",
           "ok": true,
-          "ms": 653
+          "ms": 637
         },
         {
           "step": "expect",
@@ -316,7 +460,7 @@
             "visible": ".bash-hero h1"
           },
           "ok": true,
-          "ms": 12
+          "ms": 25
         },
         {
           "step": "expect",
@@ -324,7 +468,7 @@
             "visible": ".bash-stats"
           },
           "ok": true,
-          "ms": 2
+          "ms": 1
         },
         {
           "step": "expect",
@@ -356,13 +500,13 @@
           "arg": "home",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-home.png",
-          "ms": 64
+          "ms": 92
         },
         {
           "step": "click",
           "arg": "button[aria-controls=faq-3]",
           "ok": true,
-          "ms": 30
+          "ms": 37
         },
         {
           "step": "expect",
@@ -378,20 +522,20 @@
             "ms": 600
           },
           "ok": true,
-          "ms": 602
+          "ms": 601
         },
         {
           "step": "screenshot",
           "arg": "home-faq-open",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-home-faq-open.png",
-          "ms": 27
+          "ms": 25
         },
         {
           "step": "goto",
           "arg": "/services/erp/",
           "ok": true,
-          "ms": 539
+          "ms": 540
         },
         {
           "step": "expect",
@@ -407,7 +551,7 @@
             "visible": ".bash-page-header h1"
           },
           "ok": true,
-          "ms": 19
+          "ms": 21
         },
         {
           "step": "expect",
@@ -415,7 +559,7 @@
             "visible": ".bash-breadcrumb"
           },
           "ok": true,
-          "ms": 1
+          "ms": 2
         },
         {
           "step": "expect",
@@ -454,7 +598,7 @@
           },
           "ok": true,
           "value": 0,
-          "ms": 3
+          "ms": 5
         },
         {
           "step": "expect",
@@ -466,20 +610,95 @@
             "sw": 390,
             "cw": 390
           },
-          "ms": 1
+          "ms": 2
         },
         {
           "step": "screenshot",
           "arg": "service",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-service.png",
-          "ms": 45
+          "ms": 65
+        },
+        {
+          "step": "goto",
+          "arg": "/services/reputation/",
+          "ok": true,
+          "ms": 535
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-page-header h1"
+          },
+          "ok": true,
+          "ms": 24
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h1",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#bdSidebar",
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 2
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-prose [data-reputation-demo]"
+          },
+          "ok": true,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 2
+        },
+        {
+          "step": "screenshot",
+          "arg": "reputation",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/mobile-reputation.png",
+          "ms": 34
         },
         {
           "step": "goto",
           "arg": "/case-studies/qad-mfgpro-upgrade/",
           "ok": true,
-          "ms": 523
+          "ms": 529
         },
         {
           "step": "expect",
@@ -495,7 +714,7 @@
             "visible": ".bash-outcome"
           },
           "ok": true,
-          "ms": 19
+          "ms": 22
         },
         {
           "step": "screenshot",
@@ -508,7 +727,7 @@
           "step": "goto",
           "arg": "/contact/",
           "ok": true,
-          "ms": 524
+          "ms": 531
         },
         {
           "step": "expect",
@@ -524,7 +743,7 @@
             "visible": ".bash-contact-panel a[href^='mailto:']"
           },
           "ok": true,
-          "ms": 16
+          "ms": 23
         },
         {
           "step": "expect",
@@ -559,7 +778,74 @@
           "arg": "contact",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-contact.png",
-          "ms": 35
+          "ms": 46
+        },
+        {
+          "step": "goto",
+          "arg": "/sign-in/",
+          "ok": true,
+          "ms": 527
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "status": 200
+          },
+          "ok": true,
+          "ms": 0
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "visible": ".bash-page-header h1"
+          },
+          "ok": true,
+          "ms": 11
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "h1",
+              "min": 1,
+              "max": 1
+            }
+          },
+          "ok": true,
+          "value": 1,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "count": {
+              "selector": "#bdSidebar",
+              "min": 0,
+              "max": 0
+            }
+          },
+          "ok": true,
+          "value": 0,
+          "ms": 1
+        },
+        {
+          "step": "expect",
+          "arg": {
+            "no_horizontal_scroll": true
+          },
+          "ok": true,
+          "value": {
+            "sw": 390,
+            "cw": 390
+          },
+          "ms": 1
+        },
+        {
+          "step": "screenshot",
+          "arg": "sign-in",
+          "ok": true,
+          "file": "test/evidence/marketing-pages/mobile-sign-in.png",
+          "ms": 38
         }
       ],
       "console_errors": [],
@@ -567,14 +853,16 @@
         "test/evidence/marketing-pages/mobile-home.png",
         "test/evidence/marketing-pages/mobile-home-faq-open.png",
         "test/evidence/marketing-pages/mobile-service.png",
+        "test/evidence/marketing-pages/mobile-reputation.png",
         "test/evidence/marketing-pages/mobile-case-study.png",
-        "test/evidence/marketing-pages/mobile-contact.png"
+        "test/evidence/marketing-pages/mobile-contact.png",
+        "test/evidence/marketing-pages/mobile-sign-in.png"
       ],
       "evals": {},
-      "final_url": "http://127.0.0.1:4143/contact/"
+      "final_url": "http://127.0.0.1:4143/sign-in/"
     }
   ],
   "ok": true,
-  "finished": "2026-11-20T01:08:38.788Z",
+  "finished": "2026-12-22T21:53:50.468Z",
   "base": "http://127.0.0.1:4143"
 }

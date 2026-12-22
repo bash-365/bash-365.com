@@ -2,7 +2,7 @@
 applyTo: "_includes/**,_layouts/**,_sass/**,_data/**,_plugins/**,_config*.yml,Gemfile,Gemfile.azure"
 description: "Local override conventions for the jekyll-theme-zer0 remote theme — what to override, what to leave alone"
 date: 2026-05-18T12:00:00.000Z
-lastmod: 2026-11-19T12:00:00.000Z
+lastmod: 2026-12-22T12:00:00.000Z
 ---
 
 # Jekyll Theme Override Instructions
@@ -44,7 +44,7 @@ docker-compose exec jekyll bundle exec jekyll build --config '_config.yml,_confi
 ## Layouts (`_layouts/`)
 
 - `landing.html` — the home page. A declared fork of the theme's layout (see `.theme-overrides.yml`).
-- `marketing.html` — every other page a buyer reads before hiring us: the services pages, the case studies, `/about/`, `/contact/`, `/ai-operations/`, `/privacy/`. Our own file (the theme has no layout by that name), so it needs no row in `.theme-overrides.yml`. It reads `title`, `sub-title`, `description`, `preview`, `lastmod`, and for case studies `industry` and `outcome`; `contact_panel: true` swaps the "On this page" rail for the contact details, and `toc: false` drops the rail.
+- `marketing.html` — every other page a buyer reads before hiring us: the services pages, the case studies, `/about/`, `/contact/`, `/ai-operations/`, `/privacy/` and `/sign-in/`. A new buyer-facing page takes `layout: marketing` too. Our own file (the theme has no layout by that name), so it needs no row in `.theme-overrides.yml`. It reads `title`, `sub-title`, `description`, `preview`, `lastmod`, and for case studies `industry` and `outcome`; `contact_panel: true` swaps the "On this page" rail for the contact details, and `toc: false` drops the rail.
 - Toolkit docs and posts stay on the theme's `default` and `article` layouts. Do not move them to `marketing`: the docs sidebar and article metadata belong there.
 
 ## Sass / CSS
