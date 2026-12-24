@@ -2,7 +2,7 @@
 applyTo: "_includes/**,_layouts/**,_sass/**,_data/**,_plugins/**,_config*.yml,Gemfile,Gemfile.azure"
 description: "Local override conventions for the jekyll-theme-zer0 remote theme — what to override, what to leave alone"
 date: 2026-05-18T12:00:00.000Z
-lastmod: 2026-05-18T12:00:00.000Z
+lastmod: 2026-12-23T12:00:00.000Z
 ---
 
 # Jekyll Theme Override Instructions
@@ -38,13 +38,21 @@ docker-compose exec jekyll bundle exec jekyll build --config '_config.yml,_confi
 
 ## Includes (`_includes/`)
 
-- Only `contact.html` is overridden locally today. Add new includes here only when the theme's version is genuinely insufficient.
+- Our own includes (no theme counterpart): `contact.html`, `contact-methods.html`, `structured-data.html`, `bash-mark.html`, `constellation.html`. Includes that shadow a theme file are listed in `.theme-overrides.yml`. Add new includes here only when the theme's version is genuinely insufficient.
 - Always test rendered output in the Jekyll dev server before commit.
+
+## Layouts (`_layouts/`)
+
+- `landing.html` — the home page. A declared fork of the theme's layout (see `.theme-overrides.yml`).
+- `marketing.html` — every other page a buyer reads before hiring us: the services pages, the case studies, `/about/`, `/contact/`, `/ai-operations/`, `/privacy/` and `/sign-in/`. A new buyer-facing page takes `layout: marketing` too. A declared fork of the theme's v1.34.0 `marketing` layout, which was generalised from it (see `.theme-overrides.yml`). It reads `title`, `sub-title`, `description`, `preview`, `lastmod`, and for case studies `industry` and `outcome`; `contact_panel: true` swaps the "On this page" rail for the contact details, and `toc: false` drops the rail.
+- Toolkit docs and posts stay on the theme's `default` and `article` layouts. Do not move them to `marketing`: the docs sidebar and article metadata belong there.
 
 ## Sass / CSS
 
 - The theme ships its own Bootstrap 5 build — do not load a second Bootstrap.
-- Project-specific styles go in `_sass/` overrides; never edit `assets/css/` output files directly.
+- Project-specific styles live in **`assets/css/user-overrides.css`**, the site's design layer. The theme loads it last when `user_overrides: true` is set in `_config.yml` (its supported hook), together with `assets/js/user-overrides.js`; both files must exist while the flag is on. Our classes are prefixed `bash-`.
+- Take colors from Bootstrap and theme custom properties (`--bs-*`, `--zer0-*`) so light and dark mode both work. For accent text use `--bash-accent` (the skin's link color), which reaches 4.5:1 in both modes; the raw primary does not on white.
+- Do not shadow a theme partial under `_sass/` to restyle the site: that is a fork, and it has to be declared in `.theme-overrides.yml`. Never edit compiled CSS output.
 
 ## Before commit
 

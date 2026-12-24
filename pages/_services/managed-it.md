@@ -5,7 +5,7 @@ description: Managed IT services for Denver small businesses — helpdesk, monit
 preview: /images/previews/managed-it-services.jpg
 snippet: Helpdesk, monitoring, patching, and verified backups for businesses with no in-house IT — or one IT person who needs backup.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - managed IT services Denver
   - small business IT support

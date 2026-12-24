@@ -5,7 +5,7 @@ description: Vendor-neutral IT strategy for Denver SMBs — a practical technolo
 preview: /images/previews/it-strategy.jpg
 snippet: An independent, vendor-neutral roadmap, honest build-vs-buy advice, and oversight to keep your vendors accountable.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - IT Strategy
   - Technology Planning

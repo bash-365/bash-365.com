@@ -40,6 +40,22 @@ overrides:
       by index.md front matter. Replaces the theme's generic
       _data/landing.yml-driven template entirely.
 
+  - path: "_layouts/marketing.html"
+    reason: >-
+      The buyer-facing layout (services, case studies, /about/, /contact/,
+      /ai-operations/, /privacy/, /sign-in/). Ours came first; the theme's
+      v1.34.0 marketing layout was generalised from it and now shares the
+      path. Ours reads front matter and data the theme's does not (case-study
+      `industry` and `outcome`, `contact_panel`, the contact details in
+      _data/entity/info.yml) and is styled by the `bash-` classes in
+      assets/css/user-overrides.css, where the theme's uses `zer0-` classes.
+    upstream: >-
+      RETIRABLE once the site moves to the theme's layout: set
+      `theme_design: marketing`, map `industry`/`outcome` to the theme's
+      `eyebrow`/`summary` and `contact_panel: true` to `rail: contact`, then
+      rebuild every marketing page on both stacks and compare before deleting
+      this fork. A separate PR.
+
   - path: "_includes/analytics/google-tag-manager-head.html"
     reason: >-
       Deliberate no-op stub. Google Tag Manager is disabled site-wide for

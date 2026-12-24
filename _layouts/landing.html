@@ -3,12 +3,20 @@ layout: root
 ---
 {%- comment -%}
   Landing page layout — data-driven marketing page.
-  The hero is the interactive B mark (_includes/bash-mark.html) on a dark band.
-  Copy lives in index.md frontmatter (hero_tagline, industries, process,
-  ai_practice, stats, faq_items) and _data/entity/{info,services}.yml;
+  The hero pairs the copy with the interactive B mark (_includes/bash-mark.html)
+  on a dark band. Copy lives in index.md frontmatter (hero_tagline, stats,
+  industries, process, ai_practice, faq_items) and _data/entity/{info,services}.yml;
   client voices are the Google reviews in _data/reviews.yml (zer0-CMS).
-  This layout only loops and renders. Form endpoints come from site.forms.*
-  in _config.yml; when empty, forms fall back to mailto: flows.
+  This layout only loops and renders; every style it uses is in the BASH design
+  layer, assets/css/user-overrides.css (classes prefixed `bash-`).
+  Form endpoints come from site.forms.* in _config.yml; when empty, forms fall
+  back to mailto: flows.
+
+  Section order, top to bottom: hero, at-a-glance strip, services, industries,
+  process, AI practice, case studies, FAQ, mission, closing call to action,
+  newsletter. One primary action on the page ("Book a free consultation"),
+  shown in the hero and again in the closing band; every other link is
+  navigation and is styled so it never competes with it.
 {%- endcomment -%}
 
 <!-- Left sidebar for outline — offcanvas (_includes/navigation/sidebar-left.html) -->
@@ -21,163 +29,240 @@ layout: root
 
 {% assign info = site.data.entity.info %}
 
-<!-- Hero — the interactive B mark (_includes/bash-mark.html) on a dark band, the
-     copy beneath it. The band is always dark whatever the visitor's color mode:
-     the scoped data-bs-theme="dark" flips Bootstrap's body/emphasis/secondary text
-     colors for this section only, so the same utility classes keep working. -->
-<style>
-  /* Bootstrap's scoped dark theme only redefines the variables, so the inherited
-     text color has to be re-applied here for plain text (.lead, the drag hint). */
-  .bash-hero { background: radial-gradient(120% 90% at 50% 0%, #10294a 0%, #071628 45%, #030811 100%); color: var(--bs-body-color); }
-</style>
-<header class="bash-hero position-relative overflow-hidden px-4 py-5" data-bs-theme="dark">
-  <div class="container text-center position-relative">
-    {% include bash-mark.html %}
-    <p class="text-uppercase fw-semibold text-primary mt-4 mb-2">{{ info.name }} &mdash; {{ info.subtitle }}</p>
-    <h1 class="display-5 fw-bold text-body-emphasis">{{ page.title }}</h1>
-    <div class="col-lg-8 mx-auto">
-      <p class="lead mb-2">{{ page.sub-title }}</p>
-      <p class="text-body-secondary mb-4">{{ page.hero_tagline }}</p>
-      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-        <a href="/contact/" class="btn btn-primary btn-lg px-4">Book a free consultation</a>
-        <a href="/services/" class="btn btn-outline-light btn-lg px-4">Explore our services</a>
+<!-- Hero — copy beside the interactive B mark. The band is always dark whatever
+     the visitor's color mode: the scoped data-bs-theme="dark" flips Bootstrap's
+     body/emphasis/secondary text colors for this section only. -->
+<header class="bash-hero" data-bs-theme="dark">
+  <div class="container">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
+        <p class="bash-eyebrow">{{ info.name }} &mdash; {{ info.subtitle }}</p>
+        <h1 class="bash-hero-title">{{ page.title }}</h1>
+        <p class="bash-hero-lead">{{ page.sub-title }}</p>
+        <p class="bash-hero-body">{{ page.hero_tagline }}</p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center justify-content-lg-start">
+          <a href="/contact/" class="btn btn-primary btn-lg px-4">Book a free consultation</a>
+          <a href="/services/" class="btn btn-outline-light btn-lg px-4">Explore our services</a>
+        </div>
+      </div>
+      <div class="col-lg-5 order-1 order-lg-2">
+        <div class="bash-hero-mark">
+          {% include bash-mark.html size="clamp(180px, 48vw, 400px)" %}
+        </div>
       </div>
     </div>
   </div>
 </header>
 
+<!-- At a glance — the four facts a buyer checks first, directly under the hero -->
+{% if page.stats %}
+<section class="bash-stats" aria-labelledby="glance-heading">
+  <div class="container">
+    <h2 id="glance-heading" class="visually-hidden">BASH Consulting at a glance</h2>
+    <div class="row row-cols-2 row-cols-lg-4 g-0">
+      {% for stat in page.stats %}
+      <div class="col bash-stat">
+        <p class="bash-stat-value">{{ stat.value }}</p>
+        <p class="bash-stat-label">{{ stat.label }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <!-- Services -->
-<section class="container px-4 py-5 border-top" id="services">
-  <h2 class="display-6 fw-bold text-body-emphasis mb-2">What we do</h2>
-  <p class="lead col-lg-8 mb-4">Eight service areas that cover the technology a growing business runs on. Most engagements combine two or three.</p>
-  <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
-    {% for service in site.data.entity.services %}
-    <div class="col">
-      <div class="card h-100 shadow-sm">
-        <img src="{{ service.image }}" class="card-img-top object-fit-cover" style="height: 140px;" alt="{{ service.image_alt | default: service.title | escape }}" loading="lazy">
-        <div class="card-body d-flex flex-column">
-          <h3 class="fs-5 fw-bold card-title">
-            <a href="{{ service.url }}" class="stretched-link text-decoration-none text-body-emphasis">{{ service.title }}</a>
-          </h3>
-          <p class="card-text small">{{ service.description }}</p>
-          <p class="card-text small text-body-secondary mt-auto mb-0">{{ service.systems | join: " &middot; " }}</p>
+<section class="bash-section" id="services">
+  <div class="container">
+    <div class="bash-section-head">
+      <p class="bash-eyebrow">Services</p>
+      <h2>What we do</h2>
+      <p class="lead">Eight service areas that cover the technology a growing business runs on. Most engagements combine two or three.</p>
+    </div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+      {% for service in site.data.entity.services %}
+      <div class="col">
+        <div class="card bash-card h-100">
+          <img src="{{ service.image }}" class="card-img-top bash-card-media" alt="{{ service.image_alt | default: service.title | escape }}" loading="lazy">
+          <div class="card-body d-flex flex-column">
+            <h3 class="bash-card-title">
+              <a href="{{ service.url }}" class="stretched-link">{{ service.title }}</a>
+            </h3>
+            <p class="card-text small">{{ service.description }}</p>
+            <p class="card-text small text-body-secondary mt-auto mb-0">{{ service.systems | join: " &middot; " }}</p>
+          </div>
         </div>
       </div>
+      {% endfor %}
     </div>
-    {% endfor %}
   </div>
 </section>
 
 <!-- Industry pain points -->
-<section class="container px-4 py-5 border-top" id="industries">
-  <h2 class="display-6 fw-bold text-body-emphasis mb-2">Problems we solve, by industry</h2>
-  <p class="lead col-lg-8 mb-4">If one of these sounds like your week, that's usually where an engagement starts.</p>
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-    {% for industry in page.industries %}
-    <div class="col">
-      <div class="card h-100 shadow-sm">
-        <div class="card-body d-flex flex-column">
-          <h3 class="fs-5 fw-bold card-title">{{ industry.name }}</h3>
-          <p class="card-text">{{ industry.pain }}</p>
-          <a href="{{ industry.url }}" class="mt-auto icon-link">{{ industry.link_label }}</a>
+<section class="bash-section bash-section--band" id="industries">
+  <div class="container">
+    <div class="bash-section-head">
+      <p class="bash-eyebrow">Industries</p>
+      <h2>Problems we solve, by industry</h2>
+      <p class="lead">If one of these sounds like your week, that's usually where an engagement starts.</p>
+    </div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for industry in page.industries %}
+      <div class="col">
+        <div class="card bash-card h-100">
+          <div class="card-body d-flex flex-column">
+            {% if industry.icon %}<i class="bi {{ industry.icon }} bash-card-icon" aria-hidden="true"></i>{% endif %}
+            <h3 class="bash-card-title">{{ industry.name }}</h3>
+            <p class="card-text">{{ industry.pain }}</p>
+            <a href="{{ industry.url }}" class="mt-auto bash-arrow-link stretched-link">{{ industry.link_label }}</a>
+          </div>
         </div>
       </div>
+      {% endfor %}
     </div>
-    {% endfor %}
   </div>
 </section>
 
 <!-- Process -->
-<section class="container px-4 py-5 border-top" id="process">
-  <h2 class="display-6 fw-bold text-body-emphasis mb-2">How we work</h2>
-  <p class="lead col-lg-8 mb-4">Every engagement follows the same four-step arc, scaled to the size of the project.</p>
-  <div class="row g-4">
-    {% for step in page.process %}
-    <div class="col-md-6 col-lg-3">
-      <p class="display-6 fw-bold text-primary mb-1">{{ forloop.index }}</p>
-      <h3 class="fs-5 fw-bold">{{ step.title }}</h3>
-      <p class="text-body-secondary">{{ step.text }}</p>
+<section class="bash-section" id="process">
+  <div class="container">
+    <div class="bash-section-head">
+      <p class="bash-eyebrow">Process</p>
+      <h2>How we work</h2>
+      <p class="lead">Every engagement follows the same four-step arc, scaled to the size of the project.</p>
     </div>
-    {% endfor %}
+    <ol class="bash-steps list-unstyled row g-4 mb-0">
+      {% for step in page.process %}
+      <li class="col-md-6 col-lg-3 bash-step">
+        <span class="bash-step-num" aria-hidden="true">{{ forloop.index }}</span>
+        <h3 class="bash-card-title">{{ step.title }}</h3>
+        <p class="text-body-secondary mb-0">{{ step.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
   </div>
 </section>
 
 <!-- An AI-augmented practice -->
 {% if page.ai_practice %}
-<section class="container px-4 py-5 border-top" id="ai-practice">
-  <div class="col-lg-8">
-    <h2 class="display-6 fw-bold text-body-emphasis mb-2">{{ page.ai_practice.title }}</h2>
-    <p class="lead">{{ page.ai_practice.lead }}</p>
-    <p>{{ page.ai_practice.body }}</p>
-    <ul class="list-unstyled d-flex flex-column flex-sm-row gap-3 mb-0">
-      {% for link in page.ai_practice.links %}
-      <li><a href="{{ link.url }}" class="icon-link">{{ link.label }}</a></li>
-      {% endfor %}
-    </ul>
+<section class="bash-section bash-section--band" id="ai-practice">
+  <div class="container">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-6">
+        <div class="bash-section-head mb-0">
+          <p class="bash-eyebrow">How we run</p>
+          <h2>{{ page.ai_practice.title }}</h2>
+          <p class="lead">{{ page.ai_practice.lead }}</p>
+          <p>{{ page.ai_practice.body }}</p>
+          <ul class="list-unstyled d-flex flex-column flex-sm-row flex-wrap gap-3 mb-0">
+            {% for link in page.ai_practice.links %}
+            <li><a href="{{ link.url }}" class="bash-arrow-link">{{ link.label }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% if page.ai_practice.pillars %}
+      <div class="col-lg-6">
+        <ul class="bash-pillars list-unstyled mb-0">
+          {% for pillar in page.ai_practice.pillars %}
+          <li class="bash-pillar">
+            <i class="bi {{ pillar.icon | default: 'bi-check2-circle' }}" aria-hidden="true"></i>
+            <span>{{ pillar.text }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
   </div>
 </section>
 {% endif %}
 
-<!-- Proof / trust band -->
-<section class="container px-4 py-5 border-top text-center" id="proof">
-  <h2 class="display-6 fw-bold text-body-emphasis mb-4">Why businesses trust BASH</h2>
-  <div class="row g-4">
-    {% for stat in page.stats %}
-    <div class="col-6 col-md-3">
-      <p class="display-6 fw-bold text-primary mb-0">{{ stat.value }}</p>
-      <p class="text-body-secondary">{{ stat.label }}</p>
+<!-- Proof — engagement snapshots from the case-studies collection -->
+{% assign proof_items = site['case-studies'] | where_exp: "item", "item.outcome" %}
+{% if proof_items.size > 0 %}
+<section class="bash-section" id="proof">
+  <div class="container">
+    <div class="bash-section-head">
+      <p class="bash-eyebrow">Case studies</p>
+      <h2>Why businesses trust BASH</h2>
     </div>
-    {% endfor %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for case in proof_items limit: 3 %}
+      <div class="col">
+        <div class="card bash-card h-100">
+          <div class="card-body d-flex flex-column">
+            <p class="bash-card-kicker">{{ case.industry }}</p>
+            <h3 class="bash-card-title">
+              <a href="{{ case.url }}" class="stretched-link">{{ case.title }}</a>
+            </h3>
+            <p class="card-text mt-auto mb-0">{{ case.outcome }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="mt-4 mb-0"><a href="/case-studies/" class="bash-arrow-link">Browse all case studies</a></p>
+    {% comment %}
+    Client voices: real Google reviews a person chose in zer0-CMS (_data/reviews.yml,
+    docs/google-reviews.md). The include renders nothing until that file holds one —
+    never a placeholder quote.
+    {% endcomment %}
+    {% include google-reviews.html %}
   </div>
-  {% assign proof_items = site['case-studies'] | where_exp: "item", "item.outcome" %}
-  {% if proof_items.size > 0 %}
-  <div class="row row-cols-1 row-cols-md-3 g-4 mt-2 text-start">
-    {% for case in proof_items limit: 3 %}
-    <div class="col">
-      <div class="card h-100 shadow-sm">
-        <div class="card-body d-flex flex-column">
-          <p class="small text-uppercase text-body-secondary mb-1">{{ case.industry }}</p>
-          <h3 class="fs-5 fw-bold card-title">
-            <a href="{{ case.url }}" class="stretched-link text-decoration-none text-body-emphasis">{{ case.title }}</a>
-          </h3>
-          <p class="card-text mt-auto">{{ case.outcome }}</p>
+</section>
+{% endif %}
+
+<!-- FAQ — an accordion; every answer stays in the document for search engines
+     (and matches the FAQPage JSON-LD the theme emits from the same front matter).
+     Without JavaScript the panels are all shown: see `.no-js .bash-faq`. -->
+<section class="bash-section bash-section--band" id="faq">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <div class="bash-section-head mb-0">
+          <p class="bash-eyebrow">Questions</p>
+          <h2>Frequently asked questions</h2>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion bash-faq" id="faq-accordion">
+          {% for faq in page.faq_items %}
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button{% unless forloop.first %} collapsed{% endunless %}" type="button" data-bs-toggle="collapse" data-bs-target="#faq-{{ forloop.index }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="faq-{{ forloop.index }}">{{ faq.question }}</button>
+            </h3>
+            <div id="faq-{{ forloop.index }}" class="accordion-collapse collapse{% if forloop.first %} show{% endif %}">
+              <div class="accordion-body">{{ faq.answer | markdownify }}</div>
+            </div>
+          </div>
+          {% endfor %}
         </div>
       </div>
     </div>
-    {% endfor %}
-  </div>
-  <p class="mt-4 mb-0"><a href="/case-studies/">Browse all case studies</a></p>
-  {% endif %}
-  {% comment %}
-  Client voices: real Google reviews a person chose in zer0-CMS (_data/reviews.yml,
-  docs/google-reviews.md). The include renders nothing until that file holds one —
-  never a placeholder quote.
-  {% endcomment %}
-  {% include google-reviews.html %}
-</section>
-
-<!-- FAQ -->
-<section class="container px-4 py-5 border-top" id="faq">
-  <h2 class="display-6 fw-bold text-body-emphasis mb-4">Frequently asked questions</h2>
-  <div class="row">
-    {% for faq in page.faq_items %}
-    <div class="col-lg-6 mb-4">
-      <h3 class="fs-5 fw-bold text-body-emphasis">{{ faq.question }}</h3>
-      <p>{{ faq.answer }}</p>
-    </div>
-    {% endfor %}
   </div>
 </section>
 
 <!-- Mission -->
-<section class="container-fluid bg-dark text-secondary px-4 py-5" id="mission">
-  <div class="container-lg">
-    <h2 class="display-5 text-white">Mission</h2>
-    <blockquote class="blockquote">
-      <p class="fs-5">{{ info.mission }}</p>
+<section class="bash-mission" id="mission" data-bs-theme="dark">
+  <div class="container">
+    <h2 class="bash-eyebrow">Mission</h2>
+    <blockquote class="bash-mission-quote">
+      <p>{{ info.mission }}</p>
     </blockquote>
-    <p>{{ info.mission-approach | newline_to_br }}</p>
-    <a href="/about/" class="link-light">More about the practice and its founder</a>
+    {% assign approach = info.mission-approach | newline_to_br | split: "<br />" %}
+    <div class="row g-4">
+      {% for line in approach %}
+      {% assign parts = line | strip | split: " — " %}
+      {% if parts.size > 1 %}
+      <div class="col-md-4">
+        <h3 class="bash-card-title">{{ parts[0] }}</h3>
+        <p class="text-body-secondary mb-0">{{ parts[1] | slice: 0 | upcase }}{{ parts[1] | slice: 1, 400 }}</p>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <p class="mt-4 mb-0"><a href="/about/" class="bash-arrow-link">More about the practice and its founder</a></p>
   </div>
 </section>
 
@@ -189,49 +274,43 @@ layout: root
 </div>
 {% endif %}
 
-<!-- Contact CTA -->
-<section class="container px-4 py-5 text-center border-top" id="contact-cta">
-  <h2 class="display-6 fw-bold text-body-emphasis">{{ info.contact-tagline }}</h2>
-  <div class="col-lg-6 mx-auto">
-    <p class="fs-5 mb-2">{{ info.contact-instructions }}</p>
-    <p class="fs-5 mb-4">
-      <a href="mailto:{{ info.contact-email }}" class="fw-bold text-decoration-none">{{ info.contact-email }}</a>
-      &nbsp;&middot;&nbsp;
-      <a href="tel:+1{{ info.contact-phone | remove: '-' }}" class="fw-bold text-decoration-none">{{ info.contact-phone }}</a>
-    </p>
-    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
-      <a href="/contact/" class="btn btn-primary btn-lg px-4 fw-bold">Book a free consultation</a>
+<!-- Contact CTA — the page's one primary action, restated in the closing band -->
+<section class="bash-section bash-cta text-center" id="contact-cta">
+  <div class="container">
+    <h2>{{ info.contact-tagline }}</h2>
+    <div class="col-lg-7 mx-auto">
+      <p class="lead mb-3">{{ info.contact-instructions }}</p>
+      <p class="bash-cta-contacts">
+        <a href="mailto:{{ info.contact-email }}"><i class="bi bi-envelope" aria-hidden="true"></i> {{ info.contact-email }}</a>
+        <a href="tel:+1{{ info.contact-phone | remove: '-' }}"><i class="bi bi-telephone" aria-hidden="true"></i> {{ info.contact-phone }}</a>
+      </p>
+      <a href="/contact/" class="btn btn-primary btn-lg px-4">Book a free consultation</a>
     </div>
   </div>
 </section>
 
-<!-- Newsletter -->
-<section class="container col-xl-10 col-xxl-12 px-4 py-5 border-top" id="newsletter">
-  <div class="row align-items-center g-lg-5 py-5">
-    <div class="col-lg-7 text-center text-lg-start">
-      <h2 class="display-4 fw-bold lh-1 text-body-emphasis mb-3">Occasional notes on small-business IT</h2>
-      <p class="col-lg-10 fs-4">Practical writing on cloud, ERP, and AI for owners and operators — no sales sequences.</p>
-    </div>
-    <div class="col-md-10 mx-auto col-lg-5">
-      {% assign newsletter_endpoint = site.forms.newsletter_endpoint | default: '' %}
-      {% if newsletter_endpoint != '' %}
-      <form class="p-4 p-md-5 border rounded-3 bg-body-tertiary" method="post" action="{{ newsletter_endpoint }}" accept-charset="UTF-8">
-        <div class="form-floating mb-3">
-          <input type="email" class="form-control" id="newsletter-email" name="email" placeholder="name@example.com" autocomplete="email" required>
-          <label for="newsletter-email">Email address</label>
-        </div>
-        <button class="w-100 btn btn-lg btn-primary" type="submit">Subscribe</button>
-        <hr class="my-4">
-        <small class="text-body-secondary">We only use your address to send the updates you asked for. Unsubscribe anytime.</small>
-      </form>
-      {% else %}
-      <div class="p-4 p-md-5 border rounded-3 bg-body-tertiary text-center">
-        <p class="mb-3">Subscribe by email and we'll add you to the list.</p>
-        <a class="btn btn-lg btn-primary" href="mailto:{{ info.contact-email }}?subject=Subscribe">Email {{ info.contact-email }}</a>
-        <hr class="my-4">
-        <small class="text-body-secondary">We only use your address to send the updates you asked for. Unsubscribe anytime.</small>
+<!-- Newsletter — a quiet row; its control is outlined so it never competes with the CTA above -->
+<section class="bash-newsletter" id="newsletter">
+  <div class="container">
+    <div class="row align-items-center g-3 g-lg-5">
+      <div class="col-lg-7">
+        <h2 class="bash-card-title mb-1">Occasional notes on small-business IT</h2>
+        <p class="text-body-secondary mb-0">Practical writing on cloud, ERP, and AI for owners and operators — no sales sequences. We only use your address to send the updates you asked for. Unsubscribe anytime.</p>
       </div>
-      {% endif %}
+      <div class="col-lg-5">
+        {% assign newsletter_endpoint = site.forms.newsletter_endpoint | default: '' %}
+        {% if newsletter_endpoint != '' %}
+        <form class="d-flex flex-column flex-sm-row gap-2" method="post" action="{{ newsletter_endpoint }}" accept-charset="UTF-8">
+          <label for="newsletter-email" class="visually-hidden">Email address</label>
+          <input type="email" class="form-control form-control-lg" id="newsletter-email" name="email" placeholder="name@example.com" autocomplete="email" required>
+          <button class="btn btn-lg btn-outline-primary flex-shrink-0" type="submit">Subscribe</button>
+        </form>
+        {% else %}
+        <p class="mb-0 text-lg-end">
+          <a class="btn btn-lg btn-outline-primary" href="mailto:{{ info.contact-email }}?subject=Subscribe">Subscribe by email</a>
+        </p>
+        {% endif %}
+      </div>
     </div>
   </div>
 </section>

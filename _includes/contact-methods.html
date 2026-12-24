@@ -1,18 +1,20 @@
 {%- comment -%}
   Standard "reach us" contact block, rendered from the single source of truth:
     - email + phone: _data/entity/info.yml  (contact-email, contact-phone)
-    - website domain: _config.yml            (url)
+    - website domain: _data/entity/info.yml  (url)
     - LinkedIn:       _config.yml socials     (label "LinkedIn")
   Emitted as HTML so it renders identically whether the including page is
   Markdown or HTML. Include it with: {% include contact-methods.html %}
+  Styled by `.bash-methods` in assets/css/user-overrides.css; the icons are
+  decorative, the labels carry the meaning.
 {%- endcomment -%}
 {%- assign info = site.data.entity.info -%}
 {%- assign linkedin = site.socials | where: "label", "LinkedIn" | first -%}
-<p class="contact-methods">
-  📧 <strong>Email:</strong> <a href="mailto:{{ info.contact-email }}">{{ info.contact-email }}</a><br>
-  📞 <strong>Phone:</strong> <a href="tel:+1{{ info.contact-phone | remove: '-' }}">{{ info.contact-phone }}</a><br>
+<ul class="contact-methods bash-methods">
+  <li><i class="bi bi-envelope" aria-hidden="true"></i><strong>Email:</strong> <a href="mailto:{{ info.contact-email }}">{{ info.contact-email }}</a></li>
+  <li><i class="bi bi-telephone" aria-hidden="true"></i><strong>Phone:</strong> <a href="tel:+1{{ info.contact-phone | remove: '-' }}">{{ info.contact-phone }}</a></li>
   {%- if linkedin %}
-  🔗 <strong>LinkedIn:</strong> <a href="{{ linkedin.url }}">Connect with Amr</a><br>
+  <li><i class="bi bi-linkedin" aria-hidden="true"></i><strong>LinkedIn:</strong> <a href="{{ linkedin.url }}">Connect with Amr</a></li>
   {%- endif %}
-  🌐 <strong>Website:</strong> <a href="{{ info.url }}">{{ info.url | remove: 'https://' }}</a>
-</p>
+  <li><i class="bi bi-globe" aria-hidden="true"></i><strong>Website:</strong> <a href="{{ info.url }}">{{ info.url | remove: 'https://' }}</a></li>
+</ul>

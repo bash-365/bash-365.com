@@ -2,10 +2,8 @@
 title: How an AI-augmented practice runs
 description: How BASH Consulting runs on AI every day — governed prompts, written rules, and human-approved agent workflows a Denver SMB can copy
 excerpt: The operating model behind this practice — governed prompts, instruction files as editorial law, agents that draft, and humans who approve.
-layout: default
+layout: marketing
 preview: /assets/images/previews/prompts-are-the-new-command-line.png
-sidebar:
-  nav: dynamic
 keywords:
   - AI-augmented consulting
   - AI governance for small business

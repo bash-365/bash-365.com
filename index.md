@@ -21,9 +21,10 @@ hero_tagline: >-
   like a reconciliation, and yours to inspect, with artificial intelligence
   (AI) drafting and a person approving.
 
-# Six industry cards rendered in the "Problems we solve" section.
+# Six industry cards rendered in the "Problems we solve" section. `icon` is a Bootstrap Icons class.
 industries:
   - name: Professional services
+    icon: bi-briefcase
     pain: >-
       Law, accounting, and design firms juggle time tracking, billing, and
       document management across tools that don't talk to each other — so
@@ -31,6 +32,7 @@ industries:
     link_label: Connect your systems
     url: /services/dev/
   - name: Construction and trades
+    icon: bi-hammer
     pain: >-
       Field data reaches the office days late, project costing runs on
       guesswork, and the next software purchase is a five-figure bet nobody
@@ -38,12 +40,14 @@ industries:
     link_label: Get a vendor-neutral roadmap
     url: /services/strat/
   - name: Light manufacturing and distribution
+    icon: bi-box-seam
     pain: >-
       QuickBooks has run out of road — inventory lives in spreadsheets, and
       orders, stock, and the general ledger no longer agree with each other.
     link_label: Plan the move to ERP
     url: /services/erp/
   - name: Healthcare clinics and dental
+    icon: bi-heart-pulse
     pain: >-
       Intake forms, referrals, and records eat staff hours, and every workflow
       has to respect what the Health Insurance Portability and Accountability
@@ -51,6 +55,7 @@ industries:
     link_label: Automate the paperwork safely
     url: /services/ai/
   - name: Multi-location retail
+    icon: bi-shop
     pain: >-
       Point-of-sale (POS), eCommerce, and accounting never reconcile without a
       manual pass, and seasonal traffic strains systems sized for a quiet
@@ -58,6 +63,7 @@ industries:
     link_label: Reconcile automatically in the cloud
     url: /services/cloud/
   - name: Nonprofits
+    icon: bi-people
     pain: >-
       Donor data is scattered across spreadsheets and inboxes, and every grant
       report takes a week of copy-paste that the program budget can't spare.
@@ -93,13 +99,23 @@ ai_practice:
     underneath, a person reviewing anything that ships, and an audit trail on
     every step. So when we recommend an AI overlay for your back office, it's
     an approach we already trust with our own.
+  # The four controls named in `body`, shown as a panel beside it.
+  pillars:
+    - icon: bi-git
+      text: Version-controlled prompts
+    - icon: bi-terminal
+      text: Deterministic scripts underneath
+    - icon: bi-person-check
+      text: A person reviews anything that ships
+    - icon: bi-journal-check
+      text: An audit trail on every step
   links:
     - label: The tools we build and work with
       url: /tools/
     - label: AI and intelligent automation services
       url: /services/ai/
 
-# Stat tiles rendered in the proof band.
+# Stat tiles rendered in the at-a-glance strip under the hero.
 stats:
   - value: 10+ yrs
     label: Enterprise IT and finance systems experience
@@ -136,7 +152,7 @@ faq_items:
     answer: "Book a free consultation through the contact page, email info@bash-365.com, or call 720-352-4641. The first call covers your systems and the one or two problems that matter most, and you leave with a clearer picture whether or not you hire us."
 tags: [bash, small business, denver, it consulting]
 categories: [it consulting, small business, cloud, ai]
-lastmod: 2026-11-04T12:00:00.000Z
+lastmod: 2026-11-19T12:00:00.000Z
 draft: false
 permalink: /
 ---
