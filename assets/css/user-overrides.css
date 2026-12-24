@@ -731,7 +731,7 @@
   order: 2;
   padding-block: 0.75rem;
   font-size: 0.8125rem;
-  opacity: 0.75;
+  /* No opacity here: 0.75 took the label and links below 4.5:1. */
 }
 
 .bd-footer > .footer-dark-block {
