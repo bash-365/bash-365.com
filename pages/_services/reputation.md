@@ -32,7 +32,7 @@ faq_items:
   - question: "Can it answer reviews in other languages?"
     answer: "The agent records each review's language, and its instructions are to reply in that language. Approve a reply only when someone who reads the language has checked it."
   - question: "We're a restaurant. What about reviews that mention an allergy?"
-    answer: "A public reply should never say a dish is safe for an allergy, and it should never discuss a guest's health. We write that into your reply guidance, so the agent invites the guest to call and talk to a manager instead. In our recorded demonstration a guest asked about peanut oil and posted their phone number and address; the draft repeated neither and made no safety claim."
+    answer: "A public reply should never say a dish is safe for an allergy, and it should never discuss a guest's health. We write that into your reply guidance and tell the agent to invite the guest to call and talk to a manager instead. A draft can still get that wrong, so the person who approves each reply checks for it. In our recorded demonstration a guest asked about peanut oil and posted their phone number and address; the draft repeated neither and made no safety claim."
   - question: "We're a clinic. Is replying to reviews risky for us?"
     answer: "It can be. Confirming that a reviewer is a patient, or discussing their care, in a public reply can disclose protected health information under the Health Insurance Portability and Accountability Act (HIPAA). We write your reply guidance to tell the agent never to confirm a relationship or mention care. A draft can still get that wrong, so the person who approves each reply checks for it."
 lastmod: 2026-11-26T22:00:00.000Z
