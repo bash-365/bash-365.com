@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 5
+pages: 6
 projects: 1
 tags:
 - brain/concept
@@ -16,18 +16,19 @@ title: ERP Implementation
 # ERP Implementation
 
 > [!abstract] Summary
-> 5 pages across 1 kinds (Posts) cover this subject.
+> 6 pages across 1 kinds (Posts) cover this subject.
 
 ## Across the organization
 
-### Posts (5)
+### Posts (6)
 
 - [[pages/_posts/erp/2025-08-12-erp-survivor-episode-1|ERP Survivor, episode 1: alliance of the spreadsheet people]]
 - [[pages/_posts/erp/2026-09-03-erp-survivor-episode-2-the-great-chart-of-accounts|ERP Survivor, episode 2: the great chart of accounts debate]]
 - [[pages/_posts/muses/2026-11-15-manufacturing-erp-will-ship-as-an-operating-system|Manufacturing ERP will ship as an operating system]]
 - [[pages/_posts/muses/2026-10-03-the-future-of-manufacturing-erp-is-a-linux-distribution|The future of manufacturing ERP is a Linux distribution]]
+- [[pages/_posts/erp/2026-11-24-the-subledger-that-never-matched-the-ledger|The subledger that never matched the ledger]]
 - [[pages/_posts/corp/2026-07-08-when-the-numbers-say-its-time-to-leave-quickbooks|When the numbers say it's time to leave QuickBooks]]
 
 ## Often tagged with
 
-`vendor-lock-in` (3), `total-cost-of-ownership` (2), `change-management` (2), `denver-smb` (2), `erp` (2), `agentic-ai` (2), `edge-computing` (2), `linux` (2)
+`vendor-lock-in` (3), `change-management` (3), `erp` (3), `total-cost-of-ownership` (2), `denver-smb` (2), `segregation-of-duties` (2), `agentic-ai` (2), `edge-computing` (2)

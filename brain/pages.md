@@ -11,7 +11,7 @@ title: All pages
 
 # All pages
 
-Every note in the vault, by kind: 194 notes.
+Every note in the vault, by kind: 196 notes.
 
 ## Repository docs (24)
 
@@ -206,7 +206,7 @@ Every note in the vault, by kind: 194 notes.
 - [[pages/_about/site/sitemap|Sitemap]]: Every page on bash-365.com in one searchable table you can filter by collection and sort by title, description, tags, or last-modified date
 - [[pages/_about/settings/theme|Theme Customizer]]: The admin Theme Customizer previews this site's theme skins, edits and saves custom ones, generates color palettes, and exports the…
 
-## Posts (37)
+## Posts (39)
 
 - [[pages/_posts/tech/2025-08-12-ai-integration-reality|AI for small business: what the pilots don't tell you]]: Most small-business AI projects fail on data, change management, and recurring cost rather than the model, so fix those three before you buy
 - [[pages/_posts/corp/2026-07-06-ai-acceptable-use-policy-your-team-will-follow|An AI acceptable-use policy your team will actually follow]]: An AI acceptable-use policy a 20-100-person business will follow: what to allow, what to ban, what to log, and a skeleton you can adapt in…
@@ -237,6 +237,8 @@ Every note in the vault, by kind: 194 notes.
 - [[pages/_posts/muses/2025-11-19-the-circle-of-fix|The circle of fix: how to escape the bug-rework loop]]: How Denver SMBs break the fix-outsource-rework software loop with clear requirements, real ownership, and automated testing that catches…
 - [[pages/_posts/muses/2026-10-03-the-future-of-manufacturing-erp-is-a-linux-distribution|The future of manufacturing ERP is a Linux distribution]]: Manufacturers can cut lock-in and cloud data costs with open-source ERP on Linux near the shop floor, and AI coding agents now shrink the…
 - [[pages/_posts/muses/2025-08-12-innovation-paradox|The innovation paradox: stupid idea or breakthrough]]: A 4-week, low-cost test framework Denver SMBs can run to tell a stupid idea from a breakthrough before committing budget or staff time
+- [[pages/_posts/muses/2026-12-16-the-strange-case-of-dr-jekyll-and-mr-claude|The strange case of Dr. Jekyll and Mr. Claude]]: Jekyll remembers what was written, Claude imagines what could be, and the third piece of the stack, the courage to act, belongs to the…
+- [[pages/_posts/erp/2026-11-24-the-subledger-that-never-matched-the-ledger|The subledger that never matched the ledger]]: A reconciliation story for controllers: how a 27-of-30 gap between two records got caught, and the cadence and approval gates that keep it…
 - [[pages/_posts/muses/2026-06-20-three-is-the-magic-number|Three is the magic number for automation that holds]]: Build automation that corrects itself — three-node loops, goals chunked to one slice, and a small fast AI routing the work at the front
 - [[pages/_posts/tech/2026-11-04-version-control-for-month-end-csv-exports|Version control for month-end CSV exports]]: Keep each close's CSV exports in Git and VS Code, and what changed after sign-off becomes a dated, line-by-line diff a reviewer can read…
 - [[pages/_posts/corp/2026-07-06-cyber-insurance-renewal-questions|What your cyber insurance renewal will ask about this year]]: The security questions on this year's cyber insurance application, how each answer moves your premium, and a 30-minute self-audit for…

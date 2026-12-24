@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 4
+pages: 5
 projects: 1
 tags:
 - brain/concept
@@ -16,17 +16,18 @@ title: Change Management
 # Change Management
 
 > [!abstract] Summary
-> 4 pages across 1 kinds (Posts) cover this subject.
+> 5 pages across 1 kinds (Posts) cover this subject.
 
 ## Across the organization
 
-### Posts (4)
+### Posts (5)
 
 - [[pages/_posts/erp/2025-08-12-erp-survivor-episode-1|ERP Survivor, episode 1: alliance of the spreadsheet people]]
 - [[pages/_posts/erp/2026-09-03-erp-survivor-episode-2-the-great-chart-of-accounts|ERP Survivor, episode 2: the great chart of accounts debate]]
 - [[pages/_posts/corp/2026-10-15-hold-the-major-a-software-update-policy-you-can-sign-off-on|Hold the major: a software update policy you can sign off on]]
+- [[pages/_posts/erp/2026-11-24-the-subledger-that-never-matched-the-ledger|The subledger that never matched the ledger]]
 - [[pages/_posts/muses/2026-09-14-your-business-runs-on-relics-and-their-makers-have-left|Your business runs on relics, and their makers have left]]
 
 ## Often tagged with
 
-`denver-smb` (3), `erp` (2), `erp-implementation` (2), `corp` (1), `it-governance` (1), `patch-management` (1), `risk-management` (1), `vendor-lock-in` (1)
+`denver-smb` (3), `erp` (3), `erp-implementation` (3), `segregation-of-duties` (2), `smb` (2), `corp` (1), `it-governance` (1), `patch-management` (1)

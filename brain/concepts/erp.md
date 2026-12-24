@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 10
+pages: 11
 projects: 1
 tags:
 - brain/concept
@@ -16,17 +16,18 @@ title: ERP
 # ERP
 
 > [!abstract] Summary
-> 10 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
+> 11 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
 
 ## Across the organization
 
-### Posts (6)
+### Posts (7)
 
 - [[pages/_posts/erp/2026-09-13-erp-customizations-should-be-the-default|ERP customizations should be the default]]
 - [[pages/_posts/erp/2025-08-12-erp-survivor-episode-1|ERP Survivor, episode 1: alliance of the spreadsheet people]]
 - [[pages/_posts/erp/2026-09-03-erp-survivor-episode-2-the-great-chart-of-accounts|ERP Survivor, episode 2: the great chart of accounts debate]]
 - [[pages/_posts/erp/2026-01-31-erp-frankenstein|Frankenstein's ERP: the monster you already own]]
 - [[pages/_posts/erp/2026-07-06-ai-audit-trail-log-prompts-like-journal-entries|The AI audit trail: log prompts like journal entries]]
+- [[pages/_posts/erp/2026-11-24-the-subledger-that-never-matched-the-ledger|The subledger that never matched the ledger]]
 - [[pages/_posts/muses/2026-11-20-when-change-is-the-enemy|When change is the enemy]]
 
 ### Toolkit guides (4)
@@ -38,4 +39,4 @@ title: ERP
 
 ## Often tagged with
 
-`denver-smb` (3), `manufacturing` (3), `vendor-lock-in` (3), `business` (3), `small-business` (3), `change-management` (2), `erp-implementation` (2), `ai` (2)
+`change-management` (3), `denver-smb` (3), `erp-implementation` (3), `manufacturing` (3), `vendor-lock-in` (3), `segregation-of-duties` (3), `smb` (3), `business` (3)

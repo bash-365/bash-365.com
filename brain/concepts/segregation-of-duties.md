@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 3
+pages: 4
 projects: 1
 tags:
 - brain/concept
@@ -16,16 +16,17 @@ title: Segregation OF Duties
 # Segregation OF Duties
 
 > [!abstract] Summary
-> 3 pages across 1 kinds (Posts) cover this subject.
+> 4 pages across 1 kinds (Posts) cover this subject.
 
 ## Across the organization
 
-### Posts (3)
+### Posts (4)
 
 - [[pages/_posts/erp/2026-09-03-erp-survivor-episode-2-the-great-chart-of-accounts|ERP Survivor, episode 2: the great chart of accounts debate]]
 - [[pages/_posts/muses/2026-09-14-it-is-the-new-finance-department|IT is the new finance department]]
 - [[pages/_posts/erp/2026-07-06-ai-audit-trail-log-prompts-like-journal-entries|The AI audit trail: log prompts like journal entries]]
+- [[pages/_posts/erp/2026-11-24-the-subledger-that-never-matched-the-ledger|The subledger that never matched the ledger]]
 
 ## Often tagged with
 
-`erp` (2), `internal-controls` (2), `denver-smb` (2), `ai` (1), `audit-trail` (1), `compliance` (1), `financial-close` (1), `change-management` (1)
+`erp` (3), `internal-controls` (2), `change-management` (2), `denver-smb` (2), `erp-implementation` (2), `smb` (2), `ai` (1), `audit-trail` (1)

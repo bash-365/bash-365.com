@@ -40,6 +40,7 @@ Read this first. It holds the rules, the org repositories, what moved lately and
 
 ## Recent changes
 
+- 2026-12-16 [[pages/_posts/muses/2026-12-16-the-strange-case-of-dr-jekyll-and-mr-claude|The strange case of Dr. Jekyll and Mr. Claude]] (post)
 - 2026-12-14 [[pages/_about/organization/amr|Amr Abdel-Motaleb]] (about)
 - 2026-12-14 [[about|BASH Consulting]] (page)
 - 2026-12-13 [[pages/_toolkit/where-the-ledger-lives|Where the general ledger should live]] (toolkit)
@@ -50,13 +51,12 @@ Read this first. It holds the rules, the org repositories, what moved lately and
 - 2026-12-13 [[pages/_toolkit/business|The BASH toolkit for your business]] (toolkit)
 - 2026-11-28 [[pages/sign-in|Sign in]] (doc)
 - 2026-11-26 [[pages/_services/reputation|Reviews and reputation]] (service)
-- 2026-11-20 [[pages/_posts/muses/2026-11-20-when-change-is-the-enemy|When change is the enemy]] (post)
-- 2026-11-15 [[pages/_posts/muses/2026-11-15-manufacturing-erp-will-ship-as-an-operating-system|Manufacturing ERP will ship as an operating system]] (post)
+- 2026-11-24 [[pages/_posts/erp/2026-11-24-the-subledger-that-never-matched-the-ledger|The subledger that never matched the ledger]] (post)
 
 ## Most linked pages
 
 - [[contact|Contact Us]] (50 links in)
-- [[pages/_services/erp|ERP consulting]] (19 links in)
+- [[pages/_services/erp|ERP consulting]] (20 links in)
 - [[pages/_services/ai|AI solutions and intelligent automation]] (14 links in)
 - [[pages/_toolkit/deterministic-first|The deterministic-first doctrine]] (14 links in)
 - [[pages/_services/cloud|Cloud architecture]] (12 links in)
@@ -70,10 +70,10 @@ Read this first. It holds the rules, the org repositories, what moved lately and
 
 ## Concepts
 
-- [[brain/concepts/smb|SMB]] (26 pages)
-- [[brain/concepts/ai|AI]] (17 pages)
-- [[brain/concepts/automation|Automation]] (13 pages)
-- [[brain/concepts/erp|ERP]] (10 pages)
+- [[brain/concepts/smb|SMB]] (27 pages)
+- [[brain/concepts/ai|AI]] (18 pages)
+- [[brain/concepts/automation|Automation]] (14 pages)
+- [[brain/concepts/erp|ERP]] (11 pages)
 - [[brain/concepts/it-consulting|IT Consulting]] (10 pages)
 - [[brain/concepts/denver-smb|Denver SMB]] (9 pages)
 - [[brain/concepts/security|Security]] (9 pages)
@@ -81,8 +81,8 @@ Read this first. It holds the rules, the org repositories, what moved lately and
 - [[brain/concepts/vendor-lock-in|Vendor Lock IN]] (8 pages)
 - [[brain/concepts/cloud|Cloud]] (7 pages)
 - [[brain/concepts/accounting|Accounting]] (6 pages)
+- [[brain/concepts/erp-implementation|ERP Implementation]] (6 pages)
 - [[brain/concepts/manufacturing|Manufacturing]] (6 pages)
 - [[brain/concepts/strategy|Strategy]] (6 pages)
 - [[brain/concepts/agentic-ai|Agentic AI]] (5 pages)
-- [[brain/concepts/erp-implementation|ERP Implementation]] (5 pages)
-- [[brain/concepts/white-paper|White Paper]] (5 pages)
+- [[brain/concepts/change-management|Change Management]] (5 pages)

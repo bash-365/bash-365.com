@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 26
+pages: 27
 projects: 1
 tags:
 - brain/concept
@@ -16,11 +16,11 @@ title: SMB
 # SMB
 
 > [!abstract] Summary
-> 26 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
+> 27 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
 
 ## Across the organization
 
-### Posts (12)
+### Posts (13)
 
 - [[pages/_posts/tech/2026-10-29-automated-linkedin-posts-approved-by-a-person|Automated LinkedIn posts, approved by a person]]
 - [[pages/_posts/muses/2026-11-02-badwill-impairment-three-years-of-building-without-the-meeting|Badwill impairment: three years of building without the meeting]]
@@ -31,6 +31,7 @@ title: SMB
 - [[pages/_posts/muses/2026-09-14-it-is-the-new-finance-department|IT is the new finance department]]
 - [[pages/_posts/tech/2025-11-19-prompts-are-the-new-command-line|Prompts are the new command line]]
 - [[pages/_posts/muses/2025-08-12-innovation-paradox|The innovation paradox: stupid idea or breakthrough]]
+- [[pages/_posts/erp/2026-11-24-the-subledger-that-never-matched-the-ledger|The subledger that never matched the ledger]]
 - [[pages/_posts/muses/2026-11-20-when-change-is-the-enemy|When change is the enemy]]
 - [[pages/_posts/muses/2026-08-15-your-best-programmer-thinks-theyre-just-good-at-excel|Your best programmer thinks they're just good at Excel]]
 - [[pages/_posts/muses/2026-09-14-your-business-runs-on-relics-and-their-makers-have-left|Your business runs on relics, and their makers have left]]
@@ -54,4 +55,4 @@ title: SMB
 
 ## Often tagged with
 
-`small-business` (15), `business` (14), `muses` (8), `erp` (5), `accounting` (5), `strategy` (5), `security` (5), `white-paper` (5)
+`small-business` (15), `business` (14), `muses` (8), `erp` (6), `automation` (5), `accounting` (5), `strategy` (5), `security` (5)

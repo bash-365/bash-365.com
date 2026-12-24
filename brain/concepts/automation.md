@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 13
+pages: 14
 projects: 1
 tags:
 - brain/concept
@@ -16,17 +16,18 @@ title: Automation
 # Automation
 
 > [!abstract] Summary
-> 13 pages across 3 kinds (Posts, Services, Toolkit guides) cover this subject.
+> 14 pages across 3 kinds (Posts, Services, Toolkit guides) cover this subject.
 
 ## Across the organization
 
-### Posts (6)
+### Posts (7)
 
 - [[pages/_posts/tech/2026-10-29-automated-linkedin-posts-approved-by-a-person|Automated LinkedIn posts, approved by a person]]
 - [[pages/_posts/tech/2026-07-06-bashos-the-new-command-line-operating-system|bashos: the new command-line operating system]]
 - [[pages/_posts/tech/2025-11-19-agentic-prompt-workflows-in-vscode|From prompts to pipelines: agentic AI in VS Code]]
 - [[pages/_posts/tech/2026-07-06-mcp-for-the-back-office|MCP for the back office]]
 - [[pages/_posts/tech/2025-11-19-prompts-are-the-new-command-line|Prompts are the new command line]]
+- [[pages/_posts/erp/2026-11-24-the-subledger-that-never-matched-the-ledger|The subledger that never matched the ledger]]
 - [[pages/_posts/muses/2026-06-20-three-is-the-magic-number|Three is the magic number for automation that holds]]
 
 ### Services (1)
@@ -44,4 +45,4 @@ title: Automation
 
 ## Often tagged with
 
-`ai` (9), `tech` (5), `governance` (3), `business` (3), `partners` (3), `bash` (2), `prompt-engineering` (2), `vscode` (2)
+`ai` (9), `tech` (5), `smb` (3), `governance` (3), `business` (3), `partners` (3), `bash` (2), `prompt-engineering` (2)

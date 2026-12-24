@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 17
+pages: 18
 projects: 1
 tags:
 - brain/concept
@@ -16,7 +16,7 @@ title: AI
 # AI
 
 > [!abstract] Summary
-> 17 pages across 3 kinds (Site pages, Posts, Toolkit guides) cover this subject.
+> 18 pages across 3 kinds (Site pages, Posts, Toolkit guides) cover this subject.
 
 ## Across the organization
 
@@ -26,7 +26,7 @@ title: AI
 - [[ai-operations|How an AI-augmented practice runs]]
 - [[tools|The BASH toolkit]]
 
-### Posts (10)
+### Posts (11)
 
 - [[pages/_posts/tech/2025-08-12-ai-integration-reality|AI for small business: what the pilots don't tell you]]
 - [[pages/_posts/corp/2026-07-06-ai-acceptable-use-policy-your-team-will-follow|An AI acceptable-use policy your team will actually follow]]
@@ -37,6 +37,7 @@ title: AI
 - [[pages/_posts/tech/2026-07-06-mcp-for-the-back-office|MCP for the back office]]
 - [[pages/_posts/tech/2025-11-19-prompts-are-the-new-command-line|Prompts are the new command line]]
 - [[pages/_posts/erp/2026-07-06-ai-audit-trail-log-prompts-like-journal-entries|The AI audit trail: log prompts like journal entries]]
+- [[pages/_posts/muses/2026-12-16-the-strange-case-of-dr-jekyll-and-mr-claude|The strange case of Dr. Jekyll and Mr. Claude]]
 - [[pages/_posts/muses/2026-06-20-three-is-the-magic-number|Three is the magic number for automation that holds]]
 
 ### Toolkit guides (4)

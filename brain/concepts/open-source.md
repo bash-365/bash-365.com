@@ -4,7 +4,7 @@ aliases:
 category: brain
 generated: true
 kind: concept
-pages: 4
+pages: 5
 projects: 1
 tags:
 - brain/concept
@@ -16,15 +16,16 @@ title: Open Source
 # Open Source
 
 > [!abstract] Summary
-> 4 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
+> 5 pages across 2 kinds (Posts, Toolkit guides) cover this subject.
 
 ## Across the organization
 
-### Posts (3)
+### Posts (4)
 
 - [[pages/_posts/muses/2026-11-02-badwill-impairment-three-years-of-building-without-the-meeting|Badwill impairment: three years of building without the meeting]]
 - [[pages/_posts/muses/2026-11-15-manufacturing-erp-will-ship-as-an-operating-system|Manufacturing ERP will ship as an operating system]]
 - [[pages/_posts/muses/2026-10-03-the-future-of-manufacturing-erp-is-a-linux-distribution|The future of manufacturing ERP is a Linux distribution]]
+- [[pages/_posts/muses/2026-12-16-the-strange-case-of-dr-jekyll-and-mr-claude|The strange case of Dr. Jekyll and Mr. Claude]]
 
 ### Toolkit guides (1)
 
@@ -32,4 +33,4 @@ title: Open Source
 
 ## Often tagged with
 
-`agentic-ai` (3), `muses` (3), `edge-computing` (2), `erp-implementation` (2), `linux` (2), `manufacturing` (2), `vendor-lock-in` (2), `total-cost-of-ownership` (1)
+`muses` (4), `agentic-ai` (3), `edge-computing` (2), `erp-implementation` (2), `linux` (2), `manufacturing` (2), `vendor-lock-in` (2), `governed-ai` (2)
