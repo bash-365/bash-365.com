@@ -20,7 +20,7 @@ That describes a growing share of Linux machines: image-based desktops like Stea
 
 ## Why the usual Docker install is the wrong fight
 
-The standard Docker install runs a background service (a daemon) as root and writes to system folders. On an image-based OS that creates three problems:
+The standard Docker install runs a background service (a daemon) as root and writes to system folders. On an image-based operating system that creates three problems:
 
 - **It needs root.** Every install, upgrade and permission fix becomes a ticket to whoever holds the admin password.
 - **It doesn't survive updates.** On SteamOS, the system partition is replaced wholesale on update, so a Docker installed there disappears on the next one.
@@ -79,7 +79,7 @@ short-name-mode = "permissive"
 
 ### 4. Add Docker Compose
 
-`podman compose` hands the work to a Compose program, and the official Docker Compose binary works against the Podman socket. Download it from the [Docker Compose releases page](https://github.com/docker/compose/releases), check it against the published `.sha256` file, and place it in `~/.local/bin/docker-compose`. Your existing `compose.yaml` files then run unchanged with `docker compose up -d`.
+`podman compose` hands the work to a Compose program, and the official Docker Compose binary works against the Podman socket. Download it from the [Docker Compose releases page](https://github.com/docker/compose/releases), check it against the published `.sha256` file, place it in `~/.local/bin/docker-compose`, and make it executable with `chmod +x ~/.local/bin/docker-compose`. Your existing `compose.yaml` files then run unchanged with `docker compose up -d`.
 
 ### 5. Test it
 
