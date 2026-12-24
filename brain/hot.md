@@ -40,6 +40,7 @@ Read this first. It holds the rules, the org repositories, what moved lately and
 
 ## Recent changes
 
+- 2026-12-23 [[.github/instructions/jekyll-theme.instructions|Jekyll Theme Override Instructions]] (rule)
 - 2026-12-16 [[pages/_posts/muses/2026-12-16-the-strange-case-of-dr-jekyll-and-mr-claude|The strange case of Dr. Jekyll and Mr. Claude]] (post)
 - 2026-12-14 [[pages/_about/organization/amr|Amr Abdel-Motaleb]] (about)
 - 2026-12-14 [[about|BASH Consulting]] (page)
@@ -51,7 +52,6 @@ Read this first. It holds the rules, the org repositories, what moved lately and
 - 2026-12-13 [[pages/_toolkit/business|The BASH toolkit for your business]] (toolkit)
 - 2026-11-28 [[pages/sign-in|Sign in]] (doc)
 - 2026-11-26 [[pages/_services/reputation|Reviews and reputation]] (service)
-- 2026-11-24 [[pages/_posts/erp/2026-11-24-the-subledger-that-never-matched-the-ledger|The subledger that never matched the ledger]] (post)
 
 ## Most linked pages
 

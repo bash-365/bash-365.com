@@ -11,7 +11,7 @@ title: Vault health
 
 # Vault health
 
-**1** unresolved link targets, **42** orphan pages, **1** titles shared by more than one page. Fix these where the page lives: `brain/` and `context/` are regenerated. Graph fingerprint `51bf80a4f9aaccbd`.
+**1** unresolved link targets, **41** orphan pages, **1** titles shared by more than one page. Fix these where the page lives: `brain/` and `context/` are regenerated. Graph fingerprint `92137d0da0fc9d9b`.
 
 ## Unresolved links
 
@@ -28,7 +28,7 @@ title: Vault health
 - Repository docs (8): [[SECURITY|Security Policy]], [[_data/loop/runs/README|— the loop's ledger, one file per run]], [[pages/2026-09-10-calibrate-dont-guess|Calibrate, Don't Guess: Running an Enrichment Framework at Full Scale]], [[pages/2026-09-10-enrichment-framework-providers-propose|Providers Propose, Resolution Disposes: Building an Enrichment Framework]], [[pages/2026-09-10-legal-form-is-a-registration-fact|A Legal Form Is a Registration Fact]], [[pages/2026-09-10-open-company-data-master-list|There Is No Company Database. There Is a Spine and Some Satellites.]], [[scripts/features/posthog/README|— server-side PostHog integration]], [[tools/README|bash-365.com tools]]
 - Posts (1): [[pages/_posts/muses/2026-12-16-the-strange-case-of-dr-jekyll-and-mr-claude|The strange case of Dr. Jekyll and Mr. Claude]]
 - Portable prompts (10): [[.github/prompts/article-review.prompt|article review]], [[.github/prompts/code-implementation.prompt|code implementation]], [[.github/prompts/code-refactoring.prompt|code refactoring]], [[.github/prompts/commit-publish.prompt|Commit & Publish — BASH Consultants]], [[.github/prompts/debugging.prompt|debugging]], [[.github/prompts/documentation.prompt|documentation]], [[.github/prompts/prompt-engineering.prompt|prompt engineering]], [[.github/prompts/requirements-analysis.prompt|requirements analysis]], [[.github/prompts/system-design.prompt|system design]], [[.github/prompts/test-generation.prompt|test generation]]
-- Rules agents follow (3): [[.github/instructions/extension.instructions|Extension Development Instructions]], [[.github/instructions/jekyll-theme.instructions|Jekyll Theme Override Instructions]], [[.github/instructions/prompts.instructions|Prompt & Instruction Authoring]]
+- Rules agents follow (2): [[.github/instructions/extension.instructions|Extension Development Instructions]], [[.github/instructions/prompts.instructions|Prompt & Instruction Authoring]]
 - Skills (1): [[.claude/skills/verify-feature/SKILL|verify-feature]]
 
 ## Most repeated titles
