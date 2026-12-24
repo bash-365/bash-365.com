@@ -5,7 +5,7 @@ description: Technical and functional ERP consulting for Denver-area manufacture
 preview: /images/previews/erp-consulting.jpg
 snippet: Plan, configure, and support manufacturing ERP — QAD, Infor, and Oracle — with finance and operations that finally talk to each other.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - ERP Implementation
   - QAD Enterprise Edition

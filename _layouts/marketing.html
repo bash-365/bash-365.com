@@ -1,0 +1,142 @@
+---
+layout: root
+---
+{%- comment -%}
+  Marketing layout — the page a buyer reads before hiring us.
+
+  Used by the services pages, the case studies, /about/, /contact/,
+  /ai-operations/, /privacy/ and /sign-in/. It replaces the theme's `default` layout on
+  those pages, whose documentation chrome (a "Browse docs" sidebar, author and
+  tag metadata, "View source", "Edit on GitHub", reading time) suits the
+  toolkit and the news desk but not a services page. Toolkit docs and posts
+  keep the theme's layouts.
+
+  A declared fork: theme v1.34.0 ships a `marketing` layout generalised from
+  this one, and this file shadows it (see .theme-overrides.yml for why and
+  how to retire it). Styles are in the BASH design layer,
+  assets/css/user-overrides.css (classes prefixed `bash-`).
+
+  Front matter it reads:
+    title, sub-title, description   header copy (description is the fallback lead)
+    preview                         banner image, shown whole beside the title on wide screens
+    preview_alt                     alt text for it (decorative when absent)
+    lastmod                         "Updated" line under the lead
+    industry, outcome               case studies: eyebrow and the outcome summary
+    contact_panel: true             replace the "On this page" rail with contact details
+    toc: false                      drop the "On this page" rail
+{%- endcomment -%}
+{%- assign info = site.data.entity.info -%}
+
+{%- comment -%} Where the page sits: one parent crumb, and the eyebrow above the title. {%- endcomment -%}
+{%- assign parent_label = nil -%}
+{%- assign parent_url = nil -%}
+{%- assign eyebrow = nil -%}
+{%- if page.collection == "services" and page.url != "/services/" -%}
+  {%- assign parent_label = "Services" -%}{%- assign parent_url = "/services/" -%}{%- assign eyebrow = "Service" -%}
+{%- elsif page.collection == "case-studies" and page.url != "/case-studies/" -%}
+  {%- assign parent_label = "Case studies" -%}{%- assign parent_url = "/case-studies/" -%}
+  {%- assign eyebrow = "Case study" -%}
+  {%- if page.industry -%}{%- assign eyebrow = eyebrow | append: " · " | append: page.industry -%}{%- endif -%}
+{%- endif -%}
+
+{%- comment -%} Banner path: stored as /images/... or /assets/images/...; normalise to one /assets prefix. {%- endcomment -%}
+{%- assign banner = nil -%}
+{%- if page.preview -%}
+  {%- if page.preview contains "/assets/" -%}{%- assign banner = page.preview -%}{%- else -%}{%- assign banner = page.preview | prepend: site.public_folder -%}{%- endif -%}
+{%- endif -%}
+
+{%- assign lead = page.sub-title | default: page.description -%}
+{%- assign show_toc = true -%}
+{%- if page.toc == false or page.contact_panel -%}{%- assign show_toc = false -%}{%- endif -%}
+{%- unless content contains "<h2" -%}{%- assign show_toc = false -%}{%- endunless -%}
+{%- assign has_rail = false -%}
+{%- if show_toc or page.contact_panel -%}{%- assign has_rail = true -%}{%- endif -%}
+
+<article class="bash-page">
+  <header class="bash-page-header" data-bs-theme="dark">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb bash-breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          {%- if parent_label %}
+          <li class="breadcrumb-item"><a href="{{ parent_url }}">{{ parent_label }}</a></li>
+          {%- endif %}
+          <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+        </ol>
+      </nav>
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="{% if banner %}col-lg-7{% else %}col-lg-9{% endif %}">
+          {%- if eyebrow %}
+          <p class="bash-eyebrow">{{ eyebrow }}</p>
+          {%- endif %}
+          <h1 class="bash-page-title">{{ page.title }}</h1>
+          {%- if lead %}
+          <p class="bash-page-lead">{{ lead }}</p>
+          {%- endif %}
+          {%- if page.lastmod %}
+          <p class="bash-page-meta">Updated <time datetime="{{ page.lastmod | date_to_xmlschema }}">{{ page.lastmod | date: "%B %-d, %Y" }}</time></p>
+          {%- endif %}
+        </div>
+        {%- if banner %}
+        <div class="col-lg-5 d-none d-lg-block">
+          <img class="bash-page-banner" src="{{ banner | relative_url }}" alt="{{ page.preview_alt | default: '' | escape }}" width="1536" height="1024" decoding="async">
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="container bash-page-body">
+    <div class="row g-4 g-lg-5{% unless has_rail %} justify-content-center{% endunless %}">
+      <div class="{% if has_rail %}col-lg-8{% else %}col-lg-9{% endif %}">
+        {%- if page.outcome %}
+        <div class="bash-outcome">
+          <p class="bash-card-kicker">Outcome</p>
+          <p class="mb-0">{{ page.outcome }}</p>
+        </div>
+        {%- endif %}
+        <div id="page-content" class="bash-prose" tabindex="-1">
+          {{ content }}
+        </div>
+      </div>
+
+      {%- if has_rail %}
+      {%- comment -%} The contact panel is content, so it shows at every width; "On this page"
+           sits after the copy in source order, so on a phone it would only appear
+           once the page had been read. It is a wide-screen aid. {%- endcomment %}
+      <aside class="col-lg-4{% unless page.contact_panel %} d-none d-lg-block{% endunless %}">
+        <div class="bash-rail">
+          {%- if page.contact_panel %}
+          <div class="bash-contact-panel">
+            <h2 class="bash-rail-title">Contact details</h2>
+            <ul class="list-unstyled bash-contact-list mb-0">
+              <li>
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <div><span class="bash-contact-label">Email</span><a href="mailto:{{ info.contact-email }}">{{ info.contact-email }}</a></div>
+              </li>
+              <li>
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <div><span class="bash-contact-label">Phone</span><a href="tel:+1{{ info.contact-phone | remove: '-' }}">{{ info.contact-phone }}</a></div>
+              </li>
+              <li>
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <div><span class="bash-contact-label">Location</span>{{ info.contact-location }}</div>
+              </li>
+              <li>
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <div><span class="bash-contact-label">Privacy</span><a href="/privacy/">How we handle your data</a></div>
+              </li>
+            </ul>
+          </div>
+          {%- else %}
+          <nav id="TableOfContents" class="bash-toc" aria-labelledby="bash-toc-title">
+            <h2 class="bash-rail-title" id="bash-toc-title">On this page</h2>
+            {% include content/toc.html html=content sanitize=true h_min=2 h_max=2 class="list-unstyled mb-0" skip_no_ids=true %}
+          </nav>
+          {%- endif %}
+        </div>
+      </aside>
+      {%- endif %}
+    </div>
+  </div>
+</article>

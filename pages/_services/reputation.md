@@ -5,7 +5,7 @@ description: "Google review management for Denver small businesses: AI reads eac
 preview: /images/previews/reviews-and-reputation.jpg
 snippet: Every Google review read and answered in your voice — AI drafts the reply, a person approves it, and you see what customers keep telling you.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - Google review management
   - Google Business Profile management

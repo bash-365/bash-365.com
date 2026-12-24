@@ -66,7 +66,9 @@ og_image                 : '/assets/images/office.jpg'
 ### Owner Information -------------------------------------------------------------
 
 name                     : &name "Amr"
-email                    : "amr@bash-365.com"
+email                    : "info@bash-365.com"   # public contact address: the theme footer and the news subscribe link read this
+phone                    : "720-352-4641"        # theme footer; keep equal to contact-phone in _data/entity/info.yml
+address                  : "Denver, Colorado"    # theme footer
 contact-email            : "info@bash-365.com"
 description              : >- # this `->` means to ignore newlines until the next variable
   Enterprise-grade IT for small business — cloud, ERP, data, and AI-augmented automation from Denver, Colorado
@@ -598,7 +600,7 @@ defaults:
     scope:
       path: pages/_case-studies
     values:
-      layout: *pages
+      layout: marketing
       collection: case-studies
       author_profile: false
       share: true
@@ -757,6 +759,29 @@ sass:
 # theme                  : "zer0-mistakes-jekyll"
 # remote_theme           : "bamr87/zer0-mistakes"
 theme_skin               : "aqua" # valid skins: "air", "aqua", "dirt", "neon", "mint", "plum", "sunrise"
+
+# The site's own design layer: assets/css/user-overrides.css and
+# assets/js/user-overrides.js, loaded last by the theme (its supported "Layer 3"
+# hook). Both files must exist while this is true — the theme links them
+# unconditionally.
+user_overrides           : true
+
+# Footer "Quick links" column (theme: core/footer.html). Listed here so a buyer
+# finds the services, the proof and the privacy policy from every page.
+footer_quick_links:
+  - label: "Services"
+    url: /services/
+  - label: "Case studies"
+    url: /case-studies/
+  - label: "Toolkit"
+    url: /tools/
+  - label: "News"
+    url: /news/
+  - label: "About"
+    url: /about/
+  - label: "Contact"
+    url: /contact/
+privacy_policy_url       : /privacy/
 
 # style                  : "default" # "default", "dark", "light", "solarized-dark", "solarized-light"
 # remote_style           : "bamr87/zer0-mistakes"

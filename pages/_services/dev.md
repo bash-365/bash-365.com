@@ -5,7 +5,7 @@ description: Custom software, API integrations, and legacy modernization for Den
 preview: /images/previews/software-development.jpg
 snippet: Custom apps, API integrations, and legacy modernization to connect your systems and cut manual work.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - Custom Software Development
   - API Integration

@@ -5,7 +5,7 @@ description: Data warehousing, reporting, and business intelligence for Denver S
 preview: /images/previews/data-and-bi.jpg
 snippet: Turn ERP, accounting, and spreadsheet data into clean dashboards and reports your team can run themselves.
 author: Amr Abdel-Motaleb
-layout: default
+layout: marketing
 keywords:
   - Data Management
   - Business Intelligence
