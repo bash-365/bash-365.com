@@ -47,7 +47,7 @@ name: Content review (weekly)
 
 on:
   schedule:
-    - cron: '37 14 * * 4' # Thursdays 14:37 UTC (~7–8 AM Denver)
+    - cron: '38 14 * * 4' # Thursdays 14:38 UTC (~7–8 AM Denver)
   workflow_dispatch:
     inputs:
       mode:

@@ -15,7 +15,8 @@ part. This script turns them into:
   draft, what a person changed, and what was posted (stdlib only);
 - `assets/images/reputation/*.webp` and the page's preview banner
   `assets/images/previews/reviews-and-reputation.jpg` — cropped and compressed
-  with Pillow (`pip install pillow`; skipped with a note when it is missing).
+  with Pillow (`pip install pillow`). Without it nothing is written, so new data
+  never ships beside old screenshots; `--no-images` writes the data alone.
 
 Nothing is typed by hand: re-run the demo, then this, and commit both.
 
@@ -24,6 +25,7 @@ Nothing is typed by hand: re-run the demo, then this, and commit both.
 
 import argparse
 import difflib
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -50,13 +52,14 @@ SHOTS = {
 
 
 def added_words(draft: str, posted: str) -> str:
-    """What a person inserted into the agent's draft, word for word (empty when they approved it as drafted)."""
+    """What a person inserted into the agent's draft, word for word. Empty when they approved it as drafted, and when
+    they cut or replaced any of it: "added" would then be untrue, so the include compares the two texts and says the
+    wording changed."""
     a, b = draft.split(), posted.split()
-    inserted = []
-    for op, _, _, j1, j2 in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes():
-        if op in ("insert", "replace"):
-            inserted.append(" ".join(b[j1:j2]))
-    return " … ".join(inserted)
+    changes = [c for c in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes() if c[0] != "equal"]
+    if any(op != "insert" for op, *_ in changes):
+        return ""
+    return " … ".join(" ".join(b[j1:j2]) for _, _, _, j1, j2 in changes)
 
 
 def review_row(r: dict) -> dict:
@@ -131,12 +134,13 @@ def build(capture: dict, order: list[str]) -> dict:
     }
 
 
+def has_pillow() -> bool:
+    return importlib.util.find_spec("PIL") is not None
+
+
 def images(evidence: Path) -> None:
-    try:
-        from PIL import Image
-    except ImportError:
-        print("Pillow is not installed: images skipped (pip install pillow)", file=sys.stderr)
-        return
+    from PIL import Image
+
     IMAGES.mkdir(parents=True, exist_ok=True)
     for pattern, (name, box) in SHOTS.items():
         found = sorted(evidence.glob(pattern))
@@ -158,6 +162,9 @@ def main(argv=None) -> int:
     parser.add_argument("--evidence", type=Path, required=True, help="zer0-CMS's test/evidence/reputation-demo[-<scenario>]/")
     parser.add_argument("--no-images", action="store_true", help="write the data only")
     args = parser.parse_args(argv)
+    if not args.no_images and not has_pillow():
+        print("nothing written: the images need Pillow (pip install pillow, or --no-images for the data alone)", file=sys.stderr)
+        return 1
     capture = json.loads((args.evidence / "capture.json").read_text(encoding="utf-8"))
     if not capture.get("simulated"):
         print("refusing: capture.json is not from the simulated demo", file=sys.stderr)

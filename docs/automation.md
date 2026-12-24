@@ -84,7 +84,7 @@ The site's `ai_chat.system_prompt` tells the model to report through `create_git
 
 ### Activating the chat widget
 
-1. **GitHub Actions secret** — `CLAUDE_CODE_OAUTH_TOKEN` (preferred; `claude setup-token`) **or** `ANTHROPIC_API_KEY`. The production deploy job fails closed if neither is set. After OIDC login it runs `az staticwebapp appsettings set` so the value never lives in Bicep or the repo.
+1. **GitHub Actions secret** — `CLAUDE_CODE_OAUTH_TOKEN` (preferred; `claude setup-token`) **or** `ANTHROPIC_API_KEY`. Since 2026-12-19 a missing chat credential no longer blocks a production deploy: the job logs a warning, publishes the site, and leaves the chat's existing Azure app setting unchanged (the chat answers `503` if none is stored there). After OIDC login it runs `az staticwebapp appsettings set` so the value never lives in Bicep or the repo.
 2. **Site config** — `_config.azure.yml` already sets `ai_chat.proxy_ready: true`. Leave `_config.yml` at `false` so GitHub Pages rollback does not show the widget.
 3. **Issue reports (optional)** — add the `CHAT_ISSUES_TOKEN` Actions secret (see above). Without it the chat still works; reports fall back to "email us".
 
@@ -118,7 +118,7 @@ Provisions nothing. Infra is Bicep + `az` in `infra/azure/`. The workflow authen
 | `AZURE_CLIENT_ID` | Entra app from `./infra/azure/bootstrap.sh`. Deploy is skipped when unset. |
 | `AZURE_TENANT_ID` | Same. |
 | `AZURE_SUBSCRIPTION_ID` | Same. |
-| `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | Chat credential. Production deploy fails if both are missing. |
+| `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` | Chat credential. A missing credential warns but does not block the production deploy. |
 | `CHAT_ISSUES_TOKEN` | Optional. Lets the chat file visitor reports as issues. The deploy logs a notice when it is unset. |
 
 Optional repository variables: `AZURE_RESOURCE_GROUP` (default `rg-bash365-prod`), `AZURE_STATIC_WEB_APP_NAME` (default `swa-bash365-prod`).
@@ -155,7 +155,7 @@ History: an earlier version reused issue #26 for every failure. It was red from 
 
 ## Workflow: Content gardener (weekly)
 
-File: `.github/workflows/content-gardener.yml` Schedule: `23 14 * * 1` UTC (Mondays, morning in Denver), plus manual dispatch with an optional topic override. The topic is resolved before the agent starts: the dispatch input, else the first open, unclaimed `write` directive the hub filed here as an `editorial:directive` issue (`scripts/loop/directives.py`; the pull request then opens with `Closes #<n>` and its link is commented on the issue), else the gardener's own gap pick — see [`content-loop.md`](./content-loop.md), "Where the ideas come from".
+File: `.github/workflows/content-gardener.yml` Schedule: `24 14 * * 1` UTC (Mondays, morning in Denver), plus manual dispatch with an optional topic override. The topic is resolved before the agent starts: the dispatch input, else the first open, unclaimed `write` directive the hub filed here as an `editorial:directive` issue (`scripts/loop/directives.py`; the pull request then opens with `Closes #<n>` and its link is commented on the issue), else the gardener's own gap pick — see [`content-loop.md`](./content-loop.md), "Where the ideas come from".
 
 Uses `anthropics/claude-code-action@v1` to draft **one** new blog post per week and open a pull request — it never pushes to `main`. The prompt requires it to:
 
@@ -256,7 +256,7 @@ While @bamr87 protects its posts (X → Settings → Privacy and safety), only i
 
 ## Workflow: Content review (weekly)
 
-File: `.github/workflows/content-review.yml` Schedule: `37 14 * * 4` UTC (Thursdays, morning in Denver), plus manual dispatch with optional `mode` (expand / new / auto) and `focus` inputs. A blank `focus` is resolved before the agent starts to the document named by the first open, unclaimed `refresh` or `fix` directive the hub filed here as an `editorial:directive` issue (`scripts/loop/directives.py`; the pull request then opens with `Closes #<n>`), else the whole corpus.
+File: `.github/workflows/content-review.yml` Schedule: `38 14 * * 4` UTC (Thursdays, morning in Denver), plus manual dispatch with optional `mode` (expand / new / auto) and `focus` inputs. A blank `focus` is resolved before the agent starts to the document named by the first open, unclaimed `refresh` or `fix` directive the hub filed here as an `editorial:directive` issue (`scripts/loop/directives.py`; the pull request then opens with `Closes #<n>`), else the whole corpus.
 
 The content counterpart to the preacher. It adopts the content-curator charter (`.claude/agents/content-curator.md`) and moves the site's content forward by ONE unit each week: it reviews the corpus — starting from the deterministic `scripts/content_inventory.py --focus` shortlist of thin/stale pages — and opens a PR that either **expands** an existing article with more relevant, current information or **writes** a new article filling a real gap. It follows the same editorial authorities as the gardener, gates on `content_lint.py`, and never pushes to `main`.
 
@@ -264,7 +264,7 @@ This complements the **content gardener** (which only drafts brand-new posts): t
 
 ## Workflow: Content loop (daily)
 
-File: `.github/workflows/content-loop.yml` Schedule: `11 14 * * *` UTC (daily, morning in Denver), plus manual dispatch with `mode` (auto / new / improve), `section`, and `dry_run` inputs.
+File: `.github/workflows/content-loop.yml` Schedule: `12 14 * * *` UTC (daily, morning in Denver), plus manual dispatch with `mode` (auto / new / improve), `section`, and `dry_run` inputs.
 
 The activity-driven counterpart to the gardener and the curator, modeled on the lifehacker.dev autopilot. A deterministic planner (`scripts/loop/plan.py`) reads the loop's ledger (`_data/loop/runs/`) and decides one of three things each day: a **new** article is due (every other day), an **improvement** is due (the days between), or the loop should **idle** (nothing due, too many loop PRs awaiting review, or no unspent work to write about — always with the reason in the run summary). Ideas come from the practice's own work: `scripts/loop/signals.py` mines this repository's git history (grouping commits by the `Claude-Session:` trailer, by pull request, or by day; marking AI-assisted work by its `Co-Authored-By: Claude` trailer), the CHANGELOG, the committed AI-session trace (`_data/loop/sessions.jsonl`, fed by the `SessionEnd` hook), and, best-effort, the sister repositories in `_data/loop/sources.yml`. The writer (`.claude/agents/loop-writer.md`, following `.claude/skills/content-loop/SKILL.md`) turns one story into one on-voice piece in the most-overdue section, or expands the page that work made stale, gates it with the repo's scripts, records the run, and opens ONE pull request on a `loop/<run-id>` branch. It never pushes to `main`. Full design: [`content-loop.md`](./content-loop.md).
 
@@ -280,7 +280,7 @@ Opens (and keeps) a pull request from this fork up to the repository it was fork
 
 ## Workflow: The preacher (weekly)
 
-File: `.github/workflows/preacher.yml` Schedule: `42 14 * * 6` UTC (Saturdays, morning in Denver), plus manual dispatch with an optional `focus` lens.
+File: `.github/workflows/preacher.yml` Schedule: `43 14 * * 6` UTC (Saturdays, morning in Denver), plus manual dispatch with an optional `focus` lens.
 
 The reflexive "practice what we preach" enforcer. It runs the deterministic gates (`scripts/doctrine_check.py`, `scripts/content_lint.py`) first, then does an AI judgment pass against the canon, and either opens ONE findings PR listing doctrine violations (Mode A — Issues are disabled on this repository, so the channel is a PR) or — when the repo is clean — mechanizes one recurring AI-review burden into a new check in `doctrine_check.py` and opens a PR (Mode B). It never pushes to `main`. Full canon and design: [`the-preacher.md`](./the-preacher.md). Activate it the same way as the gardener: its kill switch is the `PREACHER_ENABLED` repository variable (`gh variable set PREACHER_ENABLED --body true`; manual dispatch bypasses it), plus a `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` secret (in the `CLAUDE_AUTH_ORDER` order — OAuth first, so the key is passed only when the token is absent); optional `PREACHER_GITHUB_TOKEN`.
 

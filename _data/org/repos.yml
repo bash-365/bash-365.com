@@ -13,15 +13,19 @@
 #                   audited here (the hub's conformance gate owns that).
 #
 # uses: the upstreams a member actually calls (reusable workflows and actions in
-# its .github/workflows/, the theme in _config.yml). It draws the org map.
+# its .github/workflows/, the theme in _config.yml) or vendors (bashos carries
+# amrchy as a git subtree). It draws the org map.
 # There is no bamr87/.github entry: GitHub serves a .github repository's
 # community-health defaults only to repositories of the same owner, so it
-# reaches nothing in the bash-365 organization.
+# reaches nothing in the bash-365 organization. bash-365/.github is a member:
+# it is the organization's own profile and fleet instance.
 #
 # hub_name is the entry's name in the hub registry (bamr87/bamr87
 # _data/projects.yml), so the fleet tools (`tools/fanout.sh --target`,
-# `tools/dash`) can be pointed at it. The hub registry stays the fleet-wide
-# record; this file is the org's own view and says so where the two disagree.
+# `tools/dash`) can be pointed at it. A member with no hub_name has no row
+# there, and the audit names no fanout command for it. The hub registry stays
+# the fleet-wide record; this file is the org's own view and says so where the
+# two disagree.
 #
 # Format: the YAML subset scripts/loop/_lib.py reads (no block scalars, no
 # anchors, no flow maps). Validate: python3 scripts/brain/brain.py repos --check
@@ -71,14 +75,57 @@ repos:
     live_url: "https://apps.bash-365.com/csv-vscode/"
     stack: [typescript, vscode]
     summary: "CSV Grid Editor, a VS Code extension published as bash-365.csv-grid-viewer: a spreadsheet grid over delimited files with filters, SQL queries and re-runnable pipelines."
-    agent_file: CLAUDE.md
-    sources: [CLAUDE.md, README.md, docs/README.md]
+    agent_file: AGENTS.md
+    sources: [AGENTS.md, README.md, docs/README.md]
     uses: [bamr87]
-    # The hub registry still lists this repo as archived and unmaintained (six
-    # commits). The checkout says otherwise: version 1.0.0 on the Marketplace,
-    # docs at apps.bash-365.com, CI and release workflows, merges in 2026-11.
+
+  - name: label-studio
+    repo: bash-365/label-studio
+    role: member
+    branch: main
+    status: active
+    kind: extension
+    hub_name: label-studio
+    live_url: "https://bash-365.github.io/label-studio/"
+    stack: [typescript, vscode]
+    summary: "Label Studio, a VS Code extension (id bash-365.label-studio; the repository was bamr87/zpl-viewer until 2026-12-03): read, preview, create, merge and deploy ZPL II and EPL2 thermal labels, offline except for deployment."
+    agent_file: AGENTS.md
+    sources: [AGENTS.md, README.md, PRD.md, docs/constitution.md]
+    uses: [bamr87]
+    # The hub row has no live_url or docs_url; the docs site above answers.
     # Fix the hub entry in bamr87/bamr87, not here.
-    hub_drift: "hub registry status is archived; the repository is active"
+    hub_drift: "hub registry has no live_url; the documentation site is live"
+
+  - name: bashos
+    repo: bash-365/bashos
+    role: member
+    branch: main
+    status: active
+    kind: runtime
+    hub_name: bashos
+    live_url: null
+    stack: [python, langgraph, opencode, shell]
+    summary: "bashOS, a terminal-first AI runtime: Markdown slash commands routed by a LangGraph kernel onto the OpenCode engine, behind a CLI, a terminal desktop and a GUI. On a machine of its own it is a layer on Amrchy, installed from one ISO."
+    agent_file: AGENTS.md
+    sources: [AGENTS.md, README.md, docs/constitution.md]
+    uses: [bamr87, amrchy]
+
+  - name: ".github"
+    repo: bash-365/.github
+    role: member
+    branch: main
+    status: active
+    kind: control-plane
+    live_url: "https://github.com/bash-365"
+    stack: [yaml, github-actions]
+    summary: "The organization's GitHub profile and its fleet instance of the hub (bamr87/bamr87 ADR 0011): the registry of org repositories the console reads, the settings overlay and the weekly instance check. Edit _data/projects.yml, then regenerate the profile's project list with the hub's tools/dash upgrade."
+    agent_file: README.md
+    sources: [README.md]
+    uses: [bamr87]
+    # No hub_name: the hub registry has no row for this repository (its own
+    # `.github` row is bamr87/.github). The skeleton comes from the hub's
+    # instance kit (templates/instance/), which ships no agent file yet, so
+    # the README is what an agent reads.
 
   - name: bamr87
     repo: bamr87/bamr87
@@ -118,6 +165,19 @@ repos:
     summary: "The content platform that reads this repo's zer0.json contract and runs the LinkedIn and X distribution lanes the site's publish workflows call."
     agent_file: AGENTS.md
     change_here: "The zer0.json contract, the distribution lanes and the doctor check."
+
+  - name: amrchy
+    repo: bamr87/amrchy
+    role: upstream
+    branch: main
+    status: maintenance
+    kind: framework
+    hub_name: amrchy
+    live_url: null
+    stack: [shell, arch-linux]
+    summary: "The maintainer's fork of Omarchy and the framework under the bootable bashOS. bashos carries it as amrchy/, a squashed git subtree (bashos ADR 0005); this repository stays the fork of record and runs the daily upstream sync."
+    agent_file: AGENTS.md
+    change_here: "The framework and its upstream sync. A change made in bashos's amrchy/ goes back here as a pull request (bashos os amrchy push), then returns with bashos os amrchy pull."
 
   - name: README
     repo: bamr87/README

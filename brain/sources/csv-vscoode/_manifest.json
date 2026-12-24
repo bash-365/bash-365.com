@@ -1,7 +1,8 @@
 {
   "branch": "main",
-  "commit": "d71c6e6614cf",
+  "commit": "bf0658761799",
   "copied": [
+    "AGENTS.md",
     "CLAUDE.md",
     "README.md",
     "docs/README.md"
@@ -11,7 +12,7 @@
   },
   "files": {
     ".github/workflows/ci.yml": true,
-    "AGENTS.md": false,
+    "AGENTS.md": true,
     "CLAUDE.md": true,
     "CONTRIBUTING.md": true,
     "LICENSE": true,

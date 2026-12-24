@@ -16,7 +16,11 @@
 # Optional variables: AZURE_RESOURCE_GROUP, AZURE_STATIC_WEB_APP_NAME.
 #
 # Skips deploy when AZURE_CLIENT_ID is unset (bootstrap not done).
-# Fails closed on production when the chat credential is missing.
+# A missing chat credential no longer blocks a production deploy (2026-12-19):
+# the Claude Code OAuth secret was retired fleet-wide, and publishing the static
+# site must not depend on the chat widget. When the secret is absent the deploy
+# leaves the chat's existing Azure app setting untouched, and /api/chat answers
+# 503 if no credential is configured there.
 
 name: Azure Static Web Apps
 
@@ -149,13 +153,12 @@ jobs:
           echo "host=${HOST}" >> "$GITHUB_OUTPUT"
           echo "prefix=https://${HOST%%.*}" >> "$GITHUB_OUTPUT"
 
-      - name: Require chat credential on production
+      - name: Check chat credential on production
         if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           if [ -z "${CLAUDE_CODE_OAUTH_TOKEN}" ]; then
-            echo "Production deploy requires CLAUDE_CODE_OAUTH_TOKEN (chat auth is OAuth only; ANTHROPIC_API_KEY is disabled for now)." >&2
-            exit 1
+            echo "::warning::CLAUDE_CODE_OAUTH_TOKEN is not set; deploying the site anyway and leaving the chat's existing Azure app setting unchanged."
           fi
 
       - name: Install API deps and SWA CLI
@@ -197,6 +200,8 @@ jobs:
             SETTINGS+=("CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}")
           fi
           # ANTHROPIC_API_KEY is no longer pushed (OAuth only for now, 2026-11-15).
+          # When CLAUDE_CODE_OAUTH_TOKEN is absent it is simply not listed, so the
+          # chat keeps whatever credential is already stored in Azure.
           # Optional: without it /api/github/issue answers 503 and the chat
           # tells the visitor to email instead.
           if [ -n "${CHAT_ISSUES_TOKEN}" ]; then
