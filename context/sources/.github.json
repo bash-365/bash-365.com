@@ -1,0 +1,31 @@
+{
+  "copied": [],
+  "default_branch": "main",
+  "facts": {
+    "ci_calls_standard_ci": false,
+    "features": 0,
+    "sdlc": {}
+  },
+  "files": {
+    ".github/sdlc.yml": false,
+    ".github/workflows/ci.yml": false,
+    "AGENTS.md": false,
+    "CLAUDE.md": false,
+    "CONTRIBUTING.md": false,
+    "LICENSE": false,
+    "README.md": true,
+    "SECURITY.md": false,
+    "docs/constitution.md": false,
+    "features/features.yml": false
+  },
+  "fingerprint": "e3b0c44298fc1c14",
+  "head": {
+    "date": "2026-11-28T21:43:16-07:00",
+    "sha": "a0155d6337eaef24a6eaa5b07b35d6d262923332"
+  },
+  "name": ".github",
+  "redacted_lines": 0,
+  "repo": "bash-365/.github",
+  "schema_version": "1.0",
+  "url": "https://github.com/bash-365/.github"
+}

@@ -1,0 +1,15 @@
+{
+  "branch": "main",
+  "change_here": "Layouts, includes, styles and theme bugs. Override locally only through .theme-overrides.yml.",
+  "hub_name": "zer0-mistakes",
+  "kind": "theme",
+  "live_url": "https://zer0-mistakes.com/",
+  "name": "zer0-mistakes",
+  "repo": "bamr87/zer0-mistakes",
+  "role": "upstream",
+  "schema": "org-facts/v1",
+  "status": "active",
+  "summary": "The Jekyll theme bash-365.com renders with (remote_theme). Every deliberate fork is declared in this repo's .theme-overrides.yml.",
+  "trust": "untrusted-third-party",
+  "uses": []
+}
