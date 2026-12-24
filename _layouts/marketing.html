@@ -11,9 +11,10 @@ layout: root
   toolkit and the news desk but not a services page. Toolkit docs and posts
   keep the theme's layouts.
 
-  This file is our own: the theme ships no `marketing` layout, so it shadows
-  nothing and needs no row in .theme-overrides.yml. Styles are in the BASH
-  design layer, assets/css/user-overrides.css (classes prefixed `bash-`).
+  A declared fork: theme v1.34.0 ships a `marketing` layout generalised from
+  this one, and this file shadows it (see .theme-overrides.yml for why and
+  how to retire it). Styles are in the BASH design layer,
+  assets/css/user-overrides.css (classes prefixed `bash-`).
 
   Front matter it reads:
     title, sub-title, description   header copy (description is the fallback lead)
