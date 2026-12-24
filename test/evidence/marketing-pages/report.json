@@ -5,7 +5,7 @@
     "B365-014"
   ],
   "path": "verify/scenarios/marketing-pages.yml",
-  "started": "2026-12-22T21:53:41.029Z",
+  "started": "2026-12-24T03:27:18.902Z",
   "viewports": [
     {
       "name": "desktop",
@@ -17,7 +17,7 @@
           "step": "goto",
           "arg": "/",
           "ok": true,
-          "ms": 767
+          "ms": 810
         },
         {
           "step": "expect",
@@ -25,7 +25,7 @@
             "status": 200
           },
           "ok": true,
-          "ms": 1
+          "ms": 0
         },
         {
           "step": "expect",
@@ -41,7 +41,7 @@
             "visible": ".bash-stats"
           },
           "ok": true,
-          "ms": 1
+          "ms": 2
         },
         {
           "step": "expect",
@@ -66,20 +66,20 @@
             "sw": 1280,
             "cw": 1280
           },
-          "ms": 1
+          "ms": 7
         },
         {
           "step": "screenshot",
           "arg": "home",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-home.png",
-          "ms": 120
+          "ms": 117
         },
         {
           "step": "click",
           "arg": "button[aria-controls=faq-3]",
           "ok": true,
-          "ms": 107
+          "ms": 119
         },
         {
           "step": "expect",
@@ -102,13 +102,13 @@
           "arg": "home-faq-open",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-home-faq-open.png",
-          "ms": 59
+          "ms": 80
         },
         {
           "step": "goto",
           "arg": "/services/erp/",
           "ok": true,
-          "ms": 536
+          "ms": 547
         },
         {
           "step": "expect",
@@ -124,7 +124,7 @@
             "visible": ".bash-page-header h1"
           },
           "ok": true,
-          "ms": 21
+          "ms": 17
         },
         {
           "step": "expect",
@@ -171,7 +171,7 @@
           },
           "ok": true,
           "value": 0,
-          "ms": 3
+          "ms": 6
         },
         {
           "step": "expect",
@@ -183,20 +183,20 @@
             "sw": 1280,
             "cw": 1280
           },
-          "ms": 1
+          "ms": 3
         },
         {
           "step": "screenshot",
           "arg": "service",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-service.png",
-          "ms": 93
+          "ms": 107
         },
         {
           "step": "goto",
           "arg": "/services/reputation/",
           "ok": true,
-          "ms": 539
+          "ms": 541
         },
         {
           "step": "expect",
@@ -212,7 +212,7 @@
             "visible": ".bash-page-header h1"
           },
           "ok": true,
-          "ms": 22
+          "ms": 18
         },
         {
           "step": "expect",
@@ -225,7 +225,7 @@
           },
           "ok": true,
           "value": 1,
-          "ms": 1
+          "ms": 3
         },
         {
           "step": "expect",
@@ -238,7 +238,7 @@
           },
           "ok": true,
           "value": 0,
-          "ms": 1
+          "ms": 2
         },
         {
           "step": "expect",
@@ -246,7 +246,7 @@
             "visible": ".bash-prose [data-reputation-demo]"
           },
           "ok": true,
-          "ms": 2
+          "ms": 4
         },
         {
           "step": "expect",
@@ -258,20 +258,20 @@
             "sw": 1280,
             "cw": 1280
           },
-          "ms": 1
+          "ms": 5
         },
         {
           "step": "screenshot",
           "arg": "reputation",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-reputation.png",
-          "ms": 81
+          "ms": 87
         },
         {
           "step": "goto",
           "arg": "/case-studies/qad-mfgpro-upgrade/",
           "ok": true,
-          "ms": 524
+          "ms": 531
         },
         {
           "step": "expect",
@@ -287,20 +287,20 @@
             "visible": ".bash-outcome"
           },
           "ok": true,
-          "ms": 23
+          "ms": 11
         },
         {
           "step": "screenshot",
           "arg": "case-study",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-case-study.png",
-          "ms": 77
+          "ms": 89
         },
         {
           "step": "goto",
           "arg": "/contact/",
           "ok": true,
-          "ms": 524
+          "ms": 592
         },
         {
           "step": "expect",
@@ -316,7 +316,7 @@
             "visible": ".bash-contact-panel a[href^='mailto:']"
           },
           "ok": true,
-          "ms": 21
+          "ms": 27
         },
         {
           "step": "expect",
@@ -351,13 +351,13 @@
           "arg": "contact",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-contact.png",
-          "ms": 72
+          "ms": 89
         },
         {
           "step": "goto",
           "arg": "/sign-in/",
           "ok": true,
-          "ms": 524
+          "ms": 532
         },
         {
           "step": "expect",
@@ -373,7 +373,7 @@
             "visible": ".bash-page-header h1"
           },
           "ok": true,
-          "ms": 19
+          "ms": 12
         },
         {
           "step": "expect",
@@ -399,7 +399,7 @@
           },
           "ok": true,
           "value": 0,
-          "ms": 1
+          "ms": 0
         },
         {
           "step": "expect",
@@ -418,7 +418,7 @@
           "arg": "sign-in",
           "ok": true,
           "file": "test/evidence/marketing-pages/desktop-sign-in.png",
-          "ms": 65
+          "ms": 78
         }
       ],
       "console_errors": [],
@@ -444,7 +444,7 @@
           "step": "goto",
           "arg": "/",
           "ok": true,
-          "ms": 637
+          "ms": 635
         },
         {
           "step": "expect",
@@ -460,7 +460,7 @@
             "visible": ".bash-hero h1"
           },
           "ok": true,
-          "ms": 25
+          "ms": 19
         },
         {
           "step": "expect",
@@ -468,7 +468,7 @@
             "visible": ".bash-stats"
           },
           "ok": true,
-          "ms": 1
+          "ms": 4
         },
         {
           "step": "expect",
@@ -493,20 +493,20 @@
             "sw": 390,
             "cw": 390
           },
-          "ms": 1
+          "ms": 2
         },
         {
           "step": "screenshot",
           "arg": "home",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-home.png",
-          "ms": 92
+          "ms": 75
         },
         {
           "step": "click",
           "arg": "button[aria-controls=faq-3]",
           "ok": true,
-          "ms": 37
+          "ms": 42
         },
         {
           "step": "expect",
@@ -514,7 +514,7 @@
             "visible": "#faq-3 .accordion-body"
           },
           "ok": true,
-          "ms": 1
+          "ms": 2
         },
         {
           "step": "wait",
@@ -522,20 +522,20 @@
             "ms": 600
           },
           "ok": true,
-          "ms": 601
+          "ms": 602
         },
         {
           "step": "screenshot",
           "arg": "home-faq-open",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-home-faq-open.png",
-          "ms": 25
+          "ms": 49
         },
         {
           "step": "goto",
           "arg": "/services/erp/",
           "ok": true,
-          "ms": 540
+          "ms": 541
         },
         {
           "step": "expect",
@@ -551,7 +551,7 @@
             "visible": ".bash-page-header h1"
           },
           "ok": true,
-          "ms": 21
+          "ms": 10
         },
         {
           "step": "expect",
@@ -559,7 +559,7 @@
             "visible": ".bash-breadcrumb"
           },
           "ok": true,
-          "ms": 2
+          "ms": 1
         },
         {
           "step": "expect",
@@ -572,7 +572,7 @@
           },
           "ok": true,
           "value": 1,
-          "ms": 1
+          "ms": 0
         },
         {
           "step": "expect",
@@ -598,7 +598,7 @@
           },
           "ok": true,
           "value": 0,
-          "ms": 5
+          "ms": 3
         },
         {
           "step": "expect",
@@ -610,20 +610,20 @@
             "sw": 390,
             "cw": 390
           },
-          "ms": 2
+          "ms": 1
         },
         {
           "step": "screenshot",
           "arg": "service",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-service.png",
-          "ms": 65
+          "ms": 63
         },
         {
           "step": "goto",
           "arg": "/services/reputation/",
           "ok": true,
-          "ms": 535
+          "ms": 538
         },
         {
           "step": "expect",
@@ -639,7 +639,7 @@
             "visible": ".bash-page-header h1"
           },
           "ok": true,
-          "ms": 24
+          "ms": 23
         },
         {
           "step": "expect",
@@ -698,7 +698,7 @@
           "step": "goto",
           "arg": "/case-studies/qad-mfgpro-upgrade/",
           "ok": true,
-          "ms": 529
+          "ms": 528
         },
         {
           "step": "expect",
@@ -714,20 +714,20 @@
             "visible": ".bash-outcome"
           },
           "ok": true,
-          "ms": 22
+          "ms": 19
         },
         {
           "step": "screenshot",
           "arg": "case-study",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-case-study.png",
-          "ms": 39
+          "ms": 44
         },
         {
           "step": "goto",
           "arg": "/contact/",
           "ok": true,
-          "ms": 531
+          "ms": 529
         },
         {
           "step": "expect",
@@ -743,7 +743,7 @@
             "visible": ".bash-contact-panel a[href^='mailto:']"
           },
           "ok": true,
-          "ms": 23
+          "ms": 20
         },
         {
           "step": "expect",
@@ -751,7 +751,7 @@
             "visible": ".bash-contact-panel a[href^='tel:']"
           },
           "ok": true,
-          "ms": 2
+          "ms": 1
         },
         {
           "step": "expect",
@@ -763,7 +763,7 @@
             "sw": 390,
             "cw": 390
           },
-          "ms": 1
+          "ms": 2
         },
         {
           "step": "expect",
@@ -778,13 +778,13 @@
           "arg": "contact",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-contact.png",
-          "ms": 46
+          "ms": 31
         },
         {
           "step": "goto",
           "arg": "/sign-in/",
           "ok": true,
-          "ms": 527
+          "ms": 531
         },
         {
           "step": "expect",
@@ -800,7 +800,7 @@
             "visible": ".bash-page-header h1"
           },
           "ok": true,
-          "ms": 11
+          "ms": 21
         },
         {
           "step": "expect",
@@ -838,14 +838,14 @@
             "sw": 390,
             "cw": 390
           },
-          "ms": 1
+          "ms": 2
         },
         {
           "step": "screenshot",
           "arg": "sign-in",
           "ok": true,
           "file": "test/evidence/marketing-pages/mobile-sign-in.png",
-          "ms": 38
+          "ms": 47
         }
       ],
       "console_errors": [],
@@ -863,6 +863,6 @@
     }
   ],
   "ok": true,
-  "finished": "2026-12-22T21:53:50.468Z",
+  "finished": "2026-12-24T03:27:28.635Z",
   "base": "http://127.0.0.1:4143"
 }
