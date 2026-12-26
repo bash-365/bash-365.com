@@ -48,6 +48,10 @@ This last part covers LPIC-1's networking and security topics, 24 of the certifi
 
 In a practice exercise, one machine could not reach another, and the only message was `connect: Invalid argument`. The name was right and the connection was up. Question 3 showed the cause: a leftover rule that discarded traffic to that single address. Restarting the application, the usual first move, would have changed nothing.
 
+![Terminal: a connection test fails with Invalid argument, the name resolves to an address, and the routing table ends with a blackhole rule for that same address](/assets/images/toolkit/lpic-1-network-fault.webp)
+
+*The fault, question by question. The last line of the routing table discards traffic to the address that the name returned. Recorded in [CHUI](https://bash-365.github.io/bashos/chui/), the terminal environment of bashOS.*
+
 The order is worth more than the commands. It means that two people looking at the same fault will find the same answer, and that a ticket can say *questions 1 to 3 pass, 4 fails* instead of *still broken*.
 
 ## Six checks for a server
@@ -62,6 +66,10 @@ The order is worth more than the commands. It means that two people looking at t
 | How people connect | Personal keys, one per person | A shared password cannot be withdrawn from one person |
 
 The fifth check deserves a word. A Linux program can be marked to run with its owner's rights, whoever starts it. Several standard tools need this. A leftover from an old installation does not, and in the practice audit one such program gave an ordinary user administrator rights for as long as it ran.
+
+![Terminal: a search finds one program outside the vendor's folders, its listing is highlighted in red, and running it as an ordinary user reports effective administrator rights](/assets/images/toolkit/lpic-1-borrowed-rights.webp)
+
+*The fifth check in practice. One leftover program is found, and an ordinary user who starts it acts with administrator rights: `euid=0(root)`.*
 
 > Run port scanners only against systems you own or have written permission to test. That applies to your provider's network too.
 

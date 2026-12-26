@@ -45,9 +45,17 @@ Suppose you ask who appears most often in a log of web requests. The command `un
 | Second | 3 (192.0.2.13) | 78 (192.0.2.11) |
 | Third | 3 (192.0.2.13) | 59 (192.0.2.15) |
 
+![Terminal showing the same count twice: without sorting, 4, 3 and 3 with one address repeated, and with sorting, 101, 78 and 59](/assets/images/toolkit/lpic-1-two-tallies.webp)
+
+*Both runs, as they happened. The commands differ by one word, and neither one reports a problem. Recorded in [CHUI](https://bash-365.github.io/bashos/chui/), the terminal environment of bashOS.*
+
 Neither run printed an error. The left column is wrong by a factor of 25, and its second and third rows are the same address, which is the only clue. A reviewer who ties the total back to the number of lines in the file catches it at once. [More on that trap](https://lifehacker.dev/hacks/sort-uniq-count-tally/).
 
 A quieter version: in one practice exercise, two different searches both returned the count 2, and they had matched different lines. **The total tied and the detail did not.** Ask to see the rows.
+
+![Terminal showing two searches: the first matches lines 4 and 6, the second lines 3 and 4, with the matched text in red, and both counts are 2](/assets/images/toolkit/lpic-1-same-count-different-lines.webp)
+
+*The highlighting shows what each search matched: lines 4 and 6 above, lines 3 and 4 below, and a total of 2 for both.*
 
 ## What a dependable script does
 

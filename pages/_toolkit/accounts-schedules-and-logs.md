@@ -66,6 +66,10 @@ The last field is the one that is usually empty. A failed job leaves an error. *
 
 Access to the scheduler is itself a permission. One small file, `/etc/cron.allow`, can name everyone who may use cron. We saw a correct list lock out the very person on it, because the file had been created with permissions so strict that the scheduler could not read it. [The whole story](https://lifehacker.dev/hacks/umask-follows-you-through-sudo/) makes a good case for testing a control after you put it in place.
 
+![Terminal: a user is added to the list of people who may schedule jobs and is refused, because the file's permissions keep the scheduler from reading it. After the permissions are corrected, the user is accepted](/assets/images/toolkit/lpic-1-access-list.webp)
+
+*The control as it was first put in place, the refusal, and the correction. Only the file's permissions changed, not its content. Recorded in [CHUI](https://bash-365.github.io/bashos/chui/), the terminal environment of bashOS.*
+
 ## Logs you can rely on
 
 Four properties turn a log into evidence:

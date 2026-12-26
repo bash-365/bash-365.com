@@ -73,6 +73,10 @@ The open source [LPIC-1 practice course](https://bash-365.github.io/bashos/lpic-
 4. **Watch the order of work.** Do they look before they change something? Do they say what they expect to happen?
 5. **Ask for three sentences at the end**: what was wrong, how they knew, and how to prevent it.
 
+![A practice lab in a terminal: a task with four numbered jobs about a broken network, and below it a check that lists six results in red as missing](/assets/images/toolkit/lpic-1-work-sample.webp)
+
+*What a candidate sees: the task in plain words, and a check that says what is missing and never how to fix it. Recorded in [CHUI](https://bash-365.github.io/bashos/chui/), the terminal environment of bashOS.*
+
 Score it like any control. A result that passes, a method you could follow and a note someone else can use are three separate checks.
 
 > The labs and their solutions are public. Treat a pass as the start of the conversation, and the explanation as the evidence.

@@ -62,6 +62,14 @@ Linux reads a small table, `/etc/fstab`, to decide which disks to attach at star
 
 We tested it on a practice machine running Debian 13. With one wrong disk identifier in the table, the machine waited the default 90 seconds and then stopped in emergency mode, with no remote access. With the option `nofail` and a five-second limit on the same wrong line, it started normally in about eight seconds and recorded the failure in its log. The [step-by-step account](https://lifehacker.dev/hacks/fstab-typo-nofail-findmnt-verify/) includes the way back in.
 
+![Console of a practice server that stopped during startup: a disk timed out, three items that depend on it failed, and the server reports emergency mode and asks for the root password](/assets/images/toolkit/lpic-1-emergency-mode.webp)
+
+*The practice server after a restart with one wrong line. This prompt appears only on the console, so nobody who connects over the network will see it. Routine kernel messages are turned down to keep it readable.*
+
+![Terminal on the same server with the option nofail: startup finished in seconds, the system reports running, and the search for the missing disk's folder returns nothing](/assets/images/toolkit/lpic-1-nofail-start.webp)
+
+*The same wrong line with `nofail`: the server reports `running`, and the red mark at the end is the only sign that the disk is absent. Somebody still has to look.*
+
 The lesson for whoever approves changes:
 
 - **Run the check first.** `findmnt --verify` reported the bad line before any restart.
