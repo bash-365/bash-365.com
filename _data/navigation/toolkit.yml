@@ -48,6 +48,21 @@
     - title: How to review a cloud architecture proposal
       url: /tools/business/reviewing-a-cloud-proposal/
 
+- title: Linux skills
+  url: /tools/business/#linux-skills
+  icon: bi-terminal
+  children:
+    - title: "What LPIC-1 proves, and what it does not"
+      url: /tools/business/what-lpic-1-proves/
+    - title: Servers you can rebuild on purpose
+      url: /tools/business/servers-you-can-rebuild/
+    - title: Scripts your auditor can read
+      url: /tools/business/scripts-your-auditor-can-read/
+    - title: "Accounts, schedules and logs as controls"
+      url: /tools/business/accounts-schedules-and-logs/
+    - title: Network and host checks you can repeat
+      url: /tools/business/network-and-host-checks/
+
 - title: For BASH partners
   url: /tools/partners/
   icon: bi-mortarboard

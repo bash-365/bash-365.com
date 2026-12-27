@@ -20,7 +20,7 @@ tags:
   - toolkit
   - small-business
 landing: true
-lastmod: 2026-12-13T12:00:00.000Z
+lastmod: 2026-12-25T12:00:00.000Z
 permalink: /tools/business/
 ---
 
@@ -28,9 +28,11 @@ These guides are written for the person who runs the business, not an IT departm
 
 New here? Start with [[The small-business IT foundation]], then follow whichever thread is slowing you down.
 
-Planning something bigger, such as a cloud move or a new Enterprise Resource Planning (ERP) system? The white papers at the end of this page are a five-part series, *Enterprise architecture for small business*, written for the owner or chief financial officer who has to approve the design.
+Planning something bigger, such as a cloud move or a new Enterprise Resource Planning (ERP) system? The white papers further down this page are a five-part series, *Enterprise architecture for small business*, written for the owner or chief financial officer who has to approve the design.
 
-{% assign topic_order = "foundations,ai,cloud,erp,fintech,data,dev,strategy,security,whitepapers" | split: "," %}
+Depending on servers that somebody has to look after? *Linux skills for the business that runs on it* is a five-part series that starts with [[What LPIC-1 proves, and what it does not]]. It turns the ten topics of a Linux certification into records, reviews and hands-on tests that a small company can use, with a free practice environment for each.
+
+{% assign topic_order = "foundations,ai,cloud,erp,fintech,data,dev,strategy,security,whitepapers,linux" | split: "," %}
 {% assign track_docs = site.toolkit | where_exp: "d", "d.categories contains 'business'" | where_exp: "d", "d.topic" %}
 {% for topic in topic_order %}
 {% assign in_topic = track_docs | where: "topic", topic | sort: "order" %}
