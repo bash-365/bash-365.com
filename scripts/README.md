@@ -35,6 +35,16 @@ python3 scripts/content_inventory.py --focus  # the thin/stale shortlist for a w
 python3 scripts/content_inventory.py --json   # machine-readable (for the curator)
 ```
 
+### `sites/sites.py`
+
+Copies the public sites of the other org repositories into the built site at deploy, and writes `_data/org/published.yml`, which the `/sites/` directory renders from. See [docs/org-sites.md](../docs/org-sites.md).
+
+```bash
+python3 scripts/sites/sites.py plan      # what is published, and where it goes
+python3 scripts/sites/sites.py check     # the list and the committed data are valid (CI gate)
+python3 scripts/sites/test_sites.py      # offline tests
+```
+
 ### `generate_playbook_data.py`
 
 Generates `_data/playbook.yml` from `.github/prompts/*.prompt.md` and `.github/instructions/*.instructions.md` so Jekyll pages can loop over the prompt library. Standard library only, deterministic output.

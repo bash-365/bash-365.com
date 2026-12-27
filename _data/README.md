@@ -9,7 +9,7 @@ _data/
 ├── README.md           # This file
 ├── entity/             # Entity data (organization, contact info)
 ├── loop/               # The content loop's data: config, sources, ledger (runs/), session trace
-├── org/                # The org brain's data: repos.yml (registry), standard.yml, brain.yml
+├── org/                # The org brain's data: repos.yml (registry), standard.yml, brain.yml; sites.yml and the generated published.yml (docs/org-sites.md)
 └── navigation/         # Navigation configuration files
     ├── README.md       # Navigation schema documentation
     ├── main.yml        # Primary site navigation (navbar)

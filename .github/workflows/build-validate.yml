@@ -23,6 +23,11 @@
 #                     is a warning here, never a failure, so a content PR is
 #                     not blocked on a rebuild; brain-refresh.yml catches up.
 #
+#   5. org-sites    — scripts/sites/sites.py (docs/org-sites.md): the tool's
+#                     tests, then `check`: the list of copied sites and the
+#                     committed directory data are valid. Offline; the copying
+#                     itself runs in azure-swa.yml on every pull request.
+#
 # No deploy steps here — Azure deploy is .github/workflows/azure-swa.yml.
 
 name: Build & validate
@@ -69,6 +74,19 @@ jobs:
 
       - name: Check the brain (data valid, no secrets; staleness warns)
         run: python3 scripts/brain/brain.py check
+
+  org-sites:
+    name: Org sites
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Tool tests
+        run: python3 scripts/sites/test_sites.py
+
+      - name: Check the list and the directory data
+        run: python3 scripts/sites/sites.py check
 
   build-pages:
     name: Build (GitHub Pages stack, remote theme)
@@ -122,6 +140,8 @@ jobs:
           test -s _site-pages/search/index.html
           test -s _site-pages/services/index.html
           test -s _site-pages/contact/index.html
+          test -s _site-pages/sites/index.html
+          grep -q '/arch/sitemap' _site-pages/robots.txt
           # search.json must be valid JSON with the field contract intact
           ruby -rjson -e '
             items = JSON.parse(File.read("_site-pages/search.json"))
@@ -170,6 +190,8 @@ jobs:
           test -s _site-azure/404.html
           test -s _site-azure/llms.txt
           test -s _site-azure/search/index.html
+          test -s _site-azure/sites/index.html
+          grep -q '/arch/sitemap' _site-azure/robots.txt
           ruby -rjson -e '
             items = JSON.parse(File.read("_site-azure/search.json"))
             raise "search.json is empty" if items.empty?

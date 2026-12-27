@@ -15,6 +15,12 @@
 # this repo only) — lets the chat file visitor reports via /api/github/issue.
 # Optional variables: AZURE_RESOURCE_GROUP, AZURE_STATIC_WEB_APP_NAME.
 #
+# The org's other public sites (/arch/, /bashos/, …) are copied into the build
+# by scripts/sites/sites.py (docs/org-sites.md). They change without a push
+# here, so a schedule looks for changes four times a day and deploys only when
+# it finds one. Off switch for the schedule: repo variable
+# ORG_SITES_REFRESH_ENABLED=false.
+#
 # Skips deploy when AZURE_CLIENT_ID is unset (bootstrap not done).
 # A missing chat credential no longer blocks a production deploy (2026-12-19):
 # the Claude Code OAuth secret was retired fleet-wide, and publishing the static
@@ -33,6 +39,8 @@ on:
     types: [opened, synchronize, reopened, closed]
     paths-ignore:
       - 'extension/**'
+  schedule:
+    - cron: '41 1,7,13,19 * * *' # off the hour; deploys only when a copied site changed
   workflow_dispatch:
 
 concurrency:
@@ -64,9 +72,45 @@ jobs:
         run: |
           if [ -n "$AZURE_CLIENT_ID" ]; then echo "configured=true"; else echo "configured=false"; fi >> "$GITHUB_OUTPUT"
 
+  # Reads public pages only, so it gets no secret and no write permission.
+  org-sites:
+    name: Copy the org's sites
+    if: github.event.action != 'closed' && (github.event_name != 'schedule' || vars.ORG_SITES_REFRESH_ENABLED != 'false')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.changed.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Copy every site and refresh the directory data
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # raises the API limit; the script drops private repositories
+        run: |
+          python3 scripts/sites/sites.py mirror --out "$RUNNER_TEMP/org-sites/mirror" --write-data
+          cp _data/org/published.yml "$RUNNER_TEMP/org-sites/published.yml"
+
+      - name: Differs from what www serves?
+        id: changed
+        run: |
+          changed="$(python3 scripts/sites/sites.py changed --out "$RUNNER_TEMP/org-sites/mirror")"
+          echo "changed=${changed}" >> "$GITHUB_OUTPUT"
+          echo "Copied sites changed since the last deploy: ${changed}" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: org-sites
+          path: ${{ runner.temp }}/org-sites
+          retention-days: 3
+
   build:
     name: Build (Azure stack)
-    if: github.event.action != 'closed'
+    needs: org-sites
+    if: github.event.action != 'closed' && (github.event_name != 'schedule' || needs.org-sites.outputs.changed == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container: ruby:3.3
@@ -91,8 +135,29 @@ jobs:
           bundle config set --local jobs 4
           bundle install
 
+      - name: Download the org's sites
+        uses: actions/download-artifact@v8
+        with:
+          name: org-sites
+          path: .sites # Jekyll skips dot folders
+
       - name: Build (gem theme, _config.yml + _config.azure.yml)
-        run: bundle exec jekyll build --trace --config _config.yml,_config.azure.yml --destination _site
+        run: |
+          cp .sites/published.yml _data/org/published.yml
+          bundle exec jekyll build --trace --config _config.yml,_config.azure.yml --destination _site
+
+      - name: Add the org's sites
+        run: |
+          set -eu
+          # A copied site never replaces a page of ours.
+          for dir in .sites/mirror/*/; do
+            name="$(basename "$dir")"
+            if [ "$name" != sites ] && [ -e "_site/$name" ]; then
+              echo "::warning::/$name/ is a page of this site already, so the copied site is left out; give it another path or skip it in _data/org/sites.yml"
+              continue
+            fi
+            cp -R "$dir" _site/
+          done
 
       - name: Sanity-check output
         run: |
@@ -101,6 +166,8 @@ jobs:
           test -s _site/404.html
           test -s _site/search/index.html
           test -s _site/contact/index.html
+          test -s _site/sites/index.html
+          test -s _site/sites/manifest.json
           test -s _site/staticwebapp.config.json
           cp -f staticwebapp.config.json _site/staticwebapp.config.json
 

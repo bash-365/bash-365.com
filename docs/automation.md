@@ -123,6 +123,8 @@ Provisions nothing. Infra is Bicep + `az` in `infra/azure/`. The workflow authen
 
 Optional repository variables: `AZURE_RESOURCE_GROUP` (default `rg-bash365-prod`), `AZURE_STATIC_WEB_APP_NAME` (default `swa-bash365-prod`).
 
+Before the build, the job `org-sites` copies the other public sites of the organization into it, and a schedule repeats that four times a day and deploys when one of them changed: [org-sites.md](org-sites.md).
+
 PRs deploy to a staging environment named `pr<number>` (Free SKU has three slots; closing the PR deletes it). Staging may 503 on `/api/chat`; that is acceptable.
 
 ### One-time bootstrap and DNS cutover

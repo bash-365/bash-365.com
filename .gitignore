@@ -41,6 +41,9 @@ __pycache__/
 # Playwright MCP runtime artifacts (console/page snapshots from agent sessions)
 .playwright-mcp/
 
+# The org's sites, copied at deploy by scripts/sites/sites.py (docs/org-sites.md)
+.sites/
+
 # Generated at build time by _plugins/content_statistics_generator.rb
 _data/content_statistics.yml
 
