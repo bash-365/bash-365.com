@@ -61,8 +61,7 @@ Type the address yourself: [coloradosos.gov](https://www.coloradosos.gov/), then
 Search by ID number or name, then open your record. Read the Summary page before you file anything. Check three things: the status, the **periodic report month**, and whether the address and agent match what you expect. If something changed and you did not change it, stop and call the Secretary of State.
 
 {% comment %}
-SHOT 05: enable once captured; crop out the ID number and both addresses.
-![Business database Summary page for BASH Consulting LLC showing a status of Good Standing and a periodic report month of January](/assets/images/posts/colorado-periodic-report/05-summary-page.png)
+SHOT 05: enable once captured; crop out the ID number and both addresses. ![Business database Summary page for BASH Consulting LLC showing a status of Good Standing and a periodic report month of January](/assets/images/posts/colorado-periodic-report/05-summary-page.png)
 {% endcomment %}
 
 ### 3. Choose File a form, then File a Periodic Report
@@ -70,8 +69,7 @@ SHOT 05: enable once captured; crop out the ID number and both addresses.
 **File a form** is at the bottom of the Summary page. It opens a list called Documents Available for Filing. If the periodic report is not on the list, it has already been filed or the window has not opened.
 
 {% comment %}
-SHOT 06: enable once captured.
-![Documents Available for Filing page with File a Periodic Report in the list](/assets/images/posts/colorado-periodic-report/06-documents-available.png)
+SHOT 06: enable once captured. ![Documents Available for Filing page with File a Periodic Report in the list](/assets/images/posts/colorado-periodic-report/06-documents-available.png)
 {% endcomment %}
 
 The state's own instructions list the same path from start to finish:
@@ -92,8 +90,7 @@ The form arrives with last year's answers. That is convenient, and it is the mai
 | Individual causing delivery | The name and mailing address of whoever is filing |
 
 {% comment %}
-SHOT 07: enable once captured; redact the street addresses and the filer's mailing address.
-![Periodic report form with the principal office, registered agent and email notification sections](/assets/images/posts/colorado-periodic-report/07-report-form.png)
+SHOT 07: enable once captured; redact the street addresses and the filer's mailing address. ![Periodic report form with the principal office, registered agent and email notification sections](/assets/images/posts/colorado-periodic-report/07-report-form.png)
 {% endcomment %}
 
 Changing the agent's details takes longer than confirming them. Since July 2025 an individual agent has to be validated with a Colorado driver's license or ID card number, so do not leave that for the last day.
@@ -105,8 +102,7 @@ The review page is your last chance to select **Edit**. After it come three paym
 ![Colorado fee schedule for business transactions: a periodic report is $25 online, the late filing penalty is $50, and a change to the principal address or registered agent is $10](/assets/images/posts/colorado-periodic-report/03-fee-schedule.png)
 
 {% comment %}
-SHOT 08: enable once captured; redact as in shot 07.
-![Review page for the periodic report with Edit and Next buttons](/assets/images/posts/colorado-periodic-report/08-review-page.png)
+SHOT 08: enable once captured; redact as in shot 07. ![Review page for the periodic report with Edit and Next buttons](/assets/images/posts/colorado-periodic-report/08-review-page.png)
 {% endcomment %}
 
 ### 6. Save the receipt, then verify
@@ -114,8 +110,7 @@ SHOT 08: enable once captured; redact as in shot 07.
 The report is filed only when you see the **Receipt** page. Save it as a PDF with the year's corporate records and code the $25 to licenses and fees. Then go back to the History and Documents page and confirm that the new report appears. The receipt says you paid. The history says the state recorded it.
 
 {% comment %}
-SHOT 09: enable once captured; crop out payment details.
-![Receipt page confirming the 2027 periodic report for BASH Consulting LLC](/assets/images/posts/colorado-periodic-report/09-receipt.png)
+SHOT 09: enable once captured; crop out payment details. ![Receipt page confirming the 2027 periodic report for BASH Consulting LLC](/assets/images/posts/colorado-periodic-report/09-receipt.png)
 {% endcomment %}
 
 ## What the record tells us to fix
