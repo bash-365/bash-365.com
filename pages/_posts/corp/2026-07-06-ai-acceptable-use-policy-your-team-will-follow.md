@@ -9,7 +9,7 @@ draft: false
 categories: [corp, ai]
 tags: [ai-policy, acceptable-use, governance, shadow-it, denver-smb, compliance]
 keywords: [ai acceptable use policy template, small business ai policy, employee chatgpt policy, ai governance smb, shadow ai risk, denver it consultant, hipaa ai policy, ai policy for law firms]
-preview: /images/previews/an-ai-acceptable-use-policy-your-team-will-actuall.png
+preview: /images/previews/an-ai-acceptable-use-policy-your-team-will-actuall.jpg
 ---
 
 Your team is already using artificial intelligence (AI) at work. The only open question is whether they're using it under rules you wrote or rules they improvised. At most 20–100-person businesses we see, the honest answer is the second one — and the policy that fixes it doesn't need to be long. It needs to be followable.

@@ -9,7 +9,7 @@ draft: false
 categories: [tech, ai]
 tags: [prompt-engineering, ai, vscode, agents, automation]
 keywords: [agentic ai workflows, vs code ai extension, prompt files in git, ai code review process, repeatable ai development workflow, small business software development, denver ai consultant]
-preview: /images/previews/from-prompts-to-pipelines-agentic-ai-in-vs-code.png
+preview: /images/previews/from-prompts-to-pipelines-agentic-ai-in-vs-code.jpg
 ---
 
 If your team already uses an artificial intelligence (AI) assistant to explain code or draft a function, you have seen the ceiling: every task starts from a blank chat box, and the quality depends on whoever happens to be typing that day. The next step is turning those one-off prompts into saved, repeatable workflows that run inside the editor your developers already live in.

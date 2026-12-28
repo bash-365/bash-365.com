@@ -9,7 +9,7 @@ draft: false
 categories: [muses]
 tags: [work-life-balance, bash, shell, parenting, productivity, developer-life]
 keywords: [work life balance for developers, job control bash background jobs, context switching cost, running side projects with a toddler, time management for technologists]
-preview: /images/previews/work-play-dev-job-control-for-the-sleep-deprived.png
+preview: /images/previews/work-play-dev-job-control-for-the-sleep-deprived.jpg
 featured: false
 excerpt: "You think your life runs work && play && dev. It actually runs work & play & dev &, until a child process forks into the foreground at nice -20."
 ---

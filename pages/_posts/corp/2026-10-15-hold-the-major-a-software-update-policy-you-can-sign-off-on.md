@@ -10,7 +10,7 @@ draft: false
 categories: [corp]
 tags: [change-management, patch-management, it-governance, vendor-lock-in, risk-management]
 keywords: [software update policy, patch management policy smb, major version upgrade risk, dependabot ignore major versions, change management for small business it]
-preview: /images/previews/hold-the-major-a-software-update-policy-you-can-si.png
+preview: /images/previews/hold-the-major-a-software-update-policy-you-can-si.jpg
 ---
 
 Every business that runs software eventually picks an update policy, usually by accident. Either everything updates automatically and something breaks on a Tuesday, or nothing updates until a security scanner turns the dashboard red. Both are policies. Neither is one you'd sign off on if someone wrote it down.

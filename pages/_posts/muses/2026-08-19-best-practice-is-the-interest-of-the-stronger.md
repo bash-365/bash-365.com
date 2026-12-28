@@ -9,7 +9,7 @@ draft: false
 categories: [muses]
 tags: [strategy, vendor-lock-in, smb, total-cost-of-ownership, denver-smb]
 keywords: [vendor lock-in small business, it best practices for smb, choosing an it consultant denver, evaluating vendor case studies, software exit costs, vendor-neutral it consulting, total cost of ownership software]
-preview: /images/previews/best-practice-is-the-interest-of-the-stronger.png
+preview: /images/previews/best-practice-is-the-interest-of-the-stronger.jpg
 excerpt: "The rules you buy technology by were mostly written by the people selling it. A very old argument explains the trick — and how to sit on the right side of it."
 ---
 

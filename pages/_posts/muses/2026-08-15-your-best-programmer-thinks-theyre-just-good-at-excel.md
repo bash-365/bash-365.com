@@ -10,7 +10,7 @@ draft: false
 categories: [muses]
 tags: [smb, legacy-systems, software-development, accounting, strategy, productivity]
 keywords: [spreadsheet risk small business, excel to database migration, when to replace excel with a database, power query sql skills, business intelligence for smb, month-end close spreadsheet errors, key person risk finance]
-preview: /images/previews/your-best-programmer-thinks-they-re-just-good-at-e.png
+preview: /images/previews/your-best-programmer-thinks-they-re-just-good-at-e.jpg
 featured: false
 excerpt: "The most fluent programmer in your company may have never opened a terminal — they maintain a workbook with eleven tabs and a formula your quarter depends on."
 ---

@@ -9,7 +9,7 @@ draft: false
 categories: [tech]
 tags: [mfa, phishing, security, identity, smb]
 keywords: [phishing-resistant mfa, mfa push bombing, passkeys for business, fido2 security key rollout, mfa fatigue attack, number matching mfa, denver it consulting, microsoft 365 mfa]
-preview: /images/previews/how-to-roll-out-phishing-resistant-mfa.png
+preview: /images/previews/how-to-roll-out-phishing-resistant-mfa.jpg
 ---
 
 Your team enabled multi-factor authentication (MFA) last year, checked the box on the cyber-insurance form, and moved on. Then an employee's phone lit up with twenty login approval prompts at 11 p.m. — not because anyone was trying to log in from home, but because an attacker already had the password and was betting someone would tap "approve" just to make the notifications stop.

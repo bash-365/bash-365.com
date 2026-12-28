@@ -10,7 +10,7 @@ draft: false
 categories: [corp]
 tags: [erp-implementation, quickbooks, total-cost-of-ownership, multi-entity, month-end-close, vendor-lock-in]
 keywords: [quickbooks to erp migration, when to leave quickbooks, erp total cost of ownership, quickbooks to netsuite migration cost, multi-entity consolidation, month-end close time, cost of staying on quickbooks]
-preview: /images/previews/when-the-numbers-say-it-s-time-to-leave-quickbooks.png
+preview: /images/previews/when-the-numbers-say-it-s-time-to-leave-quickbooks.jpg
 ---
 
 Nobody leaves QuickBooks because they dislike it. They leave because the spreadsheet that patches its gaps has quietly become the real accounting system — and one month, reconciling that spreadsheet costs more than the migration would have.

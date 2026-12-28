@@ -9,7 +9,7 @@ draft: false
 categories: [corp]
 tags: [cyber-insurance, security, mfa, edr, backups, offboarding, denver-smb]
 keywords: [cyber insurance renewal checklist, cyber insurance mfa requirement, edr requirement cyber insurance, small business cyber insurance premium, backup requirements cyber insurance, employee offboarding security, denver managed it services]
-preview: /images/previews/what-your-cyber-insurance-renewal-will-ask-about-t.png
+preview: /images/previews/what-your-cyber-insurance-renewal-will-ask-about-t.jpg
 ---
 
 The cyber insurance renewal application that lands in your inbox this year is longer than the one you signed last year, and the difference isn't paperwork inflation. Carriers have learned exactly which missing controls turn a phishing email into a six-figure ransomware claim, and they now ask about each one directly.

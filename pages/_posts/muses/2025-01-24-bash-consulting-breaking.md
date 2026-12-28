@@ -10,7 +10,7 @@ featured: false
 categories: [muses]
 tags: [esg, accounting, sustainability, compliance, smb, quickbooks]
 keywords: [esg accounting smb, esg reporting for small business, sec climate disclosure smb, california sb 253 sb 261, ghg protocol scope 1 2 3, quickbooks esg tracking, supplier esg questionnaire, denver smb sustainability reporting]
-preview: /images/previews/if-a-press-release-about-ethical-capitalism-wrote-.png
+preview: /images/previews/if-a-press-release-about-ethical-capitalism-wrote-.jpg
 ---
 
 ## For immediate release

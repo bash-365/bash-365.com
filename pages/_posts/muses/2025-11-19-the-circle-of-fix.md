@@ -11,7 +11,7 @@ tags: [software-development, outsourcing, agile, devops-culture, project-managem
 featured: false
 keywords: [why software bugs keep coming back, regression testing for small business, software outsourcing quality problems, requirements and acceptance criteria, continuous integration for small teams, software project ownership, cost of fixing bugs late]
 excerpt: "We outsource the patch, they outsource the blame, and the wheel turns again — requirements, ownership, and automated tests are what stop it."
-preview: /images/previews/the-circle-of-fix-how-to-escape-the-bug-rework-loo.png
+preview: /images/previews/the-circle-of-fix-how-to-escape-the-bug-rework-loo.jpg
 ---
 
 ## The circle of fix

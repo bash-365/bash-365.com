@@ -9,7 +9,7 @@ draft: false
 categories: [tech, ai]
 tags: [prompt-engineering, ai, automation, smb]
 keywords: [prompt engineering for business, ai prompt guardrails, natural language to sql, ai output validation, small business ai automation, denver ai consultant, prompt versioning]
-preview: /images/previews/prompts-are-the-new-command-line.png
+preview: /images/previews/prompts-are-the-new-command-line.jpg
 ---
 
 For most of the last forty years, getting real work out of a computer meant learning its syntax. `grep`, `awk`, `SELECT … JOIN`, an Excel formula three screens long — the people who knew the incantations got leverage; everyone else filed a ticket and waited. That syntax tax is a big reason small and medium businesses (SMBs) ended up paying enterprise prices for basic automation: the work was simple, but only a specialist could phrase it.

@@ -9,7 +9,7 @@ draft: false
 categories: [erp]
 tags: [erp-implementation, change-management, business-systems, organizational-dynamics, denver-smb]
 keywords: [erp implementation change management, why erp projects fail, spreadsheet to erp migration, denver erp consultant, erp requirements gathering, erp user adoption, erp phased rollout, erp go-live checklist]
-preview: /images/previews/erp-survivor-episode-1-alliance-of-the-spreadsheet.png
+preview: /images/previews/erp-survivor-episode-1-alliance-of-the-spreadsheet.jpg
 featured: true
 excerpt: "Retiring a wall of spreadsheets for one ERP system is a people problem long before it is a software problem. Episode 1, where the lessons arrive at the commercial breaks."
 ---

@@ -9,7 +9,7 @@ draft: false
 categories: [erp]
 tags: [erp-implementation, change-management, chart-of-accounts, segregation-of-duties, denver-smb]
 keywords: [chart of accounts design, erp chart of accounts, general ledger dimensions, segregation of duties small business, chart of accounts cleanup, erp implementation controls, denver erp consultant, month-end close controls]
-preview: /images/previews/erp-survivor-episode-2-the-great-chart-of-accounts.png
+preview: /images/previews/erp-survivor-episode-2-the-great-chart-of-accounts.jpg
 excerpt: "The Alliance of the Spreadsheet People wanted the new system to keep every project code they'd ever created. Episode 2, where the chart of accounts becomes the season's real battlefield."
 ---
 

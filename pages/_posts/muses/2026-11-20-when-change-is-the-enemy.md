@@ -10,7 +10,7 @@ draft: false
 categories: [muses]
 tags: [erp, make-vs-buy, vendor-lock-in, ai-coding-agents, smb, denver-smb]
 keywords: [vendor lock-in software, make versus buy software, ERP switching costs, AI coding agents, Denver IT consultant, custom vs commercial software, third-party software support, SMB ERP migration]
-preview: /images/previews/when-change-is-the-enemy.png
+preview: /images/previews/when-change-is-the-enemy.jpg
 excerpt: "Change is the point of engineering, until the software isn't yours. Then every release is someone else's operations decision landing on your desk, and the people closest to the pain have the least say."
 ---
 

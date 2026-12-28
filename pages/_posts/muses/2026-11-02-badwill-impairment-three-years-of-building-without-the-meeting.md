@@ -10,7 +10,7 @@ draft: false
 categories: [muses]
 tags: [badwill-impairment, governed-ai, agentic-ai, open-source, enterprise-software, continuous-integration, small-business]
 keywords: [build enterprise software without a large IT department, governed AI software development, AI agents pull requests human approval, SEC EDGAR financial data app, legal research AI with a local model, Django Wagtail CMS with AI review, CSV editor inside VS Code, control plane for many GitHub repositories, goodwill impairment versus badwill]
-preview: /images/previews/badwill-impairment-three-years-of-building-without.png
+preview: /images/previews/badwill-impairment-three-years-of-building-without.jpg
 excerpt: "Three years ago I missed a meeting about the cash flow imperative. I was not invited. Here is the ledger of what got built instead, line by line, with the entries that are still plans booked as plans."
 ---
 

@@ -9,7 +9,7 @@ draft: false
 categories: [tech, ai]
 tags: [agentic-ai, cli, terminal, sysadmin, devops, automation, bash, future-of-work]
 keywords: [ai in the terminal, agentic cli coding agents 2026, claude code gemini cli codex cli, future of sysadmin work ai, how to use ai in the command line, ai native operating system]
-preview: /images/previews/bashos-the-new-command-line-operating-system.png
+preview: /images/previews/bashos-the-new-command-line-operating-system.jpg
 featured: false
 excerpt: "The command line is becoming an operating system that schedules, remembers, and acts — here's how to direct terminal agents instead of being replaced by them."
 ---

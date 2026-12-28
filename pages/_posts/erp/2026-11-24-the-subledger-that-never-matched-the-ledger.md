@@ -11,7 +11,7 @@ draft: false
 categories: [erp]
 tags: [erp-implementation, segregation-of-duties, change-management, automation, smb]
 keywords: [month-end reconciliation, subledger to general ledger reconciliation, approval workflow controls, segregation of duties small business, reconciliation cadence, controller close checklist, Denver ERP consultant]
-preview: /images/previews/the-subledger-that-never-matched-the-ledger.png
+preview: /images/previews/the-subledger-that-never-matched-the-ledger.jpg
 ---
 
 *A conference room, 4:50 on a Thursday. A whiteboard reads "SUBLEDGER" on the left and "LEDGER" on the right. Only one of them has anything under it.*

@@ -10,7 +10,7 @@ draft: false
 categories: [erp, ai]
 tags: [erp, customizations, ai, grok-bot, governance, upgrades, vendor-lock-in, smb]
 keywords: [ERP customizations, AI agents ERP, Grok Bot customizations, Business Central customization, NetSuite customization strategy, ERP upgrade risk, Denver ERP consultant, fit-to-standard vs customize]
-preview: /images/previews/erp-customizations-should-be-the-default.png
+preview: /images/previews/erp-customizations-should-be-the-default.jpg
 ---
 
 For twenty years, "customization" was the word that made Enterprise Resource Planning (ERP) vendors clear their throats and implementation partners reach for the change-order form. The business wanted the system to match how work actually ran. The vendor wanted "fit to standard." Both sides were defending a real interest. Both sides turned the word into a fight.
