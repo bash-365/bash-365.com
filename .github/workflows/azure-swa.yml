@@ -171,6 +171,27 @@ jobs:
           test -s _site/staticwebapp.config.json
           cp -f staticwebapp.config.json _site/staticwebapp.config.json
 
+      - name: Size against Azure's limit
+        run: |
+          set -eu
+          limit=250 # MiB for one environment on the Free plan
+          size="$(find _site -type f -printf '%s\n' | awk '{ n += $1 } END { printf "%d", n / 1048576 + 1 }')"
+          {
+            echo "### Site size: ${size} of ${limit} MiB"
+            echo
+            echo '| MiB | Folder |'
+            echo '| ---: | --- |'
+            find _site -mindepth 2 -type f -printf '%s %P\n' |
+              awk '{ split($2, p, "/"); n[p[1]] += $1 } END { for (d in n) printf "| %.1f | %s |\n", n[d] / 1048576, d }' |
+              sort -t'|' -k2 -rn | head -12
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$size" -gt "$limit" ]; then
+            echo "::error::The site is ${size} MiB and Azure takes ${limit}. See docs/org-sites.md for what to cut."
+            exit 1
+          elif [ "$size" -gt $((limit * 9 / 10)) ]; then
+            echo "::warning::The site is ${size} of ${limit} MiB. See docs/org-sites.md for what to cut."
+          fi
+
       - name: Upload site artifact
         uses: actions/upload-artifact@v7
         with:

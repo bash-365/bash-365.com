@@ -15,7 +15,7 @@ Number 0003 is left to the open pull request #115.
 
 The deploy workflow copies each site **as published**, by crawling it, into a folder with the same path on www. Addresses of copied sites are rewritten to www in links, canonical tags, sitemaps and agent files; prose is left alone. Nothing copied is committed. A public org repository that switches on GitHub Pages is copied without a change here.
 
-This publishes `/arch/bash-365-com/`, arch's own site about this repository, which shows its internal documents and drafts as pages. PRD FR2 keeps those files out of the Jekyll build. They are public on GitHub and on `bash-365.github.io` already; whether they belong on this domain is the maintainer's call in the review of this change. The other choice is to leave that part out.
+This publishes `/arch/bash-365-com/`, arch's own site about this repository, which shows its internal documents and drafts as pages. PRD FR2 keeps those files out of the Jekyll build. They are public on GitHub and on `bash-365.github.io` already, and the maintainer confirmed on 2026-12-28 that arch is included whole.
 
 ## Consequences
 

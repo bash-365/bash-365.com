@@ -38,6 +38,19 @@ To publish a change at once, run the *Azure Static Web Apps* workflow by hand.
 
 Every case is a warning in the workflow run; none stops a deploy of the main site.
 
+## Keeping the site under 250 MB
+
+The `build` job writes the size of the site, by folder, into its run summary. It warns above 225 MiB and stops above 250, where Azure refuses the site anyway. On 2026-12-28 the site was 207 MiB: 155 of our own, almost all of it images, and 52 of copies.
+
+What would save the most, measured on copies of the images that day:
+
+| Change | Saves |
+| --- | --- |
+| Post and page banners (`assets/images/previews/`, 71 PNG files) as JPEG at the same size, quality 85. WebP would save 70, but not every social network shows WebP in a link preview | 64 MiB |
+| Leave out the images that no page uses, such as `red-rocks.jpg` and `header-image-dev-profile-*`: `exclude` in `_config.yml`, or delete them | 27 MiB |
+| Resize the photos that pages do use to 1,536 pixels wide; some are over 7,000 | about 10 MiB |
+| One Mermaid script for all of arch instead of one in each site inside it (a change in bamr87/arch) | 5 MiB |
+
 ## Changing it
 
 ```bash
