@@ -19,10 +19,7 @@ keywords:
   - BASH architecture
 ---
 {%- comment -%}
-  Renders from two files, so nothing here is kept by hand:
-  _data/navigation/main.yml (the main site) and _data/org/published.yml
-  (the project sites and repositories, written by scripts/sites/sites.py at
-  every deploy). See docs/org-sites.md.
+Renders from two files, so nothing here is kept by hand: _data/navigation/main.yml (the main site) and _data/org/published.yml (the project sites and repositories, written by scripts/sites/sites.py at every deploy). See docs/org-sites.md.
 {%- endcomment -%}
 {%- assign org = site.data.org.published -%}
 
