@@ -56,12 +56,13 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [B365-011](features/features.yml) | Google reviews: replies drafted by AI, approved by a person, and chosen reviews on the homepage | partial | [`_includes/google-reviews.html`](_includes/google-reviews.html) · [`docs/google-reviews.md`](docs/google-reviews.md) | TBD |
 | [B365-012](features/features.yml) | Reviews and reputation: a service page with a recorded, interactive demo of AI-drafted, person-approved review replies | shipped | route `/services/reputation/` · [`docs/google-reviews.md`](docs/google-reviews.md) | TBD |
 | [B365-014](features/features.yml) | Marketing layout and design layer for the buyer-facing pages | shipped | [`_layouts/marketing.html`](_layouts/marketing.html) · [`.github/instructions/jekyll-theme.instructions.md`](.github/instructions/jekyll-theme.instructions.md) | TBD |
+| [B365-015](features/features.yml) | Every public site of the organization on www, with one directory | shipped | route `/sites/` · [`docs/org-sites.md`](docs/org-sites.md) | TBD |
 
 **Requirement → feature trace**
 
 | Requirement | Features |
 | --- | --- |
-| TBD | B365-001, B365-004, B365-005, B365-008, B365-013, B365-011, B365-012, B365-014 |
+| TBD | B365-001, B365-004, B365-005, B365-008, B365-013, B365-011, B365-012, B365-014, B365-015 |
 | NFR2 | B365-002 |
 | FR1 | B365-003 |
 | FR3 | B365-006 |

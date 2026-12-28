@@ -6,6 +6,6 @@ preview: /images/previews/sitemap.jpg
 slug: sitemap
 ---
 
-This is where you can find all the pages on the site.
+This is where you can find all the pages on the site. For the project sites beside it, see [every BASH site](/sites/).
 
 {% include content/sitemap.html %}

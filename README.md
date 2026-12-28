@@ -89,7 +89,7 @@ api/                   Azure Functions app (AI chat proxy)
 infra/azure/           Bicep + az bootstrap/cutover for Static Web Apps
 scripts/               Preview-image generator, content linter, playbook data, the brain engine
 brain/                 The org brain: notes, snapshots of the other org repos, generated layer
-_data/org/             The org registry, the agent-readiness standard, the brain config
+_data/org/             The org registry, the agent-readiness standard, the brain config, the copied org sites
 extension/             VS Code extension (independent sub-project)
 .github/               AI-agent instructions, prompt library, workflows
 docs/                  Internal operations docs (excluded from the build)

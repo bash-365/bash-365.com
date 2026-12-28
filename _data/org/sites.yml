@@ -1,0 +1,58 @@
+# =============================================================================
+# _data/org/sites.yml — the organization's public sites, and where www shows them
+# -----------------------------------------------------------------------------
+# scripts/sites/sites.py copies each site below, as its repository publishes it,
+# into www.bash-365.com at every deploy (docs/org-sites.md). The /sites/ page,
+# robots.txt and the site search list what it copied.
+#
+#   source   where the repository publishes the site (GitHub Pages)
+#   path     the folder on www. It has to equal the path of `source`: these
+#            sites link to themselves from the root, as in /arch/assets/…
+#   title, summary   how /sites/ presents it, in the house style
+#   seeds    optional: files that no page of the site links to
+#
+# discover: a public repository of the organization that has GitHub Pages
+# switched on and is not listed here is copied too, to /<repository>/, with its
+# GitHub description. List it here to give it better words, or under `skip` to
+# keep it off www.
+#
+# Validate: python3 scripts/sites/sites.py check
+# =============================================================================
+
+schema: org-sites/v1
+org: bash-365
+home: https://www.bash-365.com
+discover: true
+
+skip:
+  - bash-365/bash-365.com
+  - bash-365/bash-365-apex
+
+sites:
+  - name: arch
+    repo: bash-365/arch
+    source: https://bash-365.github.io/arch/
+    path: /arch/
+    title: Architecture
+    summary: "How everything we build in the open fits together: a drawing of the whole organization, then the design, documents and decisions of each repository."
+
+  - name: bashos
+    repo: bash-365/bashos
+    source: https://bash-365.github.io/bashos/
+    path: /bashos/
+    title: bashOS
+    summary: "An artificial intelligence (AI) runtime that lives in the terminal: how to start, the desktop, the security model, and a free course for the LPIC-1 Linux exams."
+
+  - name: csv-vscode
+    repo: bash-365/csv-vscoode
+    source: https://apps.bash-365.com/csv-vscode/
+    path: /csv-vscode/
+    title: CSV Grid Editor
+    summary: "A spreadsheet grid for comma-separated (CSV) and tab-separated files inside VS Code, with filters, SQL queries and cleanup steps you can run again next month."
+
+  - name: label-studio
+    repo: bash-365/label-studio
+    source: https://bash-365.github.io/label-studio/
+    path: /label-studio/
+    title: Label Studio
+    summary: "Read, preview, create and print thermal labels in the ZPL II and EPL2 printer languages from VS Code, without a connection to the internet."

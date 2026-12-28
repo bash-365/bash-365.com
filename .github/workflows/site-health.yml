@@ -67,8 +67,16 @@ jobs:
       - name: Install gems
         run: bundle install --jobs 4
 
+      # /sites/ links into the org's copied sites, so the check needs them too.
+      - name: Copy the org's sites
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/sites/sites.py mirror --out "$RUNNER_TEMP/org-sites" --write-data
+
       - name: Build site (github-pages gem + remote_theme)
-        run: bundle exec jekyll build --trace
+        run: |
+          bundle exec jekyll build --trace
+          cp -R "$RUNNER_TEMP/org-sites/." _site/
 
       - name: Content lint (warn-only)
         run: |
@@ -89,8 +97,12 @@ jobs:
       - name: Link check built site (internal only)
         # The pinned theme emits tag/archive navigation and fragment-only
         # filters, but this site does not publish those archive routes.
+        # The copied sites are there to be linked to; their own pages are
+        # checked by their own repositories.
         run: |
+          copied="$(ls "$RUNNER_TEMP/org-sites" | grep -vx sites | paste -sd'|')"
           bundle exec htmlproofer _site \
+            --ignore-files "/^_site\/(${copied})\//" \
             --checks Links \
             --disable-external \
             --allow-hash-href \

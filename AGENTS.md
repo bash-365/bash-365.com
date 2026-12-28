@@ -44,6 +44,9 @@ python3 scripts/brain/brain.py --self-test
 python3 scripts/brain/brain.py check     # registry + standard valid, no secrets; warns when stale
 python3 scripts/brain/brain.py build     # regenerate brain/generated/ after changing a source
 
+# The org's other public sites, copied into www at deploy (docs/org-sites.md)
+python3 scripts/sites/test_sites.py && python3 scripts/sites/sites.py check
+
 # Extension
 cd extension && npm install && npm run lint && npm run compile && npm test
 
@@ -63,7 +66,7 @@ git switch -c docs/<slug> && git push -u origin HEAD && gh pr create --fill
 | `_data/` | Site data (entity, navigation, taxonomy, characters, the content loop) and `org/`, the org registry, standard and brain config |
 | `_layouts/`, `_includes/`, `_plugins/`, `assets/` | Site-local overrides of the remote theme, our own `marketing` layout, local plugins (dev only), static assets and the design layer (`assets/css/user-overrides.css`) |
 | `brain/` | The org brain: `notes/` (hand-written), `sources/` (other org repos' snapshots), `generated/` and `graph.json` (generated) |
-| `scripts/` | Content linter, doctrine check, the content loop (`loop/`), the brain (`brain/`), preview images, publishing helpers |
+| `scripts/` | Content linter, doctrine check, the content loop (`loop/`), the brain (`brain/`), the copied org sites (`sites/`), preview images, publishing helpers |
 | `extension/` | Prompt Orchestrator (independent sub-project) |
 | `api/`, `infra/azure/` | Azure Functions chat proxy; Bicep and bootstrap for Static Web Apps |
 | `docs/` | Operations docs, the constitution, amendments and ADRs (excluded from the build) |
@@ -112,7 +115,7 @@ Read from the top; the deeper layers auto-load or are pulled in on demand.
 - **Minimal, surgical changes.** Match the surrounding style; do not refactor adjacent code or restructure the remote theme.
 - **Governed content.** Customer-facing copy obeys `content-style.instructions.md` and `brand.instructions.md`: no banned phrases, acronyms expanded on first use, sentence-case headings, one H1, `description` 120–155 characters with no trailing period, one CTA. **Enact, don't announce:** never name a piece's own creative device in reader-facing text. The final polish pass on any content is done with Opus 4.8.
 - **Deterministic-first.** If a step can be a script, it is a script (`scripts/`); spend the model where judgment is needed.
-- **Never:** invent metrics, client names, logos or certifications (describe what frameworks require; never claim BASH is certified); commit secrets (refuse literal `ghp_*`, `sk-*`, `AKIA*`; keys live server-side in `api/` or Azure app settings); hand-edit generated files (`_data/playbook.yml`, tool tables, `brain/generated/`, the PRD feature-catalog block); commit `_site/`, `node_modules/`, `vendor/` or `.playwright-mcp/`; mix site and extension changes in one commit.
+- **Never:** invent metrics, client names, logos or certifications (describe what frameworks require; never claim BASH is certified); commit secrets (refuse literal `ghp_*`, `sk-*`, `AKIA*`; keys live server-side in `api/` or Azure app settings); hand-edit generated files (`_data/playbook.yml`, `_data/org/published.yml`, tool tables, `brain/generated/`, the PRD feature-catalog block); commit `_site/`, `node_modules/`, `vendor/` or `.playwright-mcp/`; mix site and extension changes in one commit.
 
 **Obsidian wikilinks (a repeated foot-gun).** Internal cross-links use `[[Page Title]]`, resolved client-side in production. Use the pipeless form only: kramdown turns `[[a|b]]` into a table; reword instead of aliasing. The wiki index covers collection docs and pages with an `.html` `output_ext`, not root-level pages (`tools.md`, `ai-operations.md`): link those with a normal Markdown link. Full detail: the `wikilinks` skill.
 
