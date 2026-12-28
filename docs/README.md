@@ -11,6 +11,7 @@ Human docs beyond the README, one topic per file. Start with the root [`README.m
 | [`google-reviews.md`](google-reviews.md) | How BASH Consulting's Google Business Profile is run: zer0-CMS's reputation app syncs the profile and its reviews, its reputation agent reads each new review and drafts a reply, a person approves every reply… |
 | [`domains-and-email.md`](domains-and-email.md) | This page documents the BASH domain portfolio and email architecture in the Microsoft 365 tenant, including the 2026-08 MX outage and its standing… |
 | [`linkedin-api-application.md`](linkedin-api-application.md) | The text we submit for the LinkedIn Developer application. |
+| [`periodic-report-runbook.md`](periodic-report-runbook.md) | How BASH files its yearly Colorado periodic report, and which screens to capture and redact for the public walkthrough. |
 | [`preacher-findings.md`](preacher-findings.md) | Deterministic gates: python3 scripts/doctrine_check.py → PASS (0 errors, 0 warnings, 1 registered check over 82 files). |
 | [`preview-images.md`](preview-images.md) | How the AI-generated banner images for posts and section pages work, and the rules that keep frontmatter, filenames, and the generator in sync. |
 | [`sign-in.md`](sign-in.md) | How a visitor gets from bash-365.com into an application on the hosted platform, and how to open the page for the first one. |
