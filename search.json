@@ -8,7 +8,8 @@ sitemap: false
   (assets/js/search-modal.js) and the /search/ results page (pages/search.md).
   Field contract per item: title, url, description, content, collection,
   date, categories, tags. Emits root pages plus the posts, services,
-  case_studies, and about collections; skips drafts, sitemap:false pages,
+  case_studies, and about collections, then the pages of the org's project
+  sites (_data/org/published.yml); skips drafts, sitemap:false pages,
   the 404 page, and internal /about/settings|site/ configuration pages.
 {%- endcomment -%}
 {%- assign items = "" | split: "" -%}
@@ -44,5 +45,26 @@ sitemap: false
     "tags": {{ item.tags | default: empty | jsonify }}
   }
   {%- assign first = false -%}
+{%- endfor -%}
+{%- comment -%} The pages of the project sites copied into this one (docs/org-sites.md). {%- endcomment -%}
+{%- for s in site.data.org.published.sites -%}
+  {%- unless s.copied -%}{%- continue -%}{%- endunless -%}
+  {%- assign site_pages = site.data.org.published.pages | where: "site", s.name -%}
+  {%- assign site_parts = site.data.org.published.sections | where: "site", s.name -%}
+  {%- assign site_pages = site_pages | concat: site_parts -%}
+  {%- for p in site_pages -%}
+  {%- unless first -%},{%- endunless -%}
+  {
+    "title": {{ p.title | append: " (" | append: s.title | append: ")" | jsonify }},
+    "url": {{ p.path | relative_url | jsonify }},
+    "description": {{ p.description | jsonify }},
+    "content": {{ p.description | jsonify }},
+    "collection": "sites",
+    "date": "",
+    "categories": [],
+    "tags": []
+  }
+  {%- assign first = false -%}
+  {%- endfor -%}
 {%- endfor %}
 ]

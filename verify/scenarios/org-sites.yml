@@ -1,0 +1,28 @@
+# =============================================================================
+# verify/scenarios/org-sites.yml — a USER SCENARIO (scenario/v1)
+# =============================================================================
+# kit: verify v0.1.0. Step reference: verify/scenarios/smoke-home.yml.
+#
+# Someone looks for a BASH tool: open the directory of every site, read the map,
+# open the page list of one project and find a repository. The copied sites
+# themselves exist only after a deploy (docs/org-sites.md), so this scenario
+# stays on the directory page.
+# =============================================================================
+id: org-sites
+feature: B365-015
+title: "One page maps every BASH site"
+description: "A visitor opens the directory, sees the main site and each project site on the map, opens a project's page list, and finds every public repository."
+viewports: [desktop, mobile]
+steps:
+  - goto: /sites/
+  - expect: { status: 200 }
+  - expect: { visible: ".bash-page-header h1" }
+  - expect: { count: { selector: "h1", min: 1, max: 1 } }
+  - expect: { visible: ".bash-tree a[href='/arch/']" }
+  - expect: { count: { selector: ".bash-site", min: 4 } }
+  - expect: { count: { selector: ".bash-repos tbody tr", min: 11 } }
+  - expect: { no_horizontal_scroll: true }
+  - screenshot: directory
+  - click: ".bash-site details summary"
+  - expect: { visible: ".bash-site details[open] a" }
+  - screenshot: directory-open

@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /robots.txt
+sitemap: false
+---
+Sitemap: {{ site.url }}/sitemap.xml
+{%- comment -%} The project sites copied into this one keep their own sitemaps (docs/org-sites.md). {%- endcomment -%}
+{%- for s in site.data.org.published.sites %}{% if s.copied and s.sitemap != "" %}
+Sitemap: {{ site.url }}{{ s.sitemap }}
+{%- endif %}{% endfor %}

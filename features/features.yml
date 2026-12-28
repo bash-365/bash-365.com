@@ -162,3 +162,16 @@ features:
     verified:
       date: 2026-12-22
       by: agent
+  - id: B365-015
+    title: "Every public site of the organization on www, with one directory"
+    description: "Each deploy copies the sites that the other org repositories publish on GitHub Pages (arch, bashos, csv-vscoode, label-studio) into the same path on www, and four scheduled checks a day deploy again when one changed. A public org repository that switches on GitHub Pages is added by itself; a source that is down keeps its last copy. `/sites/` draws the map: the main site, each project site with its pages, and every public repository. The site search and `robots.txt` include the copied pages"
+    implemented: true
+    status: shipped
+    prd: [TBD]
+    surface: ui
+    link: "/sites/"
+    docs: "docs/org-sites.md"
+    tests:
+      - scripts/sites/test_sites.py
+    scenarios:
+      - verify/scenarios/org-sites.yml

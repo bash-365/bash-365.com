@@ -72,6 +72,9 @@
     - title: Sitemap
       url: /about/sitemap/
       icon: bi-diagram-2
+    - title: Every BASH Site
+      url: /sites/
+      icon: bi-diagram-3
 
 - title: Contact
   url: /contact/

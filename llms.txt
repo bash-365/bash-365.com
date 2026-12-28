@@ -35,6 +35,8 @@ Site: https://www.bash-365.com
 - News and articles: https://www.bash-365.com/news/
 - Tools and self-service utilities: https://www.bash-365.com/tools/
 - How the practice uses AI internally: https://www.bash-365.com/ai-operations/
+- Every BASH site, project documentation and public repository: https://www.bash-365.com/sites/
+- Architecture of every repository, for agents: https://www.bash-365.com/arch/llms.txt
 - Site search: https://www.bash-365.com/search/
 - Machine-readable content index: https://www.bash-365.com/search.json
 
