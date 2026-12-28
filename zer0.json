@@ -66,7 +66,7 @@
         { "name": "tags", "type": "tags", "required": true },
         { "name": "keywords", "type": "list" },
         { "name": "excerpt", "type": "string" },
-        { "name": "preview", "type": "image", "required": true, "isPreviewImage": true, "description": "Short form: /images/previews/<slug>.png (docs/preview-images.md)." },
+        { "name": "preview", "type": "image", "required": true, "isPreviewImage": true, "description": "Short form: /images/previews/<slug>.jpg (docs/preview-images.md)." },
         { "name": "featured", "type": "boolean" },
         { "name": "permalink", "type": "string" }
       ]

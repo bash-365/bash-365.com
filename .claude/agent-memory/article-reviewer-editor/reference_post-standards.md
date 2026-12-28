@@ -25,7 +25,7 @@ Standards for `pages/_posts/<section>/` (corp, erp, muses, tech). Authoritative 
 - `categories` flow-style lowercase; primary must equal the subfolder; `ai` is the only sanctioned secondary.
 - `tags` 3–8, flow-style kebab-case, topics not audiences. Drop tags that restate the category (e.g. `corporate-strategy` on a `corp` post). Site tag inventory lives in `_data/taxonomy.yml` under `tags.common` plus the tags already in use across posts.
 - `keywords` 5–10 real search phrases, flow-style; frequently missing on older posts.
-- `preview:` names a file that must ALREADY EXIST at `assets/images/previews/<slug>.png` — the frontmatter string being correctly derived is not enough. Check the file on disk every review; regenerate with `scripts/generate-preview-images.sh`. Two 2026-09 posts shipped with the field right and the asset missing (broken Open Graph card + banner).
+- `preview:` names a file that must ALREADY EXIST at `assets/images/previews/<slug>.jpg` — the frontmatter string being correctly derived is not enough. Check the file on disk every review; regenerate with `scripts/generate-preview-images.sh`. Two 2026-09 posts shipped with the field right and the asset missing (broken Open Graph card + banner).
 
 **House capitalization of acronym expansions** (counted across `pages/`, 2026-09-14): `Enterprise Resource Planning (ERP)` is Title Case and dominant 22:4 — match it. `customer relationship management (CRM)` (5:1) and `artificial intelligence (AI)` (20:5) are lowercase. `Software as a service (SaaS)`, `Structured Query Language (SQL)`, `Visual Basic for Applications (VBA)`, `business intelligence (BI)`, `application programming interface (API)`, `profit and loss (P&L)` follow ordinary sentence rules.
 

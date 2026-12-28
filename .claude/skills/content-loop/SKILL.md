@@ -123,7 +123,7 @@ draft: false
 categories: [tech]
 tags: [ai, automation, smb]
 keywords: [five to ten real search phrases]
-preview: /images/previews/<slug>.png
+preview: /images/previews/<slug>.jpg
 ---
 ```
 

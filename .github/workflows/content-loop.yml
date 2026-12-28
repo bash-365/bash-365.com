@@ -311,7 +311,7 @@ jobs:
           git fetch origin "$BRANCH" && git checkout "$BRANCH"
           ./scripts/generate-preview-images.sh --file "$FILE"
           if git status --porcelain assets/images/previews | grep -q .; then
-            git add assets/images/previews
+            git add assets/images/previews "$FILE"   # the generator writes the banner's path into front matter
             git commit -m "content(posts): preview image for the loop's new post"
             git push origin "HEAD:refs/heads/$BRANCH"
             echo "preview image committed to $BRANCH"

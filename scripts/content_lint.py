@@ -69,6 +69,9 @@ SUSPECT_PATTERNS = [
     ("empower (must name who + to do what)", re.compile(r"\bempower(?:s|ed|ing|ment)?\b", re.I)),
 ]
 
+# A preview banner saved as JPEG at quality 85 is 100 to 400 KB; the same picture as PNG is 1 MB or more.
+PREVIEW_MAX_BYTES = 500_000
+
 POST_REQUIRED_FIELDS = [
     "title",
     "description",
@@ -379,6 +382,11 @@ def check_file(root: Path, path: Path) -> list:
                 f"preview image {preview} is not in assets{preview}: generate it before merging "
                 f"(scripts/generate-preview-images.sh --file {rel}, docs/preview-images.md)",
                 fm_line("preview")))
+        elif preview and (root / "assets" / preview.lstrip("/")).stat().st_size > PREVIEW_MAX_BYTES:
+            findings.append(Finding(
+                rel, "warning", "PREVIEW_SIZE",
+                f"preview image {preview} is over {PREVIEW_MAX_BYTES // 1000} KB: save it as JPEG at quality 85 "
+                "(docs/preview-images.md)", fm_line("preview")))
 
         layout = str(data.get("layout", ""))
         if layout and layout not in ("article", "news"):
@@ -454,7 +462,7 @@ lastmod: 2026-07-06T12:00:00.000Z
 draft: false
 categories: [erp, migration]
 tags: [quickbooks, erp, smb]
-preview: /images/previews/a-quickbooks-migration-playbook-for-denver-distri.png
+preview: /images/previews/a-quickbooks-migration-playbook-for-denver-distri.jpg
 ---
 
 ## Why this matters
@@ -510,9 +518,9 @@ def run_self_test() -> int:
     failures = []
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        banner = root / "assets/images/previews/a-quickbooks-migration-playbook-for-denver-distri.png"
+        banner = root / "assets/images/previews/a-quickbooks-migration-playbook-for-denver-distri.jpg"
         banner.parent.mkdir(parents=True, exist_ok=True)
-        banner.write_bytes(b"\x89PNG")  # the good fixture's preview is on disk
+        banner.write_bytes(b"\xff\xd8\xff")  # the good fixture's preview is on disk
         for rel, content, expected, forbidden in SELF_TEST_CASES:
             target = root / rel
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -546,6 +554,13 @@ def run_self_test() -> int:
         good_errors = [f for f in check_file(root, good) if f.level == "error"]
         if good_errors:
             failures.append(f"good fixture raised errors: {[str(f) for f in good_errors]}")
+
+        # ... until its banner is too heavy to serve: a warning, never an error
+        if any(f.code == "PREVIEW_SIZE" for f in check_file(root, good)):
+            failures.append("good fixture: a small preview image was reported as too large")
+        banner.write_bytes(b"\x89PNG" + bytes(PREVIEW_MAX_BYTES))
+        if [f.level for f in check_file(root, good) if f.code == "PREVIEW_SIZE"] != ["warning"]:
+            failures.append("good fixture with a heavy banner: PREVIEW_SIZE warning not raised")
 
         # ... until its banner is not on disk: every post carries its own preview image
         banner.unlink()

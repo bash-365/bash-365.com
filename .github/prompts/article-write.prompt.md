@@ -43,7 +43,7 @@ lastmod: YYYY-MM-DDTHH:MM:SS.000Z
 draft: false
 categories: [<Category>]
 tags: [<tag1>, <tag2>]
-preview: /images/previews/<slug>.png
+preview: /images/previews/<slug>.jpg
 ---
 ```
 
@@ -77,10 +77,10 @@ Before returning the draft, self-check:
 
 ### 5. Preview image placeholder
 
-Do **not** generate an image. Reference `/images/previews/<slug>.png` in frontmatter and add a single TODO comment near the top of the body:
+Do **not** generate an image. Reference `/images/previews/<slug>.jpg` in frontmatter and add a single TODO comment near the top of the body:
 
 ```markdown
-<!-- TODO: add preview image at /images/previews/<slug>.png (1200×630) -->
+<!-- TODO: add preview image at /images/previews/<slug>.jpg (1200×630) -->
 ```
 
 ### 6. Output
