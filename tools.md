@@ -4,7 +4,7 @@ sub-title: Deep-dive guides and training for small businesses and the consultant
 description: The BASH toolkit — DIY guides for small businesses and advanced technical training for IT consultants, across cloud, ERP, data, finance, AI, and security
 excerpt: A two-track library — plain-English DIY guides for small businesses, and deep technical training for the consultants who build these systems.
 layout: default
-preview: /assets/images/previews/from-prompts-to-pipelines-agentic-ai-in-vs-code.png
+preview: /assets/images/previews/from-prompts-to-pipelines-agentic-ai-in-vs-code.jpg
 sidebar:
   nav: toolkit
 keywords:

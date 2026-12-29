@@ -10,7 +10,7 @@ draft: false
 categories: [erp, ai]
 tags: [audit-trail, internal-controls, ai, financial-close, compliance, segregation-of-duties]
 keywords: [ai audit trail financial systems, ai internal controls, logging ai in accounting, coso framework ai controls, audit evidence for ai tools, ai month-end close, segregation of duties ai, denver accounting systems consultant]
-preview: /images/previews/the-ai-audit-trail-log-prompts-like-journal-entrie.png
+preview: /images/previews/the-ai-audit-trail-log-prompts-like-journal-entrie.jpg
 ---
 
 No controller would post a journal entry with no date, no preparer, no source document, and no approval. Yet that's exactly what an unlogged artificial intelligence (AI) step in a financial workflow is — an action inside your accounting process that nobody signed for.

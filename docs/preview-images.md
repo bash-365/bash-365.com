@@ -30,9 +30,9 @@ The image filename is derived from the post's `title:`, not its file path:
 3. Strip leading and trailing `-`.
 4. Truncate to 50 characters (a trailing `-` left by truncation is kept).
 
-Example: `"bashos: the new command-line operating system"` → `bashos-the-new-command-line-operating-system.png`.
+Example: `"bashos: the new command-line operating system"` → `bashos-the-new-command-line-operating-system.jpg`.
 
-The extension is the image's real format: OpenAI renders are `.png`, xAI Grok Imagine renders are `.jpg`. The generator writes whichever it saved into front matter.
+Every banner is a JPEG at quality 85, named `<slug>.jpg`. A painted picture is several times smaller that way than as PNG with no visible difference: on 2026-12-28 the 39 PNG banners went from 68.0 to 8.9 MiB at the same dimensions. The shell generator asks OpenAI for JPEG and converts what any other provider sends (sips on macOS, ImageMagick or Pillow elsewhere). The gem engine may still save an OpenAI render as `.png`: convert it before you commit. `scripts/content_lint.py` warns about a banner over 500 KB (`PREVIEW_SIZE`), which is what a PNG looks like.
 
 Because the filename comes from the title, **changing a title orphans its image**. Regenerate previews only after titles are final, and if you retitle a published piece, regenerate (or rename) its preview in the same change.
 
@@ -41,10 +41,10 @@ Because the filename comes from the title, **changing a title orphans its image*
 Use the short form in frontmatter:
 
 ```yaml
-preview: /images/previews/<slug>.png
+preview: /images/previews/<slug>.jpg
 ```
 
-The build auto-prefixes `/assets` (the `assets_prefix` / `auto_prefix` keys in `_config.yml`), so `/images/previews/foo.png` resolves to `assets/images/previews/foo.png`. Do not write `/assets/images/previews/...` in frontmatter — both work at render time, but the short form is the house convention and what the generator writes back.
+The build auto-prefixes `/assets` (the `assets_prefix` / `auto_prefix` keys in `_config.yml`), so `/images/previews/foo.jpg` resolves to `assets/images/previews/foo.jpg`. Do not write `/assets/images/previews/...` in frontmatter — both work at render time, but the short form is the house convention and what the generator writes back.
 
 ## Running the generator
 
@@ -140,7 +140,7 @@ The generator resolves a credential in this order and stops at the first hit:
 
 ### Painting
 
-Model, aspect ratio, resolution, and quality come from `_config.yml` (`xai_model`, `xai_aspect_ratio`, `xai_resolution`, `xai_quality`; defaults `grok-imagine-image-2.0`, `3:2`, `1k`, `medium`) or the matching `XAI_IMAGE_MODEL`, `XAI_IMAGE_ASPECT`, `XAI_IMAGE_RESOLUTION`, and `XAI_IMAGE_QUALITY` environment variables. Imagine returns JPEG; the generator converts it to a real PNG (sips on macOS, ImageMagick or Pillow elsewhere) so `<slug>.png` stays an honest filename and nothing downstream changes.
+Model, aspect ratio, resolution, and quality come from `_config.yml` (`xai_model`, `xai_aspect_ratio`, `xai_resolution`, `xai_quality`; defaults `grok-imagine-image-2.0`, `3:2`, `1k`, `medium`) or the matching `XAI_IMAGE_MODEL`, `XAI_IMAGE_ASPECT`, `XAI_IMAGE_RESOLUTION`, and `XAI_IMAGE_QUALITY` environment variables. Imagine returns JPEG, which is saved as it arrives.
 
 ```bash
 ./scripts/generate-preview-images.sh --provider xai --collection posts

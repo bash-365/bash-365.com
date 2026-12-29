@@ -9,7 +9,7 @@ draft: false
 categories: [muses, ai]
 tags: [ai, governed-ai, jekyll, static-sites, open-source, education, engagement]
 keywords: [Jekyll static site generator, Claude AI writing, static versus generative, education entertainment engagement, open source engagement, AI drafts with human review, Denver IT consultant]
-preview: /images/previews/the-strange-case-of-dr-jekyll-and-mr-claude.png
+preview: /images/previews/the-strange-case-of-dr-jekyll-and-mr-claude.jpg
 excerpt: "Jekyll is memory: what was written, kept exactly. Claude is imagination: what could be written, in endless supply. The Victorians would have called these two halves of one man a tragedy. We get to call them a stack."
 ---
 

@@ -50,7 +50,7 @@ lastmod: YYYY-MM-DDTHH:MM:SS.000Z
 draft: false
 categories: [tech, ai]         # lowercase flow-style; primary = subfolder, 'ai' only sanctioned secondary
 tags: [tag1, tag2]             # lowercase kebab-case flow-style list, 3-8 tags
-preview: /images/previews/<slug>.png
+preview: /images/previews/<slug>.jpg
 ---
 ```
 

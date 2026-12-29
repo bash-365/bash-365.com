@@ -43,7 +43,7 @@ flowchart TB
     RES["<b>1 · Resolve</b><br/>CLI flag → environment → _config.yml → default<br/>then global → collection → section"]
     PRM["<b>2 · Compose</b><br/>title + description + categories<br/>+ first 500 characters of the body<br/>+ style + modifiers + the no-text rule"]
     REN["<b>3 · Render</b><br/>openai · xai · stability · local"]
-    WRT["<b>4 · Write</b><br/>assets/images/previews/&lt;slug&gt;.png<br/>and preview: back into front matter"]
+    WRT["<b>4 · Write</b><br/>assets/images/previews/&lt;slug&gt;.jpg<br/>and preview: back into front matter"]
     SRV["<b>5 · Serve</b><br/>cards · article hero · og:image · twitter:image"]
     HUM(["Human review<br/>before commit"])
 
@@ -167,7 +167,7 @@ Four renderers ship. The provider is a config key and a `--provider` flag, and t
 | Provider | Endpoint | Credential | Notes |
 |---|---|---|---|
 | `openai` | `/v1/images/generations` | `OPENAI_API_KEY` | The default. Honors `size` and `quality`. See the [image generation guide](https://platform.openai.com/docs/guides/image-generation) |
-| `xai` | `/v1/images/generations` | Subscription sign-in, key last | [xAI Imagine](https://docs.x.ai/docs/guides/image-generations); returns JPEG, converted to PNG |
+| `xai` | `/v1/images/generations` | Subscription sign-in, key last | [xAI Imagine](https://docs.x.ai/docs/guides/image-generations); returns JPEG |
 | `stability` | Stable Diffusion XL | `STABILITY_API_KEY` | Square output only |
 | `local` | none | none | A stub that writes the prompt to a text file, for testing the plumbing |
 
@@ -185,13 +185,13 @@ The filename comes from the **title**, not the file path. Lowercase it, replace 
 
 ```text
 "Frankenstein's ERP: the monster you already own"
-  → frankenstein-s-erp-the-monster-you-already-own.png
+  → frankenstein-s-erp-the-monster-you-already-own.jpg
 ```
 
 The generator writes the image to `assets/images/previews/` and stamps the **short form** into front matter:
 
 ```yaml
-preview: /images/previews/frankenstein-s-erp-the-monster-you-already-own.png
+preview: /images/previews/frankenstein-s-erp-the-monster-you-already-own.jpg
 ```
 
 The `/assets` prefix is added back at render time from `assets_prefix`, so both forms resolve. The short form is the house convention and the one the generator writes; matching it keeps a whole-repo search meaningful.
@@ -230,7 +230,7 @@ The commands, in the order a normal week uses them:
 ./scripts/generate-preview-images.sh --provider xai --collection posts
 ```
 
-A few operational facts. Runs are parallel at four workers by default, tunable with `--parallel` or `MAX_PARALLEL`; one collection run therefore beats a shell loop over single files, which pays process startup each time and never engages the pool. `--force` is what regenerates an image that already exists, and pairing it with `--file` rather than running it site-wide is a deliberate habit, because each render is billed per image and a whole-site repaint is a budget decision rather than a keystroke. `--enhance` sends an existing image back for improvement through the OpenAI edit endpoint and backs the original up to `<name>_pre-enhance.png`, which is git-ignored.
+A few operational facts. Runs are parallel at four workers by default, tunable with `--parallel` or `MAX_PARALLEL`; one collection run therefore beats a shell loop over single files, which pays process startup each time and never engages the pool. `--force` is what regenerates an image that already exists, and pairing it with `--file` rather than running it site-wide is a deliberate habit, because each render is billed per image and a whole-site repaint is a budget decision rather than a keystroke. `--enhance` sends an existing image back for improvement through the OpenAI edit endpoint and backs the original up beside it with `_pre-enhance` in the name, which is git-ignored.
 
 The governing discipline is the order of operations: **write, review, finalize the title, then generate.** Titles are load-bearing for filenames, so generating before a title is settled produces orphans. And every image is looked at by a person before it is committed — for lettering artifacts, for whether it actually depicts the subject, and for whether it belongs to the same site as its neighbors.
 

@@ -10,7 +10,7 @@ draft: false
 categories: [muses]
 tags: [legacy-systems, strategy, systems-thinking, change-management, smb, denver-smb]
 keywords: [legacy system modernization small business, knowledge transfer before retirement, key person risk it systems, legacy erp migration, cobol skills shortage, documenting legacy systems, technical debt small business, denver it consulting]
-preview: /images/previews/your-business-runs-on-relics-and-their-makers-have.png
+preview: /images/previews/your-business-runs-on-relics-and-their-makers-have.jpg
 featured: false
 excerpt: "An information system stops being technology the day it goes live and starts being an artifact — and the people who can read it are retiring."
 ---

@@ -10,7 +10,7 @@ draft: false
 categories: [tech, ai]
 tags: [mcp, ai, integration, automation, guardrails, back-office]
 keywords: [model context protocol explained, mcp for small business, connect ai to file share, ai ticketing system integration, ai quickbooks export analysis, ai guardrails smb, denver ai consulting]
-preview: /images/previews/mcp-for-the-back-office.png
+preview: /images/previews/mcp-for-the-back-office.jpg
 ---
 
 The artificial intelligence (AI) assistant your team uses every day can't see the systems your business actually runs on. So people copy out of the ticketing system, paste into the chat window, copy the answer back out, and reformat it. Copy-paste has quietly become your integration layer — and it's slow, error-prone, and invisible to any audit.

@@ -22,7 +22,7 @@ Review the provided article(s) against the repository's own standards, which ove
    - `description` 120–155 characters, one sentence, no trailing period, primary keyword included naturally.
    - `date` and `lastmod` in ISO-8601 with milliseconds (`YYYY-MM-DDTHH:MM:SS.000Z`); `lastmod` bumped on edit, `date` never bumped.
    - `categories` and `tags` are lowercase flow-style lists. Primary category = subfolder (`corp`, `erp`, `muses`, `tech`); `ai` is the only sanctioned secondary.
-   - `preview: /images/previews/<slug>.png` where `<slug>` derives from the title (lowercase, non-alphanumeric runs → `-`, truncated to 50 chars). Short-form path, not `/assets/...`.
+   - `preview: /images/previews/<slug>.jpg` where `<slug>` derives from the title (lowercase, non-alphanumeric runs → `-`, truncated to 50 chars). Short-form path, not `/assets/...`.
    - Filename `YYYY-MM-DD-kebab-title.md` with date matching `date:`.
 
 2. **Structure and formatting**

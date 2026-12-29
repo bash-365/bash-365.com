@@ -10,7 +10,7 @@ draft: false
 categories: [muses]
 tags: [open-source, manufacturing, linux, edge-computing, erp-implementation, vendor-lock-in, total-cost-of-ownership, agentic-ai]
 keywords: [open source ERP for manufacturing, manufacturing ERP on premise vs cloud, ERPNext manufacturing, Odoo Community manufacturing, OPC UA ERP integration, MQTT Sparkplug ERP, cloud egress cost manufacturing, AI coding agents for ERP customization, Denver manufacturing ERP consultant]
-preview: /images/previews/the-future-of-manufacturing-erp-is-a-linux-distrib.png
+preview: /images/previews/the-future-of-manufacturing-erp-is-a-linux-distrib.jpg
 excerpt: "Linux won by shipping one shared core in many distributions. Manufacturing ERP is heading the same way, because the shop floor sits on the plant's side of the internet connection, and AI coding agents make open code easier to own."
 ---
 

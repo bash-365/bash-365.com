@@ -10,7 +10,7 @@ draft: false
 categories: [muses]
 tags: [strategy, smb, internal-controls, segregation-of-duties, shadow-it, accounting, denver-smb]
 keywords: [it governance for small business, fractional it leadership, it as a business function, saas spend management, shadow it small business, it general controls, ai spend governance, denver it consulting]
-preview: /images/previews/it-is-the-new-finance-department.png
+preview: /images/previews/it-is-the-new-finance-department.jpg
 featured: false
 excerpt: "Finance earned its seat by being the one department that could see the whole company at once — and that job is quietly changing hands."
 ---

@@ -10,7 +10,7 @@ draft: false
 categories: [muses]
 tags: [open-source, manufacturing, linux, erp-implementation, vendor-lock-in, edge-computing, agentic-ai]
 keywords: [open source ERP operating system, manufacturing ERP Linux distribution, SteamOS for manufacturing, ERP and PLC integration, OPC UA ERP, soft PLC on Linux, ERP customizations as packages, legacy ERP data migration, Denver manufacturing ERP consultant]
-preview: /images/previews/manufacturing-erp-will-ship-as-an-operating-system.png
+preview: /images/previews/manufacturing-erp-will-ship-as-an-operating-system.jpg
 excerpt: "Steam spent years as an app on somebody else's operating system. Then Valve shipped the operating system. Manufacturing ERP is at the same fork, because a system that talks to machines, schedules the floor, and can stop a line is already doing an operating system's job."
 ---
 

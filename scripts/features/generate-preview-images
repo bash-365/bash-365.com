@@ -207,7 +207,8 @@ ENHANCE_PROMPT=""
 ENHANCE_MODEL="${ENHANCE_MODEL:-gpt-image-2}"
 ENHANCE_QUALITY="${ENHANCE_QUALITY:-auto}"
 ENHANCE_FIDELITY="${ENHANCE_FIDELITY:-high}"
-ENHANCE_FORMAT="${ENHANCE_FORMAT:-png}"
+ENHANCE_FORMAT="${ENHANCE_FORMAT:-jpeg}"
+JPEG_QUALITY=85  # every banner; see docs/preview-images.md
 DEFAULT_ENHANCE_PROMPT="Improve this preview banner image: fix any misspelled, garbled, or incorrect text so it reads clearly and accurately. Sharpen visual details and improve composition while preserving the original art style, color palette, and theme. Ensure the image is clean and professional."
 
 # Counters (used in serial mode; replaced by file-based counters in parallel mode)
@@ -296,7 +297,7 @@ OPTIONS:
     --enhance-prompt TEXT   Custom enhancement prompt (implies --enhance)
     --enhance-model MODEL  Model for enhancement (default: gpt-image-2)
     --enhance-fidelity VAL Input fidelity: high or low (default: high)
-    --enhance-format FMT   Output format: png, jpeg, webp (default: png)
+    --enhance-format FMT   Output format: png, jpeg, webp (default: jpeg)
     --output-dir DIR        Output directory for images (default: assets/images/previews)
     --force                 Regenerate images even if preview exists
     --list-missing          Only list files with missing previews
@@ -319,7 +320,7 @@ ENVIRONMENT VARIABLES:
     ENHANCE_MODEL           Model for enhancement (default: gpt-image-2)
     ENHANCE_QUALITY         Quality: low, medium, high, auto (default: auto)
     ENHANCE_FIDELITY        Input fidelity: high or low (default: high)
-    ENHANCE_FORMAT          Output format: png, jpeg, webp (default: png)
+    ENHANCE_FORMAT          Output format: png, jpeg, webp (default: jpeg)
 
 CONFIGURATION:
     Default settings are loaded from _config.yml under 'preview_images' section.
@@ -629,7 +630,9 @@ generate_image_openai() {
         --arg prompt "$prompt" \
         --arg size "$request_size" \
         --arg quality "$request_quality" \
-        '{model: $model, prompt: $prompt, n: 1, size: $size, quality: $quality}')
+        --argjson compression "$JPEG_QUALITY" \
+        '{model: $model, prompt: $prompt, n: 1, size: $size, quality: $quality}
+         + (if ($model | startswith("gpt-image-")) then {output_format: "jpeg", output_compression: $compression} else {} end)')
     local auth_config payload_file
     auth_config=$(mktemp)
     payload_file=$(mktemp)
@@ -736,32 +739,30 @@ resolve_xai_auth() {
     [[ -n "$XAI_AUTH_TOKEN" ]]
 }
 
-# Write the raw image bytes in $1 to $2 as a real PNG. Imagine returns JPEG; a
-# real conversion keeps the house convention (<slug>.png) honest instead of
-# storing JPEG bytes under a .png name. Uses sips (macOS), ImageMagick, or Pillow.
-save_as_png() {
-    local src="$1"
-    local dest="$2"
+# Make the image in $1 a real JPEG, in place. Every banner is <slug>.jpg: a painted
+# picture is several times smaller as JPEG than as PNG, at a quality nobody can tell
+# apart. OpenAI's GPT Image models and Imagine answer JPEG already; this converts what
+# the others send. Uses sips (macOS), ImageMagick, or Pillow.
+ensure_jpeg() {
+    local file="$1"
     local magic
-    magic=$(head -c 4 "$src" | od -An -tx1 | tr -d ' \n')
-    if [[ "$magic" == "89504e47" ]]; then
-        cp "$src" "$dest"
+    magic=$(head -c 2 "$file" | od -An -tx1 | tr -d ' \n')
+    [[ "$magic" == "ffd8" ]] && return 0
+    local tmp
+    tmp=$(mktemp)
+    TEMP_FILES+=("$tmp")
+    if { command -v sips &> /dev/null && sips -s format jpeg -s formatOptions "$JPEG_QUALITY" "$file" --out "$tmp" &> /dev/null && [[ -s "$tmp" ]]; } \
+        || { command -v magick &> /dev/null && magick "$file" -quality "$JPEG_QUALITY" "jpg:$tmp" &> /dev/null && [[ -s "$tmp" ]]; } \
+        || { command -v convert &> /dev/null && convert "$file" -quality "$JPEG_QUALITY" "jpg:$tmp" &> /dev/null && [[ -s "$tmp" ]]; } \
+        || { python3 -c 'import sys; from PIL import Image; Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2], "JPEG", quality=int(sys.argv[3]), optimize=True, progressive=True)' "$file" "$tmp" "$JPEG_QUALITY" &> /dev/null && [[ -s "$tmp" ]]; }; then
+        cat "$tmp" > "$file"
+        rm -f "$tmp"
         return 0
     fi
-    if command -v sips &> /dev/null; then
-        sips -s format png "$src" --out "$dest" &> /dev/null && [[ -s "$dest" ]] && return 0
-    fi
-    if command -v magick &> /dev/null; then
-        magick "$src" "png:$dest" &> /dev/null && [[ -s "$dest" ]] && return 0
-    fi
-    if command -v convert &> /dev/null; then
-        convert "$src" "png:$dest" &> /dev/null && [[ -s "$dest" ]] && return 0
-    fi
-    if python3 -c 'import PIL' &> /dev/null; then
-        python3 -c 'import sys; from PIL import Image; Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2], "PNG")' "$src" "$dest" &> /dev/null && [[ -s "$dest" ]] && return 0
-    fi
-    warn "Cannot convert the xAI JPEG to PNG: install ImageMagick or Pillow (macOS has sips)"
-    rm -f "$dest"
+    rm -f "$tmp"
+    # The render is paid for: keep it under an honest name instead of deleting it.
+    mv "$file" "${file%.*}.png"
+    warn "Cannot convert the render to JPEG: install ImageMagick or Pillow (macOS has sips). Kept as ${file%.*}.png"
     return 1
 }
 
@@ -876,11 +877,7 @@ generate_image_xai() {
         return 1
     fi
 
-    # Imagine returns JPEG; convert to a real PNG so <slug>.png is not a mislabel.
-    if ! save_as_png "$raw_file" "$output_file"; then
-        rm -f "$raw_file"
-        return 1
-    fi
+    cat "$raw_file" > "$output_file"
     rm -f "$raw_file"
 
     if [[ -f "$output_file" && -s "$output_file" ]]; then
@@ -993,7 +990,10 @@ generate_image() {
         *)
             error "Unknown provider: $AI_PROVIDER"
             ;;
-    esac
+    esac || return 1
+
+    # The local provider writes a text placeholder, not an image.
+    [[ ! -s "$output_file" ]] || ensure_jpeg "$output_file"
 }
 
 # =============================================================================
@@ -1060,6 +1060,9 @@ enhance_image_openai() {
         -F "quality=$ENHANCE_QUALITY"
         -F "output_format=$ENHANCE_FORMAT"
     )
+    if [[ "$ENHANCE_FORMAT" != "png" ]]; then
+        curl_args+=(-F "output_compression=$JPEG_QUALITY")
+    fi
     if [[ "$model" != "gpt-image-2" ]]; then
         curl_args+=(-F "input_fidelity=$ENHANCE_FIDELITY")
     else
@@ -1325,7 +1328,7 @@ process_file() {
         fi
         
         # Backup original before overwriting
-        local backup_file="${existing_image%.png}_pre-enhance.png"
+        local backup_file="${existing_image%.*}_pre-enhance.${existing_image##*.}"
         if [[ ! -f "$backup_file" ]]; then
             cp "$existing_image" "$backup_file"
             info "Original backed up to: $(basename "$backup_file")"
@@ -1378,9 +1381,9 @@ process_file() {
     safe_filename=$(echo "$title" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-//' | sed 's/-$//')
     safe_filename="${safe_filename:0:50}"  # Limit length
     
-    local output_file="$PROJECT_ROOT/$OUTPUT_DIR/${safe_filename}.png"
+    local output_file="$PROJECT_ROOT/$OUTPUT_DIR/${safe_filename}.jpg"
     # Preview path should NOT include /assets/ prefix since the template adds it
-    local preview_path="/images/previews/${safe_filename}.png"
+    local preview_path="/images/previews/${safe_filename}.jpg"
     
     # Extract content for prompt generation
     local content

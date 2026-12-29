@@ -10,7 +10,7 @@ draft: false
 categories: [tech, ai]
 tags: [automation, governance, agentic-ai, devops, smb, linkedin]
 keywords: [automate linkedin company page posts, linkedin api approval workflow, linkedin posts api small business, ai drafted social media posts, github actions linkedin publishing, linkedin access token expiry, governed ai content workflow, denver it consultant]
-preview: /images/previews/automated-linkedin-posts-approved-by-a-person.png
+preview: /images/previews/automated-linkedin-posts-approved-by-a-person.jpg
 ---
 
 Most small businesses have more worth posting than they ever post. The write-up of last quarter's migration, the how-to a customer asked for twice, the lesson learned the hard way: it sits on the website and never reaches the company's LinkedIn page, because posting is a separate chore that starts from a blank box. The tools that take the chore away usually do it with a scheduler and a bulk queue, which is the opposite of what an owner wants from the account that speaks for the business.

@@ -9,7 +9,7 @@ draft: false
 categories: [corp]
 tags: [remote-work, hybrid-work, security, mfa, total-cost-of-ownership, denver-smb]
 keywords: [hybrid work policy for small business, remote work security for SMBs, denver hybrid work policy, cost of hybrid work, remote access security checklist, office space cost denver, mfa requirement remote access, denver it consultant]
-preview: /images/previews/remote-work-three-years-later-what-actually-worked.png
+preview: /images/previews/remote-work-three-years-later-what-actually-worked.jpg
 featured: true
 excerpt: "What held up for Denver-area small businesses, what quietly got abandoned, and what a hybrid shop actually costs to run safely."
 ---

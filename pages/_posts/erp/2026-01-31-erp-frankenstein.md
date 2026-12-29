@@ -16,7 +16,7 @@ snippet: "Your shiny new cloud roadmap is here. Meanwhile, IT is reverse-enginee
 keywords: [legacy ERP fragmentation, QAD Progress 4GL, legacy ERP modernization, manufacturing IT staffing, ERP vendor pressure, manufacturing cloud migration, technical debt management, Progress OpenEdge]
 slug: frankenstein-erp-legacy-fragmentation
 permalink: /news/erp/frankenstein-erp-legacy-fragmentation/
-preview: /images/previews/frankenstein-s-erp-the-monster-you-already-own.png
+preview: /images/previews/frankenstein-s-erp-the-monster-you-already-own.jpg
 ---
 
 ## Six interfaces, one creature

@@ -9,7 +9,7 @@ draft: false
 categories: [muses]
 tags: [innovation, strategy, leadership, smb]
 keywords: [innovation strategy for small business, evaluating new technology ideas, smb technology decisions, denver it consulting, low-cost technology pilot, process improvement framework]
-preview: /images/previews/the-innovation-paradox-stupid-idea-or-breakthrough.png
+preview: /images/previews/the-innovation-paradox-stupid-idea-or-breakthrough.jpg
 featured: true
 excerpt: "Bad ideas and breakthrough ideas look identical the day they're proposed — here's how to tell them apart cheaply enough that being wrong doesn't hurt."
 ---

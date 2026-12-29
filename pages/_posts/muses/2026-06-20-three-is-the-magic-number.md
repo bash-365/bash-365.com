@@ -10,7 +10,7 @@ draft: false
 categories: [muses, ai]
 tags: [automation, workflow-design, bash, shell, ai-engineering, systems-thinking, productivity]
 keywords: [automation design rule of three, triangular routing efficiency, chunking tasks and goals, feedback loop three stages, llm router cascade pattern, small model triage automation]
-preview: /images/previews/three-is-the-magic-number-for-automation-that-hold.png
+preview: /images/previews/three-is-the-magic-number-for-automation-that-hold.jpg
 featured: false
 excerpt: "The triangle is the only rigid shape, the most efficient loops have three nodes, and a small fast AI now sits at the front of the trade, routing the work."
 ---

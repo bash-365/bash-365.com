@@ -10,7 +10,7 @@ draft: false
 categories: [tech]
 tags: [accounting, month-end-close, internal-controls, audit-trail, version-control, vscode]
 keywords: [version control for accountants, git for finance teams, csv audit trail, compare csv files in vs code, month-end close audit trail, post-close adjustment review, vendor master change review, denver accounting systems consultant]
-preview: /images/previews/version-control-for-month-end-csv-exports.png
+preview: /images/previews/version-control-for-month-end-csv-exports.jpg
 excerpt: "Every close leaves a folder of exports, and every next close starts with a question nobody can answer quickly: what changed since we signed off?"
 ---
 

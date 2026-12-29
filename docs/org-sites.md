@@ -40,16 +40,17 @@ Every case is a warning in the workflow run; none stops a deploy of the main sit
 
 ## Keeping the site under 250 MB
 
-The `build` job writes the size of the site, by folder, into its run summary. It warns above 225 MiB and stops above 250, where Azure refuses the site anyway. On 2026-12-28 the site was 207 MiB: 155 of our own, almost all of it images, and 52 of copies.
+The `build` job writes the size of the site, by folder, into its run summary. It warns above 225 MiB and stops above 250, where Azure refuses the site anyway. The first build with the copies, on 2026-12-28, was 207 MiB. With the 39 PNG banners saved as JPEG and 13 unused images removed it is 122: 70 of our own and 52 of copies.
 
-What would save the most, measured on copies of the images that day:
+What would still save the most, measured on copies of the images that day:
 
 | Change | Saves |
 | --- | --- |
-| Post and page banners (`assets/images/previews/`, 71 PNG files) as JPEG at the same size, quality 85. WebP would save 70, but not every social network shows WebP in a link preview | 64 MiB |
-| Leave out the images that no page uses, such as `red-rocks.jpg` and `header-image-dev-profile-*`: `exclude` in `_config.yml`, or delete them | 27 MiB |
-| Resize the photos that pages do use to 1,536 pixels wide; some are over 7,000 | about 10 MiB |
+| The nine large photos and pictures that pages use, some over 7,000 pixels wide, as JPEG at 1,920 pixels and quality 85 | 16 MiB |
+| Post and page banners as WebP instead of JPEG. Not every social network shows WebP in a link preview | about 6 MiB |
 | One Mermaid script for all of arch instead of one in each site inside it (a change in bamr87/arch) | 5 MiB |
+
+New banners stay small by themselves: the generator writes JPEG, and `scripts/content_lint.py` warns about one over 500 KB ([preview images](preview-images.md)).
 
 ## Changing it
 

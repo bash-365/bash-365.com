@@ -11,7 +11,7 @@ tags: [ai, implementation, strategy, data-readiness]
 keywords: [small business ai implementation, ai project failure rate, ai data readiness, ai pilot to production, denver ai consultant, smb ai cost, ai change management]
 featured: true
 excerpt: "The AI model is the easy part — most small-business AI projects break on dirty data, unowned workflow change, and recurring cost nobody budgeted for."
-preview: /images/previews/ai-for-small-business-what-the-pilots-don-t-tell-y.png
+preview: /images/previews/ai-for-small-business-what-the-pilots-don-t-tell-y.jpg
 ---
 
 The case studies you read about artificial intelligence (AI) — the ones with the dashboards, the percentage gains, the executive quote — are almost always written about companies with full data teams and seven-figure budgets. The version that lands on the desk of a 40-person Denver firm looks nothing like that. The model is the easy part. The expensive part is everything around it.
